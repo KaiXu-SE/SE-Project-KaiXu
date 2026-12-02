@@ -1,0 +1,105 @@
+# KaiXu 第 4 课分析模型草稿
+
+学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
+
+本稿包含四张领域类图（跨图同名类合计一次，共 16 个分析类）、两张状态图和两张顺序图。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。各图下方附可编辑的 Mermaid 源文件。[已有用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v0](../requirements/traceability-matrix.md)
+
+## 课堂走查
+
+**起点**　成员甲在共享项目中创建任务“整理实验报告”，截止日期为周五。甲有一条该任务的历史时段，周二 14:00–15:00 另有固定课。成员乙已为同一任务安排自己的时段。以下时间按甲的用户时区读取。
+
+| 步骤 | 操作 | 请评审者从图中指出预期结果 |
+| --- | --- | --- |
+| 1 | 甲先排周二 15:00–16:00。再试填周二 14:30–15:30，看到提示后把第二段改到周四 10:00–11:00 并保存。 | 第一段与固定课首尾相接。试填的第二段同时重叠固定课和第一段。改期完成后，甲在任务详情可见两条未来时段，截止日仍是周五。 |
+| 2 | 尝试把第二段改到周六 10:00–11:00。分别走查返回修改和明确接受超期。 | 返回修改可保留周四的原安排；明确接受后才保存到周六。任务截止日期仍为周五。 |
+| 3 | 甲发起完成，查看清单后关闭确认框。再次发起完成，分别推演“保留”和“取消”两种选择。 | 关闭时任务仍未完成。保留成功后甲的两段未来安排仍可见；取消成功后这两段释放。两条成功路径均保留甲的历史时段和乙的私人时段。 |
+| 4 | 从未完成的起点重走“取消”分支，令保存失败，再用原选择重试，成功后恢复为未完成。 | 失败时两条未来时段仍在，任务仍未完成；重试成功后只处理一次。恢复后可以重新排期，已取消的时段不会自动重建。 |
+
+## 需求、用例与图中元素
+
+| 用例 | 需求 | 图源 | 定位到的元素或交互 |
+| --- | --- | --- | --- |
+| [UC-01](../requirements/srs.md#uc-01-管理课程与项目工作区)、[UC-02](../requirements/srs.md#uc-02-创建和维护任务) | [FR-W05](../requirements/srs.md#fr-w05)、[FR-T01](../requirements/srs.md#fr-t01) | [个人任务与排期](analysis/personal-planning.mmd) | 任务的可选工作区归属，创建时标题必填 |
+| [UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程)、[UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排) | [FR-S02](../requirements/srs.md#fr-s02)、[FR-S03](../requirements/srs.md#fr-s03)、[FR-S04](../requirements/srs.md#fr-s04)、[FR-C06](../requirements/srs.md#fr-c06) | [个人任务与排期](analysis/personal-planning.mmd) | 固定事件、任务、时段所有者和个人剩余估时 |
+| [UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问)、[UC-18](../requirements/srs.md#uc-18-交接所有权并管理项目生命周期) | [FR-C02](../requirements/srs.md#fr-c02)、[FR-C03](../requirements/srs.md#fr-c03)、[FR-C10](../requirements/srs.md#fr-c10) | [项目与成员资格](analysis/project-membership.mmd) | 工作区类型、项目所有者、项目成员关系 |
+| [UC-09](../requirements/srs.md#uc-09-维护工作区资料并关联任务)、[UC-16](../requirements/srs.md#uc-16-管理附件版本与授权下载) | [FR-R02](../requirements/srs.md#fr-r02)、[FR-R05](../requirements/srs.md#fr-r05)、[FR-R06](../requirements/srs.md#fr-r06) | [资料、引用与附件](analysis/workspace-resources.mmd) | 同工作区资料引用、追加附件版本 |
+| [UC-03](../requirements/srs.md#uc-03-核对群消息提取候选)、[UC-04](../requirements/srs.md#uc-04-拉取并确认-canvas-作业) | [FR-I02](../requirements/srs.md#fr-i02)、[FR-I03](../requirements/srs.md#fr-i03)、[FR-I04](../requirements/srs.md#fr-i04)、[FR-I05](../requirements/srs.md#fr-i05) | [外部事项的核对](analysis/external-intake.mmd) | 来源记录、候选、确认后的任务或固定事件 |
+| [UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时) | [FR-T02](../requirements/srs.md#fr-t02)、[FR-T04](../requirements/srs.md#fr-t04)、[FR-S07](../requirements/srs.md#fr-s07) | [任务状态](analysis/task-state.mmd) | 未完成到已完成、恢复为未完成、推导逾期标记 |
+| [UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问) | [FR-C01](../requirements/srs.md#fr-c01)、[FR-C09](../requirements/srs.md#fr-c09) | [项目邀请状态](analysis/invitation-state.mmd) | 邀请状态转换、重复接受时检查成员资格 |
+| [UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期) | [FR-S03](../requirements/srs.md#fr-s03)、[FR-S05](../requirements/srs.md#fr-s05)、[FR-S06](../requirements/srs.md#fr-s06) | [为同一任务安排私人时段](analysis/schedule-sequence.mmd) | 提交起止、枚举冲突、确认例外、保存前复核 |
+| [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排)、[UC-22](../requirements/srs.md#uc-22-验证保存重试与版本一致性) | [FR-S07](../requirements/srs.md#fr-s07)、[FR-S08](../requirements/srs.md#fr-s08)、[FR-C06](../requirements/srs.md#fr-c06)、[NFR-R03](../requirements/srs.md#nfr-r03) | [完成任务并处理本人未来时段](analysis/completion-sequence.mmd) | 完成决定、本人未来时段清单、失败重试；个人估时见个人排期类图 |
+
+## 领域类图
+
+### 个人任务与排期
+
+同一任务可属于零或一个工作区。新建时段必须选中任务；任务删除或成员撤权后，时段可解除关联，保留起止时间和本人备注。每名用户对同一任务至多有一份当前剩余估时。
+
+![个人任务与排期](analysis/previews/personal-planning.png)
+
+[打开 Mermaid 图源](analysis/personal-planning.mmd)
+
+### 项目与成员资格
+
+每个项目始终有一位所有者。共享项目中的有效成员关系决定访问权限；项目关联的课程单独校验权限。成员退出后，曾经接受过的邀请仍记为已使用。
+
+![项目与成员资格](analysis/previews/project-membership.png)
+
+[打开 Mermaid 图源](analysis/project-membership.mmd)
+
+### 资料、引用与附件
+
+每条引用只连接同一工作区的一项任务和一份资料。一本课程讲义可供两项任务引用；解除其中一条引用后，另一项任务仍能打开讲义。恢复历史附件会产生一个新版本。
+
+![资料、引用与附件](analysis/previews/workspace-resources.png)
+
+[打开 Mermaid 图源](analysis/workspace-resources.mmd)
+
+### 外部事项的核对
+
+一条群消息可拆出多个候选。每个候选确认后只对应一种正式事项，Canvas 作业对应任务。重复确认同一来源版本和内容时复用结果；来源变化时逐字段比较上次核对值、本地值与新源值。
+
+![外部事项的核对](analysis/previews/external-intake.png)
+
+[打开 Mermaid 图源](analysis/external-intake.mmd)
+
+## 关键类状态图
+
+### 任务状态
+
+待办和进行中均可发起完成。仅当保存成功时进入已完成；逾期和是否排期是可同时显示的标记。处于活动工作区的任务恢复为未完成后可以重新排期。
+
+![任务状态](analysis/previews/task-state.png)
+
+[打开 Mermaid 图源](analysis/task-state.mmd)
+
+### 项目邀请状态
+
+沿“已接受”分支走查时，应同时检查成员资格。原成员有效时返回原关系，退出后重放同一邀请则拒绝。撤销与接受发生竞争时只采纳先成功的有效操作。
+
+![项目邀请状态](analysis/previews/invitation-state.png)
+
+[打开 Mermaid 图源](analysis/invitation-state.mmd)
+
+## 用例顺序图
+
+### 为同一任务安排私人时段
+
+每次提交一个时段。日程按半开区间检查本人的固定事件和已排时段；起止无效时须修正。重叠和超期可以同时提示，确认例外只针对已展示的原因。
+
+![为同一任务安排私人时段](analysis/previews/schedule-sequence.png)
+
+[打开 Mermaid 图源](analysis/schedule-sequence.mmd)
+
+### 完成任务并处理本人未来时段
+
+查询由当前操作者和任务共同限定。关闭确认框时没有写入；保存失败时任务与日程均保留原值。若清单为空，仍可完成任务，无需选择时段处置。
+
+![完成任务并处理本人未来时段](analysis/previews/completion-sequence.png)
+
+[打开 Mermaid 图源](analysis/completion-sequence.mmd)
+
+## 课堂待确认
+
+- **跨越当前时刻的工作时段。** 若甲在 14:30 完成任务，已有时段为 14:00–15:00，完成清单是否应列出该段？FR-S07 已约定历史时段与未来时段的处置，跨界时段的归类留待确认。
+- **恢复后的具体状态。** FR-T02 规定可恢复为未完成。若任务完成前为进行中，恢复时应回到进行中，还是统一回到待办？任务状态图在恢复处分列两种候选结果，待课堂确认转换条件。

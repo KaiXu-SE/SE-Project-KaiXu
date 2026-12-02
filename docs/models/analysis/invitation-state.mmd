@@ -1,0 +1,19 @@
+stateDiagram-v2
+    direction LR
+    state "待接受" as Pending
+    state "已接受" as Used
+    state "已撤销" as Revoked
+    state "已过期" as Expired
+    [*] --> Pending : 所有者发出有效邀请
+    Pending --> Used : 有效期内接受成功 / 建立成员关系
+    Pending --> Revoked : 所有者撤销未用邀请
+    Pending --> Expired : 到达有效期
+    Used --> Used : 原账号重试且资格有效 / 返回已有关系
+    note right of Used
+        其他账号使用或原成员已退出、被移除时拒绝。
+        已消费的邀请不能恢复成员资格。
+    end note
+    note right of Pending
+        接受和撤销并发时，先成功的有效操作生效。
+        已撤销或已过期的邀请均拒绝加入。
+    end note
