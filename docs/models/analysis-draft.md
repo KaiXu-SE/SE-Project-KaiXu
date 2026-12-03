@@ -11,9 +11,10 @@
 | 步骤 | 操作 | 请评审者从图中指出预期结果 |
 | --- | --- | --- |
 | 1 | 甲先排周二 15:00–16:00。再试填周二 14:30–15:30，看到提示后把第二段改到周四 10:00–11:00 并保存。 | 第一段与固定课首尾相接。试填的第二段同时重叠固定课和第一段。改期完成后，甲在任务详情可见两条未来时段，截止日仍是周五。 |
-| 2 | 尝试把第二段改到周六 10:00–11:00。分别走查返回修改和明确接受超期。 | 返回修改可保留周四的原安排；明确接受后才保存到周六。任务截止日期仍为周五。 |
+| 2 | 甲选中周四的第二段，先把开始时间改为 10:15，保存后再把该段移至周六 10:00–11:00。分别走查退出和确认超期。 | 第一次修改与原时段重合的部分不触发提示。第二次若退出，时段仍在周四；若确认，原时段移到周六。两次编辑后甲都只有两条未来时段。确认分支中两段分别在周二和周六，任务截止日仍是周五。 |
 | 3 | 甲发起完成，查看清单后关闭确认框。再次发起完成，分别推演“保留”和“取消”两种选择。 | 关闭时任务仍未完成。保留成功后甲的两段未来安排仍可见；取消成功后这两段释放。两条成功路径均保留甲的历史时段和乙的私人时段。 |
-| 4 | 从未完成的起点重走“取消”分支，令保存失败，再用原选择重试，成功后恢复为未完成。 | 失败时两条未来时段仍在，任务仍未完成；重试成功后只处理一次。恢复后可以重新排期，已取消的时段不会自动重建。 |
+| 4 | 从未完成的起点选择取消未来时段。分别模拟整次保存失败，以及保存成功但客户端未收到响应，再用原操作重试。 | 确认未写入时，任务仍未完成，两条未来时段仍在，重试可重新保存。若已写入，重试返回首次保存的结果；连续重试三次也只完成一次。恢复为未完成后可重新排期，已取消的时段不会自动重建。 |
+| 5 | 在甲打开完成确认后，分别让所有者撤回甲的权限，或让乙先修改任务。 | 撤权后甲提交被拒绝。若甲仍有权限，乙的修改导致版本冲突，甲能看到差异且保有原选择；放弃时保留乙的版本，核对并确认后才能按当前版本重新提交。 |
 
 ## 需求、用例与图中元素
 
@@ -26,8 +27,8 @@
 | [UC-03](../requirements/srs.md#uc-03-核对群消息提取候选)、[UC-04](../requirements/srs.md#uc-04-拉取并确认-canvas-作业) | [FR-I02](../requirements/srs.md#fr-i02)、[FR-I03](../requirements/srs.md#fr-i03)、[FR-I04](../requirements/srs.md#fr-i04)、[FR-I05](../requirements/srs.md#fr-i05) | [外部事项的核对](analysis/external-intake.mmd) | 来源记录、候选、确认后的任务或固定事件 |
 | [UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时) | [FR-T02](../requirements/srs.md#fr-t02)、[FR-T04](../requirements/srs.md#fr-t04)、[FR-S07](../requirements/srs.md#fr-s07) | [任务状态](analysis/task-state.mmd) | 未完成到已完成、恢复为未完成、推导逾期标记 |
 | [UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问) | [FR-C01](../requirements/srs.md#fr-c01)、[FR-C09](../requirements/srs.md#fr-c09) | [项目邀请状态](analysis/invitation-state.mmd) | 邀请状态转换、重复接受时检查成员资格 |
-| [UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期) | [FR-S03](../requirements/srs.md#fr-s03)、[FR-S05](../requirements/srs.md#fr-s05)、[FR-S06](../requirements/srs.md#fr-s06) | [为同一任务安排私人时段](analysis/schedule-sequence.mmd) | 提交起止、枚举冲突、确认例外、保存前复核 |
-| [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排)、[UC-22](../requirements/srs.md#uc-22-验证保存重试与版本一致性) | [FR-S07](../requirements/srs.md#fr-s07)、[FR-S08](../requirements/srs.md#fr-s08)、[FR-C06](../requirements/srs.md#fr-c06)、[NFR-R03](../requirements/srs.md#nfr-r03) | [完成任务并处理本人未来时段](analysis/completion-sequence.mmd) | 完成决定、本人未来时段清单、失败重试；个人估时见个人排期类图 |
+| [UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期) | [FR-S03](../requirements/srs.md#fr-s03)、[FR-S04](../requirements/srs.md#fr-s04)、[FR-S05](../requirements/srs.md#fr-s05)、[FR-S06](../requirements/srs.md#fr-s06) | [为同一任务安排私人时段](analysis/schedule-sequence.mmd) | 新增与编辑、排除原时段自身、保存前复核和更新原记录 |
+| [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排)、[UC-22](../requirements/srs.md#uc-22-验证保存重试与版本一致性) | [FR-S07](../requirements/srs.md#fr-s07)、[FR-S08](../requirements/srs.md#fr-s08)、[FR-C06](../requirements/srs.md#fr-c06)、[FR-C08](../requirements/srs.md#fr-c08)、[NFR-R03](../requirements/srs.md#nfr-r03) | [完成任务并处理本人未来时段](analysis/completion-sequence.mmd) | 本人未来时段处置、BR09 权限与版本复核、未写入重试及已写入结果复用 |
 
 ## 领域类图
 
@@ -85,7 +86,7 @@
 
 ### 为同一任务安排私人时段
 
-每次提交一个时段。日程按半开区间检查本人的固定事件和已排时段；起止无效时须修正。重叠和超期可以同时提示，确认例外只针对已展示的原因。
+新增时段时关联所选任务。编辑时按原标识更新，只把其他已排时段和固定事件纳入重叠检查。两条路径都以半开区间判断重叠，起止无效时须修正。重叠和超期可以同时提示，保存前重新检查当前日程。
 
 ![为同一任务安排私人时段](analysis/previews/schedule-sequence.png)
 
@@ -93,7 +94,9 @@
 
 ### 完成任务并处理本人未来时段
 
-查询由当前操作者和任务共同限定。关闭确认框时没有写入；保存失败时任务与日程均保留原值。若清单为空，仍可完成任务，无需选择时段处置。
+完成清单只列出操作者在该任务上的未来时段，清单为空时可直接确认。确认后，任务状态和时段处置一起保存。共享任务在服务端按 BR09 复核当前写权限和任务版本。仍有权限的成员遇到版本冲突时可以查看差异，核对后按当前版本重新提交。
+
+若确认未写入，保留原选择以便重试。若客户端只知道响应超时，用同一操作标识和原内容重试；权限仍有效且已有保存结果时直接返回该结果，防止重复处置时段。
 
 ![完成任务并处理本人未来时段](analysis/previews/completion-sequence.png)
 

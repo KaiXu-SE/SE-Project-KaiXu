@@ -12,6 +12,7 @@
 | 2026-11-27 | [第 3 课 SRS 草稿及需求模型][issue-11] | OpenAI Codex 辅助按用户故事编号回填追溯矩阵的 Issue 链接。 | 已核对 80 行需求与 25 个用户故事 Issue 的对应关系及链接。 |
 | 2026-11-27 | [第 3 课 SRS 草稿及需求模型][issue-11] | OpenAI Codex 辅助简化 SRS 的变更记录表格。 | 已核对七条记录的版本、日期及原因与影响，并通过文档结构检查。 |
 | 2026-12-02 | [第 4 课分析模型草稿][issue-43] | OpenAI Codex 辅助绘制领域类图、状态图与顺序图，并按 SRS 编写需求映射与课堂走查示例。 | 已检查图源渲染、文档链接和需求编号。跨越当前时刻的时段处置与任务恢复状态待课堂评审。 |
+| 2026-12-03 | [第 4 课分析模型草稿][issue-43] | OpenAI Codex 辅助按 PR #44 的评审意见修订时段编辑、任务完成重试及共享写入的顺序图和走查示例。 | 已检查两张图的渲染和需求链接，业务分支待组内复核。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
