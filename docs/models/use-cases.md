@@ -1,6 +1,6 @@
 # KaiXu 用例图与关键场景
 
-[用例图源文件](use-cases.drawio)可用 draw.io 打开，包含系统上下文、核心对象关系，以及个人工作区与规划、账号与小组协作、外部接入与扩展、非功能验收四页用例图。用例页的人类主参与者位于系统边界左侧，提供授权数据或提取结果的外部系统位于右侧。图上的用例编号对应 [SRS 用例规约](../requirements/srs.md#功能用例)和[需求追溯矩阵 v0](../requirements/traceability-matrix.md)。非功能页的验收人员是执行测试的角色。
+[用例图源文件](use-cases.drawio)可用 draw.io 打开，也可查看本页的 [PNG 预览](#用例图预览)。图源包含系统上下文、核心对象关系，以及个人工作区与规划、账号与小组协作、外部接入与扩展、非功能验收四页用例图。用例页的人类主参与者位于系统边界左侧，提供授权数据或提取结果的外部系统位于右侧。图上的用例编号对应 [SRS 用例规约](../requirements/srs.md#功能用例)和[需求追溯矩阵 v0](../requirements/traceability-matrix.md)。非功能页的验收人员是执行测试的角色。
 
 ## 手动创建任务
 
@@ -120,3 +120,29 @@
 - **主流程** 升级前生成可读取的备份。在一份副本执行迁移并重启新版，核对原记录与关系。
 - **异常分支** 在另一份测试副本中模拟迁移失败，恢复升级前备份并用原版打开。确认可继续工作且不会混用新旧数据结构。
 - **走查** 留存旧版与新版构建、备份校验记录、两条路径的结果及重启前后数据比较。
+
+## 用例图预览
+
+### 系统上下文
+
+![系统上下文](use-cases/previews/system-context.png)
+
+### 核心对象关系
+
+![核心对象关系](use-cases/previews/domain-relations.png)
+
+### 个人工作区与规划
+
+![个人工作区与规划](use-cases/previews/personal-planning.png)
+
+### 账号与小组协作
+
+![账号与小组协作](use-cases/previews/account-collaboration.png)
+
+### 外部接入与扩展
+
+![外部接入与扩展](use-cases/previews/external-integration.png)
+
+### 非功能验收
+
+![非功能验收](use-cases/previews/quality-acceptance.png)
