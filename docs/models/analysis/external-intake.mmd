@@ -1,0 +1,26 @@
+classDiagram
+    direction TB
+    class Authorization["来源授权"] {
+        外部账号
+        允许读取的范围
+        撤销授权()
+    }
+    class Source["来源记录"] {
+        来源类型及作用域
+        来源标识
+        来源链接
+        源版本
+    }
+    class Candidate["待确认候选"] {
+        候选字段
+        核对状态
+        比较来源变化()
+        确认()
+        忽略()
+    }
+    class Task["任务"]
+    class FixedEvent["固定事件"]
+    Authorization ..> Source : 限定读取范围
+    Source "1" -- "0..*" Candidate : 提取事项
+    Candidate "0..*" --> "0..1" Task : 核对后创建或更新
+    Candidate "0..*" --> "0..1" FixedEvent : 按核定类型保存

@@ -1,0 +1,22 @@
+stateDiagram-v2
+    state "待办" as Todo
+    state "进行中" as Doing
+    state "已完成" as Done
+    state Resume <<choice>>
+    Todo : 取消确认或保存失败时<br/>保持待办
+    Doing : 取消确认或保存失败时<br/>保持进行中
+    [*] --> Todo : 标题有效，创建成功
+    Todo --> Doing : 开始执行
+    Doing --> Todo : 将状态改为待办
+    Todo --> Done : 确认完成且保存成功
+    Doing --> Done : 确认完成且保存成功
+    Done --> Resume : 恢复为未完成<br/>恢复待排资格
+    Resume --> Doing : 若恢复为进行中
+    Resume --> Todo : 若恢复为待办
+    note right of Resume
+        恢复到哪一种未完成状态待评审。
+        已取消的时段不重建。
+    end note
+    note right of Done
+        完成与本人未来时段处置一并保存。
+    end note

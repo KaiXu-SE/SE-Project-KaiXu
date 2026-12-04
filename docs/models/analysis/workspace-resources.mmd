@@ -1,0 +1,24 @@
+classDiagram
+    direction TB
+    class Workspace["工作区"]
+    class Task["任务"]
+    class Resource["工作区资料"] {
+        名称
+        链接或正文
+        查看删除影响()
+    }
+    class Reference["资料引用"] {
+        关联任务与资料()
+        解除引用()
+    }
+    class Attachment["附件版本"] {
+        版本号
+        上传者
+        上传时间
+        从历史内容生成新版本()
+    }
+    Workspace "0..1" -- "0..*" Task : 归集
+    Workspace "1" -- "0..*" Resource : 管理
+    Task "1" -- "0..*" Reference : 使用资料
+    Resource "1" -- "0..*" Reference : 被引用
+    Resource "1" -- "0..*" Attachment : 保留版本
