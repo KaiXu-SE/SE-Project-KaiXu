@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor U as 学生或项目成员
+    participant P as 任务详情
+    participant E as 个人剩余估时
+    U->>P: 提交本人剩余估时（分钟）
+    P->>E: 校验任务仍未完成且本人有权访问<br/>保存本人对该任务的剩余估时
+    alt 保存成功
+        E-->>P: 返回已保存的估时
+        P-->>U: 显示本人剩余估时
+        opt 需要改期
+            U->>P: 选择本人要调整的未来时段
+            Note over U,P: 按 UC-06/07 校验并更新选中时段
+        end
+    else 保存失败
+        E-->>P: 返回失败原因
+        P-->>U: 提示原因，保留原估时与时段
+    end
+    Note over P,E: 保留任务状态、任务总估时<br/>以及历史时段与其他成员的安排
