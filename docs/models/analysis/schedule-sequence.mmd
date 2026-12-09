@@ -3,6 +3,17 @@ sequenceDiagram
     participant P as 排期界面
     participant T as 任务
     participant C as 本人日程
+    break 单独取消已有时段（UC-06）
+        U->>P: 选中本人的一条工作时段并发起取消
+        P->>C: 按标识核对归属并取消该时段
+        alt 取消保存成功
+            C-->>P: 返回已取消的时段
+            P-->>U: 刷新日程和任务详情，保留任务及其余时段
+        else 取消未写入
+            C-->>P: 返回未写入结果，保留原时段
+            P-->>U: 提示失败并保留原日程
+        end
+    end
     alt 新增时段
         U->>P: 选择未完成任务，填写起止时间
     else 编辑已有时段
