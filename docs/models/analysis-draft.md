@@ -2,7 +2,7 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 3 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
+本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 4 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
 
 [用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1（评审稿）](../requirements/traceability-matrix.md)
 
@@ -19,6 +19,7 @@
 | 顺序图 | [为同一任务安排私人时段](#为同一任务安排私人时段) | `UC-06/07`。新增、编辑或单独取消。编辑时排除原时段自身，重叠与超期可同时提示。 | [Mermaid](analysis/schedule-sequence.mmd) | [PNG](analysis/previews/schedule-sequence.png) |
 | 顺序图 | [完成任务并处理本人时段](#完成任务并处理本人时段) | `UC-08`、`UC-12`、`UC-22`。执行中时段截短、未来时段处置、权限和版本复核及重试。 | [Mermaid](analysis/completion-sequence.mmd) | [PNG](analysis/previews/completion-sequence.png) |
 | 顺序图 | [更新本人剩余估时](#更新本人剩余估时) | `UC-08`、`UC-12`。保存本人的剩余分钟，需要调整时只改选中的本人时段。 | [Mermaid](analysis/remaining-estimate-sequence.mmd) | [PNG](analysis/previews/remaining-estimate-sequence.png) |
+| 顺序图 | [外部候选核对与确认](#外部候选核对与确认) | `UC-03/04`。授权范围、人工确认、重复识别和来源变化。 | [Mermaid](analysis/intake-confirmation-sequence.mmd) | [PNG](analysis/previews/intake-confirmation-sequence.png) |
 
 ## 课堂走查
 
@@ -162,6 +163,14 @@
 ![更新本人剩余估时](analysis/previews/remaining-estimate-sequence.png)
 
 [打开 Mermaid 图源](analysis/remaining-estimate-sequence.mmd)
+
+### 外部候选核对与确认
+
+[UC-03](../requirements/srs.md#uc-03-核对群消息提取候选) 只处理用户核对后的已选消息文本，[UC-04](../requirements/srs.md#uc-04-拉取并确认-canvas-作业) 在授权范围内只读拉取作业，两条路径均进入候选核对。用同一 Canvas 作业重复拉取和确认，核对只产生一条正式任务。再模拟来源撤回，检查已导入的任务及其状态仍可用。
+
+![外部候选核对与确认](analysis/previews/intake-confirmation-sequence.png)
+
+[打开 Mermaid 图源](analysis/intake-confirmation-sequence.mmd)
 
 ## 第 4 课走查结论
 
