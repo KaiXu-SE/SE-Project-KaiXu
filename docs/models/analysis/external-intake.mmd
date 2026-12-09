@@ -1,0 +1,47 @@
+classDiagram
+    direction TB
+    class Authorization["来源授权"] {
+        外部账号
+        允许读取的范围
+        撤销授权()
+    }
+    class Source["来源记录"] {
+        来源类型及作用域
+        来源标识
+        来源链接
+        源版本
+    }
+    class Candidate["待确认候选"] {
+        候选字段
+        核对状态
+        比较来源变化()
+        确认()
+        忽略()
+    }
+    class Task["任务"]
+    class FixedEvent["固定事件"]
+    class Planner["学生用户"]
+    class Course["课程工作区"]
+    class TimetableImport["课表导入批次"] {
+        批次识别信息
+        导入状态
+        解析预览()
+        确认写入()
+        重试()
+    }
+    class TimetableEntry["课表预览项"] {
+        课程名称及匹配结果
+        起止时间
+        上课周期（可选）
+        预览上课日期
+    }
+    Authorization ..> Source : 限定读取范围
+    Source "1" -- "0..*" Candidate : 提取事项
+    Candidate "0..*" --> "0..1" Task : 核对后创建或更新
+    Candidate "0..*" --> "0..1" FixedEvent : 按核定类型保存
+    Planner "1" -- "0..*" TimetableImport : 发起导入
+    TimetableImport "1" *-- "0..*" TimetableEntry : 包含预览项
+    TimetableEntry "0..*" --> "0..1" Course : 匹配已有课程工作区
+    TimetableEntry "0..*" --> "0..*" FixedEvent : 确认后按周期关联正式事件
+    TimetableImport ..> Course : 确认后按需创建课程工作区
+    note for TimetableImport "确认后整批写入课程与固定事件，失败时保留预览供重试。"

@@ -1,0 +1,76 @@
+classDiagram
+    direction TB
+    class Workspace["工作区"] {
+        名称
+        归档状态
+        归档()
+        恢复()
+    }
+    class Task["任务"] {
+        标题
+        描述（可选）
+        优先级（可选）
+        状态
+        截止日期或时刻（可选）
+        总估时（可选，分钟）
+        标记完成()
+        恢复为未完成()
+    }
+    class FixedEvent["固定事件"] {
+        标题
+        起止时间
+        调整时间()
+    }
+    class Planner["学生用户"] {
+        用户时区
+        查看本人日程()
+    }
+    class Session["个人工作时段"] {
+        起止时间
+        个人备注
+        调整()
+        取消()
+    }
+    class Estimate["个人剩余估时"] {
+        剩余分钟
+        更新估时()
+    }
+    class Availability["个人可用时段"] {
+        起止时间
+    }
+    class ScheduleDraft["排程草案"] {
+        未排任务及原因
+        与正式日程的差异
+        确认所选建议()
+        丢弃()
+    }
+    class ProposedSession["建议时段"] {
+        建议起止时间
+    }
+    class FocusSession["私人专注记录"] {
+        会话状态
+        目标分钟
+        累计有效分钟
+        达标结果
+        断网暂停()
+        重连核对原会话()
+        结束计时()
+    }
+    Workspace "0..1" -- "0..*" Task : 归集
+    Workspace "0..1" -- "0..*" FixedEvent : 归集
+    Task "0..1" -- "0..*" Session : 安排执行
+    Planner "1" -- "0..*" Session : 私人安排
+    Task "1" -- "0..*" Estimate
+    Planner "1" -- "0..*" Estimate
+    Task "0..*" --> "0..*" Task : 依赖前置任务
+    Planner "1" -- "0..*" Availability : 设置可用时间
+    Planner "1" -- "0..*" ScheduleDraft : 生成本人草案
+    ScheduleDraft "1" *-- "0..*" ProposedSession : 包含
+    ProposedSession "0..*" --> "1" Task : 建议安排
+    ProposedSession "0..*" --> "0..1" Session : 可建议调整已有时段
+    ScheduleDraft ..> Availability : 读取可用时间
+    ScheduleDraft ..> FixedEvent : 检查固定事件
+    ScheduleDraft ..> Estimate : 读取本人剩余估时
+    ScheduleDraft ..> Session : 比较正式日程
+    Planner "1" -- "0..*" FocusSession : 仅本人可见
+    Session "1" -- "0..*" FocusSession : 从本人时段启动
