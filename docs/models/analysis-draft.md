@@ -2,7 +2,7 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 5 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
+本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 6 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
 
 [用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1（评审稿）](../requirements/traceability-matrix.md)
 
@@ -21,6 +21,7 @@
 | 顺序图 | [更新本人剩余估时](#更新本人剩余估时) | `UC-08`、`UC-12`。保存本人的剩余分钟，需要调整时只改选中的本人时段。 | [Mermaid](analysis/remaining-estimate-sequence.mmd) | [PNG](analysis/previews/remaining-estimate-sequence.png) |
 | 顺序图 | [外部候选核对与确认](#外部候选核对与确认) | `UC-03/04`。授权范围、人工确认、重复识别和来源变化。 | [Mermaid](analysis/intake-confirmation-sequence.mmd) | [PNG](analysis/previews/intake-confirmation-sequence.png) |
 | 顺序图 | [成员撤权与个人时段保留](#成员撤权与个人时段保留) | `UC-10/12`。立即收回访问权、旧入口拒绝及桌面失权清理。 | [Mermaid](analysis/membership-revocation-sequence.mmd) | [PNG](analysis/previews/membership-revocation-sequence.png) |
+| 顺序图 | [桌面离线保存与重连同步](#桌面离线保存与重连同步) | `UC-13/14/22`。待同步恢复、权限和版本校验、响应丢失与跨端刷新。 | [Mermaid](analysis/offline-sync-sequence.mmd) | [PNG](analysis/previews/offline-sync-sequence.png) |
 
 ## 课堂走查
 
@@ -180,6 +181,14 @@
 ![成员撤权与个人时段保留](analysis/previews/membership-revocation-sequence.png)
 
 [打开 Mermaid 图源](analysis/membership-revocation-sequence.mmd)
+
+### 桌面离线保存与重连同步
+
+[UC-13](../requirements/srs.md#uc-13-管理登录和桌面离线同步) 区分权限暂不可核实、版本冲突和明确撤权。[UC-22](../requirements/srs.md#uc-22-验证保存重试与版本一致性) 可用同一操作重试验证一次生效。走查桌面已保存但响应丢失的场景，恢复后补传或重试原操作，同账号 Android 按 [UC-14](../requirements/srs.md#uc-14-处理-android-在线日常操作) 在线刷新已确认版本。
+
+![桌面离线保存与重连同步](analysis/previews/offline-sync-sequence.png)
+
+[打开 Mermaid 图源](analysis/offline-sync-sequence.mmd)
 
 ## 第 4 课走查结论
 
