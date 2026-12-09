@@ -7,8 +7,8 @@
 | 路径 | 存放内容 | 当前状态 |
 | --- | --- | --- |
 | `docs/governance/` | 项目章程、过程模型选型、团队分工与协作制度 | 已建立 |
-| `docs/requirements/` | 调研计划、访谈记录、竞品分析、调研报告、用户故事、SRS 与追溯矩阵 | 调研与用户故事已整理，SRS 草稿与追溯矩阵 v0 待评审 |
-| `docs/models/` | 需求分析模型与图源文件（用例图、类图、状态图、顺序图等） | 第 3 课用例与第 4 课分析模型草稿可供走查 |
+| `docs/requirements/` | 调研计划、访谈记录、竞品分析、调研报告、用户故事、SRS 与追溯矩阵 | [SRS v1.0 已发布](https://github.com/KaiXu-SE/SE-Project-KaiXu/releases/tag/srs-v1.0)，本次走查修订见 SRS 变更记录与矩阵 v0 |
+| `docs/models/` | 需求分析模型与图源文件（用例图、类图、状态图、顺序图等） | 第 4 课已归档任务完成与恢复的走查结论，并回填对应的需求追溯关系 |
 | `docs/design/` | 概要设计、详细设计、API 契约与架构决策记录（ADR） | 第 6–7 课建设 |
 | `docs/testing/` | 测试计划、测试用例与测试报告 | 编码与迭代阶段建设 |
 | `docs/iterations/` | 迭代计划、回顾报告与会议/课堂反馈记录 | 迭代阶段建设 |
@@ -28,11 +28,11 @@
 - [竞品分析](requirements/competitive-analysis.md)
 - [需求调研报告](requirements/research-report.md)
 - [用户故事清单](requirements/user-stories.md)
-- [软件需求规格说明书（SRS 草稿）](requirements/srs.md)
+- [软件需求规格说明书（SRS）](requirements/srs.md)
 - [需求追溯矩阵 v0](requirements/traceability-matrix.md)
 - [需求评审方案](requirements/review-proposals.md)
 - [用例图与关键场景](models/use-cases.md)
-- [第 4 课分析模型草稿与课堂走查](models/analysis-draft.md)
+- [分析模型草稿](models/analysis-draft.md)
 
 ### AI 使用记录
 

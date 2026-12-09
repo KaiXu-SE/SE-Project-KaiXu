@@ -16,6 +16,8 @@
 | 2026-12-04 | [第 4 课分析模型草稿][issue-43] | OpenAI Codex 辅助核对用例覆盖，调整任务和邀请状态图，并补画 UC-08 的完成确认与个人剩余估时路径。 | 已核对 26 个用例的覆盖说明、相关链接和修改后的图预览。 |
 | 2026-12-09 | [第 4 课分析模型草稿][issue-43] | OpenAI Codex 辅助按 PR #44 的评审意见补充三张领域类图及用例映射。 | 已核对新增类、需求链接和图源渲染，业务约束待组内评审。 |
 | 2026-12-09 | [第 4 课分析模型草稿][issue-43] | OpenAI Codex 辅助按 PR #44 的评审补画任务删除与恢复、邀请接受失败和任务完成并发重试。 | 已核对 SRS 映射、走查预期与三张图的预览。实际操作结果待实现后验收。 |
+| 2026-12-09 | [归档第 4 课走查结论][issue-47] | OpenAI Codex 根据项目组 12 月 4 日确认的两项规则，同步需求条目、验收场景、模型图及追溯矩阵。 | 已核对时段截短和恢复到待办的文档映射，并重新渲染两张模型图。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
+[issue-47]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/47
