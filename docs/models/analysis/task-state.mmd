@@ -2,21 +2,32 @@ stateDiagram-v2
     state "待办" as Todo
     state "进行中" as Doing
     state "已完成" as Done
+    state "已删除" as Deleted
     state Resume <<choice>>
-    Todo : 取消确认或保存失败时<br/>保持待办
-    Doing : 取消确认或保存失败时<br/>保持进行中
+    Todo : 取消完成或确认未写入<br/>保持待办
+    Doing : 取消完成或确认未写入<br/>保持进行中
+    Done : 恢复确认未写入<br/>保持已完成
     [*] --> Todo : 标题有效，创建成功
     Todo --> Doing : 开始执行
     Doing --> Todo : 将状态改为待办
     Todo --> Done : 确认完成且保存成功
     Doing --> Done : 确认完成且保存成功
-    Done --> Resume : 恢复为未完成<br/>恢复待排资格
+    Done --> Resume : 恢复保存成功
     Resume --> Doing : 若恢复为进行中
     Resume --> Todo : 若恢复为待办
+    Todo --> Deleted : 确认删除且保存成功
+    Doing --> Deleted : 确认删除且保存成功
+    Done --> Deleted : 确认删除且保存成功
     note right of Resume
         恢复到哪一种未完成状态待评审。
+        未归档任务重新获得待排资格。
         已取消的时段不重建。
     end note
     note right of Done
         完成与本人未来时段处置一并保存。
+        响应丢失时客户端显示结果待确认。
+    end note
+    note right of Deleted
+        按 BR15 退出活动列表，停止新增关联时段。
+        已有个人时段解除任务关联，保留起止时间和本人备注。
     end note

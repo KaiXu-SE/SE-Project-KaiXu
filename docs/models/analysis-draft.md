@@ -16,6 +16,10 @@
 | 4 | 从未完成的起点选择取消未来时段。分别模拟整次保存失败，以及保存成功但客户端未收到响应，再用原操作重试。 | 确认未写入时，任务仍未完成，两条未来时段仍在，重试可重新保存。若已写入，重试返回首次保存的结果；连续重试三次也只完成一次。恢复为未完成后可重新排期，已取消的时段不会自动重建。 |
 | 5 | 在甲打开完成确认后，分别让所有者撤回甲的权限，或让乙先修改任务。 | 撤权后甲提交被拒绝。若甲仍有权限，乙的修改导致版本冲突，甲能看到差异且保有原选择；放弃时保留乙的版本，核对并确认后才能按当前版本重新提交。 |
 | 6 | 用两个未完成任务分别走查。甲在一项共享任务上提交本人剩余估时，再选一条本人未来时段改期。甲在另一项本人没有未来时段的任务上提交完成。 | 第一项仅更新甲的剩余估时和选定时段，保留任务状态、总估时、历史时段和乙的安排。第二项只确认完成，直接保存完成状态。 |
+| 7 | 另用一项有历史和未来工作时段的任务，确认删除并保存。 | 任务从活动列表移除，不能再新增关联时段。已有个人时段解除任务关联，各自保留起止时间和本人备注，并清理共享标题、来源和资料关联。 |
+| 8 | 用一项已完成且曾取消未来时段的任务，先模拟恢复确认未写入，再重试成功。 | 第一次任务仍为已完成。恢复保存成功后，未归档任务可以重新排期。原先取消的时段始终不会重建。 |
+| 9 | 用一个有效的未使用邀请，模拟首次接受确认未写入成员关系，再用原邀请重试。分别对已撤销和已过期的邀请尝试接受。 | 首次失败时邀请仍待接受，原邀请重试成功后只建立一条成员关系。已撤销、已过期的邀请保持各自状态，并拒绝建立成员关系。 |
+| 10 | 让甲提交完成及取消本人未来时段的决定。首个请求仍在服务端处理中时，用相同操作标识、内容和版本再次提交。再用另一个操作标识提交同一旧版本。 | 同一操作的重试等待并取回首次保存的结果，两次请求返回同一结果，任务状态和本人未来时段只变更一次。另一个操作按当前版本校验，旧版本进入冲突处理。 |
 
 ## 需求、用例与图中元素
 
@@ -27,10 +31,10 @@
 | [UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问)、[UC-18](../requirements/srs.md#uc-18-交接所有权并管理项目生命周期) | [FR-C02](../requirements/srs.md#fr-c02)、[FR-C03](../requirements/srs.md#fr-c03)、[FR-C10](../requirements/srs.md#fr-c10) | [项目与成员资格](analysis/project-membership.mmd) | 工作区类型、项目所有者、项目成员关系 |
 | [UC-09](../requirements/srs.md#uc-09-维护工作区资料并关联任务)、[UC-16](../requirements/srs.md#uc-16-管理附件版本与授权下载) | [FR-R02](../requirements/srs.md#fr-r02)、[FR-R05](../requirements/srs.md#fr-r05)、[FR-R06](../requirements/srs.md#fr-r06) | [资料、引用与附件](analysis/workspace-resources.mmd) | 同工作区资料引用、追加附件版本 |
 | [UC-03](../requirements/srs.md#uc-03-核对群消息提取候选)、[UC-04](../requirements/srs.md#uc-04-拉取并确认-canvas-作业) | [FR-I02](../requirements/srs.md#fr-i02)、[FR-I03](../requirements/srs.md#fr-i03)、[FR-I04](../requirements/srs.md#fr-i04)、[FR-I05](../requirements/srs.md#fr-i05) | [外部事项的核对](analysis/external-intake.mmd) | 来源记录、候选、确认后的任务或固定事件 |
-| [UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时) | [FR-T02](../requirements/srs.md#fr-t02)、[FR-T04](../requirements/srs.md#fr-t04)、[FR-S07](../requirements/srs.md#fr-s07) | [任务状态](analysis/task-state.mmd) | 未完成到已完成、恢复为未完成、推导逾期标记 |
-| [UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问) | [FR-C01](../requirements/srs.md#fr-c01)、[FR-C09](../requirements/srs.md#fr-c09) | [项目邀请状态](analysis/invitation-state.mmd) | 邀请状态转换、重复接受时检查成员资格 |
+| [UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时) | [FR-T02](../requirements/srs.md#fr-t02)、[FR-T04](../requirements/srs.md#fr-t04)、[FR-S07](../requirements/srs.md#fr-s07) | [任务状态](analysis/task-state.mmd) | 完成、按 BR15 删除与解除时段关联、恢复保存成功或确认未写入、逾期标记 |
+| [UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问) | [FR-C01](../requirements/srs.md#fr-c01)、[FR-C09](../requirements/srs.md#fr-c09) | [项目邀请状态](analysis/invitation-state.mmd) | 首次接受确认未写入后的重试、撤销与过期时拒绝加入、重复接受时检查成员资格 |
 | [UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期) | [FR-S03](../requirements/srs.md#fr-s03)、[FR-S04](../requirements/srs.md#fr-s04)、[FR-S05](../requirements/srs.md#fr-s05)、[FR-S06](../requirements/srs.md#fr-s06) | [为同一任务安排私人时段](analysis/schedule-sequence.mmd) | 新增与编辑、排除原时段自身、保存前复核和更新原记录 |
-| [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排)、[UC-22](../requirements/srs.md#uc-22-验证保存重试与版本一致性) | [FR-S07](../requirements/srs.md#fr-s07)、[FR-C06](../requirements/srs.md#fr-c06)、[FR-C08](../requirements/srs.md#fr-c08)、[NFR-R03](../requirements/srs.md#nfr-r03) | [完成任务并处理本人未来时段](analysis/completion-sequence.mmd) | 完成确认与本人未来时段处置、BR09 权限与版本复核、未写入重试及已写入结果复用 |
+| [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排)、[UC-22](../requirements/srs.md#uc-22-验证保存重试与版本一致性) | [FR-S07](../requirements/srs.md#fr-s07)、[FR-C06](../requirements/srs.md#fr-c06)、[FR-C08](../requirements/srs.md#fr-c08)、[NFR-R03](../requirements/srs.md#nfr-r03) | [完成任务并处理本人未来时段](analysis/completion-sequence.mmd) | 完成确认、本人时段处置、BR09 权限与版本复核、同一操作并发重试及结果复用 |
 | [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排) | [FR-S08](../requirements/srs.md#fr-s08) | [更新本人剩余估时](analysis/remaining-estimate-sequence.mmd) | 未完成时单独提交本人剩余估时，可按 UC-06/07 调整选中的本人时段 |
 
 ### 类图覆盖范围
@@ -95,7 +99,9 @@
 
 ### 任务状态
 
-待办和进行中均可发起完成。保存成功时进入已完成。取消确认或保存失败时，保留发起前的任务状态和时段。保存失败可用原选择重试。逾期和是否排期是可同时显示的标记。处于活动工作区的任务恢复为未完成后可以重新排期。
+待办和进行中均可发起完成。取消确认或确认未写入时，保留发起前的任务状态和时段。完成保存成功时进入已完成。响应丢失时，客户端显示结果待确认，并可用同一操作查询保存结果。
+
+待办、进行中和已完成都可以在确认删除且保存成功后进入已删除。已有个人时段按 BR15 解除任务关联并保留起止时间和本人备注。恢复操作确认未写入时，任务仍为已完成。恢复保存成功后，未归档任务重新获得待排资格，已取消的时段不会重建。逾期和是否排期是可同时显示的标记。
 
 ![任务状态](analysis/previews/task-state.png)
 
@@ -103,7 +109,7 @@
 
 ### 项目邀请状态
 
-沿“已接受”分支走查时，应同时检查成员资格。原成员有效时返回原关系，退出后重放同一邀请则拒绝。已撤销或已过期的邀请收到接受请求时，拒绝建立成员关系并保持原状态。撤销与接受发生竞争时只采纳先成功的有效操作。
+首次接受确认未写入成员关系且邀请仍有效时，保持待接受，可用原邀请重试。沿“已接受”分支走查时，应同时检查成员资格。原成员有效时返回原关系，退出后重放同一邀请则拒绝。已撤销或已过期的邀请收到接受请求时，拒绝建立成员关系并保持原状态。撤销与接受发生竞争时只采纳先成功的有效操作。
 
 ![项目邀请状态](analysis/previews/invitation-state.png)
 
@@ -123,7 +129,7 @@
 
 在 UC-08 的完成路径中，清单只列出操作者在该任务上的未来时段。清单为空时仅确认完成，清单有记录时选择保留或取消并确认。任务状态和适用的时段处置一起保存。共享任务在服务端按 BR09 复核当前写权限和任务版本。仍有权限的成员遇到版本冲突时可以查看差异，核对后按当前版本重新提交。
 
-若确认未写入，保留原选择以便重试。若客户端只知道响应超时，用同一操作标识和原内容重试；权限仍有效且已有保存结果时直接返回该结果，防止重复处置时段。
+若确认未写入，保留原选择以便重试。若客户端只知道响应超时，用同一操作标识和原内容重试。服务端按操作者、任务和操作标识串行处理结果查询与首次保存。重复请求等待同一操作处理完毕，权限仍有效且已有保存结果时直接返回该结果。仍需写入的请求才校验基准版本，另一个操作提交旧版本时进入冲突处理。
 
 ![完成任务并处理本人未来时段](analysis/previews/completion-sequence.png)
 
