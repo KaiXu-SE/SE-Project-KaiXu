@@ -2,7 +2,7 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、3 张状态图和 7 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
+本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、3 张状态图和 8 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
 
 [用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1（评审稿）](../requirements/traceability-matrix.md)
 
@@ -24,6 +24,7 @@
 | 顺序图 | [成员撤权与个人时段保留](#成员撤权与个人时段保留) | `UC-10/12`。立即收回访问权、旧入口拒绝及桌面失权清理。 | [Mermaid](analysis/membership-revocation-sequence.mmd) | [PNG](analysis/previews/membership-revocation-sequence.png) |
 | 顺序图 | [桌面离线保存与重连同步](#桌面离线保存与重连同步) | `UC-13/14/22`。待同步恢复、权限和版本校验、响应丢失与跨端刷新。 | [Mermaid](analysis/offline-sync-sequence.mmd) | [PNG](analysis/previews/offline-sync-sequence.png) |
 | 顺序图 | [资料访问与附件版本](#资料访问与附件版本) | `UC-09/16`。资料授权读取、上传中断保护和恢复历史版本。 | [Mermaid](analysis/attachment-version-sequence.mmd) | [PNG](analysis/previews/attachment-version-sequence.png) |
+| 顺序图 | [工作区概览与日程查询](#工作区概览与日程查询) | `UC-05/24`。按权限聚合原记录、筛选和关联课程隐私。 | [Mermaid](analysis/workspace-overview-sequence.mmd) | [PNG](analysis/previews/workspace-overview-sequence.png) |
 
 ## 课堂走查
 
@@ -207,6 +208,14 @@
 ![资料访问与附件版本](analysis/previews/attachment-version-sequence.png)
 
 [打开 Mermaid 图源](analysis/attachment-version-sequence.mmd)
+
+### 工作区概览与日程查询
+
+[UC-24](../requirements/srs.md#uc-24-查看工作区概览) 从概览、日程和全局列表打开同一记录，[UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程) 按用户时区显示日、周视图。从概览改一项任务的状态，再从全局列表打开核对。使用有项目权限但无课程权限的账号查看同一项目，检查关联课程只有私有课程提示。
+
+![工作区概览与日程查询](analysis/previews/workspace-overview-sequence.png)
+
+[打开 Mermaid 图源](analysis/workspace-overview-sequence.mmd)
 
 ## 第 4 课走查结论
 
