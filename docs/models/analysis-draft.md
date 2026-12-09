@@ -2,7 +2,7 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-本稿包含四张领域类图（跨图同名类合计一次，共 16 个分析类）、两张状态图和三张顺序图。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。各图下方附可编辑的 Mermaid 源文件。[已有用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v0](../requirements/traceability-matrix.md)
+本稿包含四张领域类图（跨图同名类合计一次，共 25 个分析类）、两张状态图和三张顺序图。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。各图下方附可编辑的 Mermaid 源文件。[已有用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v0](../requirements/traceability-matrix.md)
 
 ## 课堂走查
 
@@ -21,7 +21,7 @@
 
 | 用例 | 需求 | 图源 | 定位到的元素或交互 |
 | --- | --- | --- | --- |
-| [UC-01](../requirements/srs.md#uc-01-管理课程与项目工作区)、[UC-02](../requirements/srs.md#uc-02-创建和维护任务) | [FR-W05](../requirements/srs.md#fr-w05)、[FR-T01](../requirements/srs.md#fr-t01) | [个人任务与排期](analysis/personal-planning.mmd) | 任务的可选工作区归属，创建时标题必填 |
+| [UC-01](../requirements/srs.md#uc-01-管理课程与项目工作区)、[UC-02](../requirements/srs.md#uc-02-创建和维护任务) | [FR-W05](../requirements/srs.md#fr-w05)、[FR-T01](../requirements/srs.md#fr-t01) | [个人任务与排期](analysis/personal-planning.mmd) | 任务的可选工作区归属，创建时标题必填，描述和优先级可选 |
 | [UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程)、[UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排) | [FR-S02](../requirements/srs.md#fr-s02)、[FR-S03](../requirements/srs.md#fr-s03)、[FR-S04](../requirements/srs.md#fr-s04)、[FR-C06](../requirements/srs.md#fr-c06) | [个人任务与排期](analysis/personal-planning.mmd) | 固定事件、任务、时段所有者和个人剩余估时 |
 | [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时) | [FR-S08](../requirements/srs.md#fr-s08) | [个人任务与排期](analysis/personal-planning.mmd) | 「个人剩余估时」按本人和任务记录分钟数，与任务总估时独立 |
 | [UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问)、[UC-18](../requirements/srs.md#uc-18-交接所有权并管理项目生命周期) | [FR-C02](../requirements/srs.md#fr-c02)、[FR-C03](../requirements/srs.md#fr-c03)、[FR-C10](../requirements/srs.md#fr-c10) | [项目与成员资格](analysis/project-membership.mmd) | 工作区类型、项目所有者、项目成员关系 |
@@ -35,14 +35,20 @@
 
 ### 类图覆盖范围
 
-上表的四张领域类图直接映射 12 个用例。其余用例按已有图和待补内容核对如下。
+以下补充领域类图与协作、跨端、排程和外部接入用例的对应关系。
 
-| 覆盖方式 | 用例 | 已有图或待补内容 |
+| 用例 | 需求 | 图源 | 定位到的元素 |
+| --- | --- | --- | --- |
+| [UC-11](../requirements/srs.md#uc-11-维护共享任务与共同事件)、[UC-25](../requirements/srs.md#uc-25-查看和汇报共享进度) | [FR-C04](../requirements/srs.md#fr-c04)、[FR-C05](../requirements/srs.md#fr-c05)、[FR-C07](../requirements/srs.md#fr-c07)、[FR-C08](../requirements/srs.md#fr-c08) | [项目与成员资格](analysis/project-membership.mmd) | 负责人关联同项目的有效成员关系，任务阻碍，任务与共同事件的最近修改人、时间和版本 |
+| [UC-13](../requirements/srs.md#uc-13-管理登录和桌面离线同步)、[UC-14](../requirements/srs.md#uc-14-处理-android-在线日常操作) | [FR-X01](../requirements/srs.md#fr-x01)、[FR-X04](../requirements/srs.md#fr-x04)、[FR-X05](../requirements/srs.md#fr-x05)、[FR-X06](../requirements/srs.md#fr-x06) | [项目与成员资格](analysis/project-membership.mmd) | 登录账号、按归属隔离的桌面数据空间、同步变更及其基准版本和状态 |
+| [UC-15](../requirements/srs.md#uc-15-查看并确认规则排程草案) | [FR-S09](../requirements/srs.md#fr-s09)、[FR-S10](../requirements/srs.md#fr-s10) | [个人任务与排期](analysis/personal-planning.mmd) | 任务前置依赖、个人可用时段、排程草案和建议时段 |
+| [UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排)、[UC-17](../requirements/srs.md#uc-17-记录-android-在线番茄钟) | [FR-X07](../requirements/srs.md#fr-x07)、[NFR-S03](../requirements/srs.md#nfr-s03) | [个人任务与排期](analysis/personal-planning.mmd) | 私人专注记录归本人，计时从本人时段启动，记录累计有效时长和达标结果 |
+| [UC-19](../requirements/srs.md#uc-19-预览并导入标准课表) | [FR-I08](../requirements/srs.md#fr-i08)、[FR-S11](../requirements/srs.md#fr-s11) | [外部事项与课表导入](analysis/external-intake.mmd) | 导入批次、包含上课周期的预览项、课程匹配及生成的固定事件 |
+
+| 覆盖方式 | 用例 | 核对内容 |
 | --- | --- | --- |
 | 复用现有类 | [UC-14](../requirements/srs.md#uc-14-处理-android-在线日常操作)、[UC-24](../requirements/srs.md#uc-24-查看工作区概览) | Android 的查看与编辑沿用任务、固定事件和个人时段。工作区概览汇总原任务、日程和资料。 |
 | 由行为图表达 | [UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期)、[UC-22](../requirements/srs.md#uc-22-验证保存重试与版本一致性) | 排期顺序图表达冲突和超期校验。完成顺序图表达该操作的失败重试、结果复用及版本冲突。 |
-| 复用现有类，仍有字段或约束待补 | [UC-11](../requirements/srs.md#uc-11-维护共享任务与共同事件)、[UC-25](../requirements/srs.md#uc-25-查看和汇报共享进度)、[UC-19](../requirements/srs.md#uc-19-预览并导入标准课表) | 共享进度沿用任务、固定事件和项目成员关系，负责人、阻碍与修改信息待补。课表导入沿用课程工作区和固定事件，课表周期信息待补。 |
-| 领域对象待补 | [UC-13](../requirements/srs.md#uc-13-管理登录和桌面离线同步)、[UC-15](../requirements/srs.md#uc-15-查看并确认规则排程草案)、[UC-17](../requirements/srs.md#uc-17-记录-android-在线番茄钟) | 现有类涉及用户、任务和个人时段，账号会话与待同步记录、排程草案与任务依赖、专注记录留待相应用例建模。 |
 | 按非功能用例验收 | [UC-20](../requirements/srs.md#uc-20-测量常用操作性能)、[UC-21](../requirements/srs.md#uc-21-验证服务端权限与私密数据隔离)、[UC-23](../requirements/srs.md#uc-23-验证快速录入和资料打开步数)、[UC-26](../requirements/srs.md#uc-26-验证本地库升级和回退) | 以 SRS 的性能、权限与隐私、操作步数、升级与回退场景验收。 |
 
 ## 领域类图
@@ -51,6 +57,8 @@
 
 同一任务可属于零或一个工作区。新建时段必须选中任务；任务删除或成员撤权后，时段可解除关联，保留起止时间和本人备注。每名用户对同一任务至多有一份当前剩余估时。
 
+规则排程使用本人可用时段、固定事件、剩余估时和任务的前置依赖生成草案，用户确认后保存所选建议。私人专注记录记下从本人工作时段启动的计时状态、目标时长、累计有效时长和达标结果。
+
 ![个人任务与排期](analysis/previews/personal-planning.png)
 
 [打开 Mermaid 图源](analysis/personal-planning.mmd)
@@ -58,6 +66,8 @@
 ### 项目与成员资格
 
 每个项目始终有一位所有者。共享项目中的有效成员关系决定访问权限；项目关联的课程单独校验权限。成员退出后，曾经接受过的邀请仍记为已使用。
+
+共享任务可指派给同一项目的有效成员。共享任务与共同事件记录最近修改人、时间和版本。桌面将访客与各账号的数据隔离，已登录用户的离线变更随所属账号保存，重连后根据当前权限与版本同步。
 
 ![项目与成员资格](analysis/previews/project-membership.png)
 
@@ -71,11 +81,13 @@
 
 [打开 Mermaid 图源](analysis/workspace-resources.mmd)
 
-### 外部事项的核对
+### 外部事项与课表导入
 
 一条群消息可拆出多个候选。每个候选确认后只对应一种正式事项，Canvas 作业对应任务。重复确认同一来源版本和内容时复用结果；来源变化时逐字段比较上次核对值、本地值与新源值。
 
-![外部事项的核对](analysis/previews/external-intake.png)
+课表导入批次汇总课程匹配、上课日期、起止时间和周期。用户确认后，课程工作区与对应固定事件整批生效。保存失败时可从保留的预览重试。
+
+![外部事项与课表导入](analysis/previews/external-intake.png)
 
 [打开 Mermaid 图源](analysis/external-intake.mmd)
 

@@ -12,8 +12,34 @@ classDiagram
         确认首次共享()
         发起所有权交接()
     }
-    class Planner["学生用户"] {
+    class Planner["学生用户"]
+    class Account["KaiXu 账号"] {
         账号标识
+        登录()
+        退出()
+    }
+    class LocalDataSpace["桌面本地数据空间"] {
+        归属类型（访客或账号）
+        草稿与缓存范围
+        确认导入访客数据()
+    }
+    class SyncChange["同步变更"] {
+        操作标识
+        目标记录标识
+        基准版本
+        待提交内容
+        同步状态
+        重试()
+        核对冲突()
+    }
+    class Task["任务"] {
+        简短阻碍（共享时可选）
+        最近修改时间
+        当前版本
+    }
+    class FixedEvent["固定事件"] {
+        最近修改时间（共同事件）
+        当前版本
     }
     class Membership["项目成员关系"] {
         角色
@@ -34,3 +60,13 @@ classDiagram
     Planner "1" -- "0..*" Membership : 加入项目
     Project "1" -- "0..*" Invitation : 发出
     Invitation "0..*" --> "0..1" Membership : 成功接受时建立或复用
+    Project "0..1" -- "0..*" Task : 项目任务
+    Project "0..1" -- "0..*" FixedEvent : 共同事件
+    Task "0..*" --> "0..1" Membership : 负责人属于同一项目且当前有效
+    Task "0..*" --> "0..1" Planner : 最近修改人
+    FixedEvent "0..*" --> "0..1" Planner : 最近修改人
+    Planner "1" -- "0..1" Account : 登录身份
+    Account "0..1" -- "0..*" LocalDataSpace : 按账号隔离
+    LocalDataSpace "1" *-- "0..*" SyncChange : 账号空间保存同步变更
+    note for LocalDataSpace "访客空间无账号关联，记录经本人确认后才导入账号空间。"
+    note for SyncChange "状态包括保存中、待同步、已同步和失败。重连时先核对权限，再比较版本。"
