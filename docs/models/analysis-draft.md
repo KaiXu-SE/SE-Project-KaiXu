@@ -2,7 +2,7 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、3 张状态图和 8 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
+本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 3 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
 
 [用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1（评审稿）](../requirements/traceability-matrix.md)
 
@@ -16,15 +16,9 @@
 | 类图 | [外部事项与课表导入](#外部事项与课表导入) | `UC-03/04`、`UC-19`。来源记录、待确认候选与正式事项，以及课表批次与预览项。 | [Mermaid](analysis/external-intake.mmd) | [PNG](analysis/previews/external-intake.png) |
 | 状态图 | [任务状态](#任务状态) | `UC-02`、`UC-08`。待办、进行中、已完成；恢复成功回到待办，删除后时段脱离原任务。 | [Mermaid](analysis/task-state.mmd) | [PNG](analysis/previews/task-state.png) |
 | 状态图 | [项目邀请状态](#项目邀请状态) | `UC-10`。接受、失败重试、撤销、过期，已使用邀请重试时复核成员资格。 | [Mermaid](analysis/invitation-state.mmd) | [PNG](analysis/previews/invitation-state.png) |
-| 状态图 | [Android 在线番茄钟状态](#android-在线番茄钟状态) | `UC-17`。确认开始、断网暂停、重连核对及结束判定。 | [Mermaid](analysis/focus-session-state.mmd) | [PNG](analysis/previews/focus-session-state.png) |
 | 顺序图 | [为同一任务安排私人时段](#为同一任务安排私人时段) | `UC-06/07`。新增、编辑或单独取消。编辑时排除原时段自身，重叠与超期可同时提示。 | [Mermaid](analysis/schedule-sequence.mmd) | [PNG](analysis/previews/schedule-sequence.png) |
 | 顺序图 | [完成任务并处理本人时段](#完成任务并处理本人时段) | `UC-08`、`UC-12`、`UC-22`。执行中时段截短、未来时段处置、权限和版本复核及重试。 | [Mermaid](analysis/completion-sequence.mmd) | [PNG](analysis/previews/completion-sequence.png) |
 | 顺序图 | [更新本人剩余估时](#更新本人剩余估时) | `UC-08`、`UC-12`。保存本人的剩余分钟，需要调整时只改选中的本人时段。 | [Mermaid](analysis/remaining-estimate-sequence.mmd) | [PNG](analysis/previews/remaining-estimate-sequence.png) |
-| 顺序图 | [外部候选核对与确认](#外部候选核对与确认) | `UC-03/04`。授权范围、人工确认、重复识别和来源变化。 | [Mermaid](analysis/intake-confirmation-sequence.mmd) | [PNG](analysis/previews/intake-confirmation-sequence.png) |
-| 顺序图 | [成员撤权与个人时段保留](#成员撤权与个人时段保留) | `UC-10/12`。立即收回访问权、旧入口拒绝及桌面失权清理。 | [Mermaid](analysis/membership-revocation-sequence.mmd) | [PNG](analysis/previews/membership-revocation-sequence.png) |
-| 顺序图 | [桌面离线保存与重连同步](#桌面离线保存与重连同步) | `UC-13/14/22`。待同步恢复、权限和版本校验、响应丢失与跨端刷新。 | [Mermaid](analysis/offline-sync-sequence.mmd) | [PNG](analysis/previews/offline-sync-sequence.png) |
-| 顺序图 | [资料访问与附件版本](#资料访问与附件版本) | `UC-09/16`。资料授权读取、上传中断保护和恢复历史版本。 | [Mermaid](analysis/attachment-version-sequence.mmd) | [PNG](analysis/previews/attachment-version-sequence.png) |
-| 顺序图 | [工作区概览与日程查询](#工作区概览与日程查询) | `UC-05/24`。按权限聚合原记录、筛选和关联课程隐私。 | [Mermaid](analysis/workspace-overview-sequence.mmd) | [PNG](analysis/previews/workspace-overview-sequence.png) |
 
 ## 课堂走查
 
@@ -141,14 +135,6 @@
 
 [打开 Mermaid 图源](analysis/invitation-state.mmd)
 
-### Android 在线番茄钟状态
-
-[UC-17](../requirements/srs.md#uc-17-记录-android-在线番茄钟) 从本人已有工作时段开始计时。断网暂停累计，重连后核对原会话和已确认时长再继续。专注记录仅本人可见，有效时长达到目标的 70% 即达标。走查目标为 20 分钟的两次会话，13 分钟未达标，14 分钟达标，两次的任务状态均保留原值。
-
-![Android 在线番茄钟状态](analysis/previews/focus-session-state.png)
-
-[打开 Mermaid 图源](analysis/focus-session-state.mmd)
-
 ## 用例顺序图
 
 ### 为同一任务安排私人时段
@@ -176,46 +162,6 @@
 ![更新本人剩余估时](analysis/previews/remaining-estimate-sequence.png)
 
 [打开 Mermaid 图源](analysis/remaining-estimate-sequence.mmd)
-
-### 外部候选核对与确认
-
-[UC-03](../requirements/srs.md#uc-03-核对群消息提取候选) 只处理用户核对后的已选消息文本，[UC-04](../requirements/srs.md#uc-04-拉取并确认-canvas-作业) 在授权范围内只读拉取作业，两条路径均进入候选核对。用同一 Canvas 作业重复拉取和确认，核对只产生一条正式任务。再模拟来源撤回，检查已导入的任务及其状态仍可用。
-
-![外部候选核对与确认](analysis/previews/intake-confirmation-sequence.png)
-
-[打开 Mermaid 图源](analysis/intake-confirmation-sequence.mmd)
-
-### 成员撤权与个人时段保留
-
-[UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问) 撤回项目读写和附件访问权限后，相关个人时段按 [UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排) 和 BR12 脱链。走查成员离线时被移除的情况：原会话立即失去在线访问权，Windows 重连明确获知撤权后清理项目数据，本人时段仅保留起止时间和本人备注。
-
-![成员撤权与个人时段保留](analysis/previews/membership-revocation-sequence.png)
-
-[打开 Mermaid 图源](analysis/membership-revocation-sequence.mmd)
-
-### 桌面离线保存与重连同步
-
-[UC-13](../requirements/srs.md#uc-13-管理登录和桌面离线同步) 区分权限暂不可核实、版本冲突和明确撤权。[UC-22](../requirements/srs.md#uc-22-验证保存重试与版本一致性) 可用同一操作重试验证一次生效。走查桌面已保存但响应丢失的场景，恢复后补传或重试原操作，同账号 Android 按 [UC-14](../requirements/srs.md#uc-14-处理-android-在线日常操作) 在线刷新已确认版本。
-
-![桌面离线保存与重连同步](analysis/previews/offline-sync-sequence.png)
-
-[打开 Mermaid 图源](analysis/offline-sync-sequence.mmd)
-
-### 资料访问与附件版本
-
-[UC-09](../requirements/srs.md#uc-09-维护工作区资料并关联任务) 的关联资料及 [UC-16](../requirements/srs.md#uc-16-管理附件版本与授权下载) 的版本读取和写入均受当前权限约束。上传 B 中断时从原入口下载 A；B 成功后恢复 A，核对当前版本内容与 A 相同且原 A、B 都留在历史中。撤权后用原入口再次请求，核对服务端拒绝返回附件。
-
-![资料访问与附件版本](analysis/previews/attachment-version-sequence.png)
-
-[打开 Mermaid 图源](analysis/attachment-version-sequence.mmd)
-
-### 工作区概览与日程查询
-
-[UC-24](../requirements/srs.md#uc-24-查看工作区概览) 从概览、日程和全局列表打开同一记录，[UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程) 按用户时区显示日、周视图。从概览改一项任务的状态，再从全局列表打开核对。使用有项目权限但无课程权限的账号查看同一项目，检查关联课程只有私有课程提示。
-
-![工作区概览与日程查询](analysis/previews/workspace-overview-sequence.png)
-
-[打开 Mermaid 图源](analysis/workspace-overview-sequence.mmd)
 
 ## 第 4 课走查结论
 
