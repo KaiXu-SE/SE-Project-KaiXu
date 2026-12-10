@@ -146,6 +146,8 @@
 
 按[手动暂停评审方案](../requirements/review-proposals.md#android-番茄钟手动暂停与继续)，计时中点「暂停」保留已累计时长，点「继续」核对并恢复同一会话。暂停时可确认结束，按已累计时长结算。走查时先计 13 分钟、暂停 5 分钟，暂停中结束仍按 13 分钟结算。单独再走「继续 1 分钟后结束」，预期累计 14 分钟并达标。
 
+另走查 [UC-17](../requirements/srs.md#uc-17-记录-android-在线番茄钟) 的重连核对失败。目标 20 分钟，先计 13 分钟再断网。重连后让首次核对超时，在提示重试时等待 5 分钟。已累计时长仍为 13 分钟。点「重试」并核对同一会话成功后，再计 1 分钟结束。累计值应为 14 分钟，断网和等待核对的时间均不计入。
+
 ![Android 在线番茄钟状态](analysis/previews/focus-session-state.png)
 
 [打开 Mermaid 图源](analysis/focus-session-state.mmd)

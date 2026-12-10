@@ -5,11 +5,13 @@ stateDiagram-v2
     state "手动暂停（待评审）" as ManualPaused
     state "断网暂停" as Paused
     state "核对原会话" as Checking
+    state "等待重试" as RetryPending
     state "已结束" as Ended
     Paused : 暂停累计有效时长
     ManualPaused : 保留已累计时长，暂停期间不累计
     ManualPaused : 断网后重连，核对原会话并保持暂停
     Checking : 核对同一会话及有效时长
+    RetryPending : 保持暂停，已累计时长保留
     Ended : 保存本次时长及达标结果
     [*] --> Ready : 选择本人时段
     Ready --> Running : 登录联网，确认开始
@@ -20,3 +22,5 @@ stateDiagram-v2
     Running --> Paused : 断网
     Paused --> Checking : 恢复联网
     Checking --> Running : 确认成功，继续计时
+    Checking --> RetryPending : 暂时失败，提示重试
+    RetryPending --> Checking : 在线点「重试」
