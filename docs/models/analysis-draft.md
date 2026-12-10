@@ -195,6 +195,8 @@
 
 [UC-09](../requirements/srs.md#uc-09-维护工作区资料并关联任务) 的关联资料及 [UC-16](../requirements/srs.md#uc-16-管理附件版本与授权下载) 的版本读取和写入均受当前权限约束。上传 B 中断时从原入口下载 A；B 成功后恢复 A，核对当前版本内容与 A 相同且原 A、B 都留在历史中。撤权后用原入口再次请求，核对服务端拒绝返回附件。
 
+按 [FR-R03](../requirements/srs.md#fr-r03) 和 [FR-R05](../requirements/srs.md#fr-r05) 检查上传期间的权限变化。先确认 A 为当前版本，让有编辑权限的成员开始上传 B，传输期间撤回该成员的权限。B 传输完成后，服务端应在发布前复核权限并拒绝发布 B。使用另一名仍有权的成员刷新，确认当前版本仍为 A，历史列表没有增加 B，原有历史版本可正常读取。
+
 ![资料访问与附件版本](analysis/previews/attachment-version-sequence.png)
 
 [打开 Mermaid 图源](analysis/attachment-version-sequence.mmd)

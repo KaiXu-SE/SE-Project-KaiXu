@@ -1,7 +1,7 @@
 ---
 config:
   sequence:
-    mirrorActors: false
+    mirrorActors: true
 ---
 sequenceDiagram
     actor U as 学生或项目成员
@@ -35,11 +35,18 @@ sequenceDiagram
                 alt 传输中断或 B 未完整保存
                     S-->>P: 返回失败，当前版本 A 及历史仍可读取
                     P-->>U: 提示失败及重试入口
-                else B 完整保存成功
-                    S->>R: 记录 B 的版本信息并切换当前版本
-                    R-->>S: 返回当前 B 和仍保留的旧版 A
-                    S-->>P: 返回版本更新结果
-                    P-->>U: 刷新当前版本及历史
+                else B 完整保存至待发布区
+                    Note over S,R: 切换当前版本前按当时的项目成员资格复核编辑权限。
+                    alt 上传期间权限已撤回
+                        S-->>P: 拒绝发布 B，当前版本仍为 A
+                        P-->>U: 提示已无权更新附件
+                        Note over S,R: 原有历史保留，仍有权的成员可按原入口读取。
+                    else 仍有编辑权限
+                        S->>R: 记录 B 的版本信息并切换当前版本
+                        R-->>S: 返回当前 B 和仍保留的旧版 A
+                        S-->>P: 返回版本更新结果
+                        P-->>U: 刷新当前版本及历史
+                    end
                 end
             end
         else 恢复旧版本 A
