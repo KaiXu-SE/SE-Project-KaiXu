@@ -2,15 +2,21 @@ stateDiagram-v2
     direction LR
     state "待开始" as Ready
     state "计时中" as Running
+    state "手动暂停（待评审）" as ManualPaused
     state "断网暂停" as Paused
     state "核对原会话" as Checking
     state "已结束" as Ended
     Paused : 暂停累计有效时长
+    ManualPaused : 保留已累计时长，暂停期间不累计
+    ManualPaused : 断网后重连，核对原会话并保持暂停
     Checking : 核对同一会话及有效时长
     Ended : 保存本次时长及达标结果
     [*] --> Ready : 选择本人时段
     Ready --> Running : 登录联网，确认开始
     Running --> Ended : 确认结束
+    Running --> ManualPaused : 在线点「暂停」
+    ManualPaused --> Checking : 在线点「继续」
+    ManualPaused --> Ended : 确认结束，结算已累计时长
     Running --> Paused : 断网
     Paused --> Checking : 恢复联网
     Checking --> Running : 确认成功，继续计时

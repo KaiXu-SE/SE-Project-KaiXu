@@ -16,7 +16,7 @@
 | 类图 | [外部事项与课表导入](#外部事项与课表导入) | `UC-03/04`、`UC-19`。来源记录、待确认候选与正式事项，以及课表批次与预览项。 | [Mermaid](analysis/external-intake.mmd) | [PNG](analysis/previews/external-intake.png) |
 | 状态图 | [任务状态](#任务状态) | `UC-02`、`UC-08`。待办、进行中、已完成；恢复成功回到待办，删除后时段脱离原任务。 | [Mermaid](analysis/task-state.mmd) | [PNG](analysis/previews/task-state.png) |
 | 状态图 | [项目邀请状态](#项目邀请状态) | `UC-10`。接受、失败重试、撤销、过期，已使用邀请重试时复核成员资格。 | [Mermaid](analysis/invitation-state.mmd) | [PNG](analysis/previews/invitation-state.png) |
-| 状态图 | [Android 在线番茄钟状态](#android-在线番茄钟状态) | `UC-17`。确认开始、断网暂停、重连核对及结束判定。 | [Mermaid](analysis/focus-session-state.mmd) | [PNG](analysis/previews/focus-session-state.png) |
+| 状态图 | [Android 在线番茄钟状态](#android-在线番茄钟状态) | `UC-17`。开始、断网恢复、结束判定，以及待评审的手动暂停、继续和结算。 | [Mermaid](analysis/focus-session-state.mmd) | [PNG](analysis/previews/focus-session-state.png) |
 | 顺序图 | [为同一任务安排私人时段](#为同一任务安排私人时段) | `UC-06/07`。新增、编辑或单独取消。编辑时排除原时段自身，重叠与超期可同时提示。 | [Mermaid](analysis/schedule-sequence.mmd) | [PNG](analysis/previews/schedule-sequence.png) |
 | 顺序图 | [完成任务并处理本人时段](#完成任务并处理本人时段) | `UC-08`、`UC-12`、`UC-22`。执行中时段截短、未来时段处置、权限和版本复核及重试。 | [Mermaid](analysis/completion-sequence.mmd) | [PNG](analysis/previews/completion-sequence.png) |
 | 顺序图 | [更新本人剩余估时](#更新本人剩余估时) | `UC-08`、`UC-12`。保存本人的剩余分钟，需要调整时只改选中的本人时段。 | [Mermaid](analysis/remaining-estimate-sequence.mmd) | [PNG](analysis/previews/remaining-estimate-sequence.png) |
@@ -143,6 +143,8 @@
 ### Android 在线番茄钟状态
 
 [UC-17](../requirements/srs.md#uc-17-记录-android-在线番茄钟) 从本人已有工作时段开始计时。断网暂停累计，重连后核对原会话和已确认时长再继续。专注记录仅本人可见，有效时长达到目标的 70% 即达标。走查目标为 20 分钟的两次会话，13 分钟未达标，14 分钟达标，两次的任务状态均保留原值。
+
+按[手动暂停评审方案](../requirements/review-proposals.md#android-番茄钟手动暂停与继续)，计时中点「暂停」保留已累计时长，点「继续」核对并恢复同一会话。暂停时可确认结束，按已累计时长结算。走查时先计 13 分钟、暂停 5 分钟，暂停中结束仍按 13 分钟结算。单独再走「继续 1 分钟后结束」，预期累计 14 分钟并达标。
 
 ![Android 在线番茄钟状态](analysis/previews/focus-session-state.png)
 
