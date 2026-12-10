@@ -2,7 +2,7 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 4 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
+本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 5 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
 
 [用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1（评审稿）](../requirements/traceability-matrix.md)
 
@@ -20,6 +20,7 @@
 | 顺序图 | [完成任务并处理本人时段](#完成任务并处理本人时段) | `UC-08`、`UC-12`、`UC-22`。执行中时段截短、未来时段处置、权限和版本复核及重试。 | [Mermaid](analysis/completion-sequence.mmd) | [PNG](analysis/previews/completion-sequence.png) |
 | 顺序图 | [更新本人剩余估时](#更新本人剩余估时) | `UC-08`、`UC-12`。保存本人的剩余分钟，需要调整时只改选中的本人时段。 | [Mermaid](analysis/remaining-estimate-sequence.mmd) | [PNG](analysis/previews/remaining-estimate-sequence.png) |
 | 顺序图 | [外部候选核对与确认](#外部候选核对与确认) | `UC-03/04`。授权范围、人工确认、重复识别和来源变化。 | [Mermaid](analysis/intake-confirmation-sequence.mmd) | [PNG](analysis/previews/intake-confirmation-sequence.png) |
+| 顺序图 | [成员撤权与个人时段保留](#成员撤权与个人时段保留) | `UC-10/12`。立即收回访问权、旧入口拒绝及桌面失权清理。 | [Mermaid](analysis/membership-revocation-sequence.mmd) | [PNG](analysis/previews/membership-revocation-sequence.png) |
 
 ## 课堂走查
 
@@ -175,6 +176,18 @@
 ![外部候选核对与确认](analysis/previews/intake-confirmation-sequence.png)
 
 [打开 Mermaid 图源](analysis/intake-confirmation-sequence.mmd)
+
+### 成员撤权与个人时段保留
+
+[UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问) 撤回项目读写和附件访问权限后，相关个人时段按 [UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排) 和 BR12 脱链。走查成员离线时被移除的情况：原会话立即失去在线访问权，Windows 重连明确获知撤权后清理项目数据，本人时段仅保留起止时间和本人备注。
+
+Android 走查时，让成员打开项目详情，所有者将其移除。成员刷新并收到明确失权结果后，原项目内容收起，页面显示「你已无权访问此项目」和「返回工作区列表」。返回后可打开其他已授权工作区。另走查断网和请求超时，预期先看到连接提示，待恢复连接并确认失权后才显示撤权提示。
+
+补走查 [UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排) 的双项目场景。让同一成员在 A、B 两个项目各保存一条待同步操作和一个本人时段，离线期间只撤回 A 的权限。Windows 重连确认 A 失权后，检查队列只清理 A 的待同步操作，A 的本人时段仍保留起止和个人备注，并解除项目关联。B 的操作仍可补传，B 的时段仍保有原任务关联，个人日程也可正常打开。
+
+![成员撤权与个人时段保留](analysis/previews/membership-revocation-sequence.png)
+
+[打开 Mermaid 图源](analysis/membership-revocation-sequence.mmd)
 
 ## 第 4 课走查结论
 
