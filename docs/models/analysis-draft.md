@@ -177,6 +177,8 @@
 
 [UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问) 撤回项目读写和附件访问权限后，相关个人时段按 [UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排) 和 BR12 脱链。走查成员离线时被移除的情况：原会话立即失去在线访问权，Windows 重连明确获知撤权后清理项目数据，本人时段仅保留起止时间和本人备注。
 
+Android 走查时，让成员打开项目详情，所有者将其移除。成员刷新并收到明确失权结果后，原项目内容收起，页面显示「你已无权访问此项目」和「返回工作区列表」。返回后可打开其他已授权工作区。另走查断网和请求超时，预期先看到连接提示，待恢复连接并确认失权后才显示撤权提示。
+
 ![成员撤权与个人时段保留](analysis/previews/membership-revocation-sequence.png)
 
 [打开 Mermaid 图源](analysis/membership-revocation-sequence.mmd)

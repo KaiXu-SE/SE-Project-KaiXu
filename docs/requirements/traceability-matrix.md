@@ -4,6 +4,8 @@
 
 需求基线总任务见 [#11][issue-11]，本版由 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 跟踪组内复核。`FR-S07` 与 `FR-T02` 沿用[任务完成与恢复的走查结论](../models/analysis-draft.md#第-4-课走查结论)。图源和预览索引见[分析模型](../models/analysis-draft.md#图源与预览)。业务追溯依据见[访谈](interviews.md)、[调研目标](research-report.md#4-业务目标与衡量方式)及章程对应章节，Issue 按「用户故事」列的顺序列出。候选方案见[需求评审方案](review-proposals.md)。
 
+[FR-C09](srs.md#fr-c09) 的 Android 刷新、失权提示、返回工作区与断网分支见[成员撤权走查](../models/analysis-draft.md#成员撤权与个人时段保留)。
+
 | 需求与验收点 | 用例 | 模型元素或验收依据 | 用户故事 | Issue | 增量 | 调研或章程依据 | 业务目标 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [FR-W01 创建与编辑工作区](srs.md#fr-w01) | [UC-01](srs.md#uc-01-管理课程与项目工作区) | [项目与成员资格](../models/analysis/project-membership.mmd) · 「工作区」的名称；校验、取消和权限失败见 UC-01 | [US-01](user-stories.md#us-01创建与管理课程及项目工作区) | [#14][issue-14] | M1 | [IV-01](interviews.md#iv-01)、[IV-03](interviews.md#iv-03) | BG-02、BG-03 |
