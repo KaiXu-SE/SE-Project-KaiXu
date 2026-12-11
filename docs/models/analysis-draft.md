@@ -2,7 +2,7 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 6 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
+本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 7 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
 
 [用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1（评审稿）](../requirements/traceability-matrix.md)
 
@@ -22,6 +22,7 @@
 | 顺序图 | [外部候选核对与确认](#外部候选核对与确认) | `UC-03/04`。授权范围、人工确认、重复识别和来源变化。 | [Mermaid](analysis/intake-confirmation-sequence.mmd) | [PNG](analysis/previews/intake-confirmation-sequence.png) |
 | 顺序图 | [成员撤权与个人时段保留](#成员撤权与个人时段保留) | `UC-10/12`。立即收回访问权、旧入口拒绝及桌面失权清理。 | [Mermaid](analysis/membership-revocation-sequence.mmd) | [PNG](analysis/previews/membership-revocation-sequence.png) |
 | 顺序图 | [桌面离线保存与重连同步](#桌面离线保存与重连同步) | `UC-13/14/22`。待同步恢复、权限和版本校验、响应丢失与跨端刷新。 | [Mermaid](analysis/offline-sync-sequence.mmd) | [PNG](analysis/previews/offline-sync-sequence.png) |
+| 顺序图 | [资料访问与附件版本](#资料访问与附件版本) | `UC-09/16`。资料授权读取、上传中断保护和恢复历史版本。 | [Mermaid](analysis/attachment-version-sequence.mmd) | [PNG](analysis/previews/attachment-version-sequence.png) |
 
 ## 课堂走查
 
@@ -201,6 +202,16 @@ Android 走查时，让成员打开项目详情，所有者将其移除。成员
 ![桌面离线保存与重连同步](analysis/previews/offline-sync-sequence.png)
 
 [打开 Mermaid 图源](analysis/offline-sync-sequence.mmd)
+
+### 资料访问与附件版本
+
+[UC-09](../requirements/srs.md#uc-09-维护工作区资料并关联任务) 的关联资料及 [UC-16](../requirements/srs.md#uc-16-管理附件版本与授权下载) 的版本读取和写入均受当前权限约束。上传 B 中断时从原入口下载 A；B 成功后恢复 A，核对当前版本内容与 A 相同且原 A、B 都留在历史中。撤权后用原入口再次请求，核对服务端拒绝返回附件。
+
+按 [FR-R03](../requirements/srs.md#fr-r03) 和 [FR-R05](../requirements/srs.md#fr-r05) 检查上传期间的权限变化。先确认 A 为当前版本，让有编辑权限的成员开始上传 B，传输期间撤回该成员的权限。B 传输完成后，服务端应在发布前复核权限并拒绝发布 B。使用另一名仍有权的成员刷新，确认当前版本仍为 A，历史列表没有增加 B，原有历史版本可正常读取。
+
+![资料访问与附件版本](analysis/previews/attachment-version-sequence.png)
+
+[打开 Mermaid 图源](analysis/attachment-version-sequence.mmd)
 
 ## 第 4 课走查结论
 
