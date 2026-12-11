@@ -12,7 +12,7 @@
 | `docs/design/` | 概要设计、详细设计、API 契约与架构决策记录（ADR） | 第 6–7 课建设 |
 | `docs/testing/` | 测试计划、测试用例与测试报告 | 编码与迭代阶段建设 |
 | `docs/iterations/` | 迭代计划、回顾报告与会议/课堂反馈记录 | 迭代阶段建设 |
-| `docs/ai/` | AI 使用台账与期末《AI 使用报告》 | 持续维护 |
+| `docs/ai/` | AI 使用台账、开发问题与 AI 使用实践记录目录及期末《AI 使用报告》 | 持续维护 |
 
 ## 当前已建文档
 
@@ -37,3 +37,5 @@
 ### AI 使用记录
 
 - [AI 使用台账](ai/usage-log.md)
+- [开发问题与 AI 使用实践记录目录](ai/dev-logs/README.md)
+- [个人记录模板](ai/dev-logs/_template.md)

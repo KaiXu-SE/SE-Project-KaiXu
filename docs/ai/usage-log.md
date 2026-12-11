@@ -20,8 +20,10 @@
 | 2026-12-09 | [第 4 课分析模型草稿][issue-43] | OpenAI Codex 辅助按 PR #44 的评审补画任务删除与恢复、邀请接受失败和任务完成并发重试。 | 已核对 SRS 映射、走查预期与三张图的预览。实际操作结果待实现后验收。 |
 | 2026-12-09 | [归档第 4 课走查结论][issue-47] | OpenAI Codex 根据项目组 12 月 4 日确认的两项规则，同步需求条目、验收场景、模型图及追溯矩阵。 | 已核对时段截短和恢复到待办的文档映射，并重新渲染两张模型图。 |
 | 2026-12-09 | [分析模型定稿][issue-49] | OpenAI Codex 辅助补充排期取消分支，生成预览并回填需求追溯。 | 模型与矩阵交组员复核，按实际走查结果记录验收。 |
+| 2026-12-11 | [开发问题与 AI 使用记录目录][issue-57] | Antigravity（Gemini）辅助起草开发问题与 AI 使用实践记录目录规范、个人记录模板并更新文档索引。 | 已执行文档结构校验、提交空白检查及相对链接与 UTF-8 核对；目录规范与模板待非作者成员人工评审确认。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
 [issue-47]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/47
 [issue-49]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49
+[issue-57]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/57
