@@ -2,7 +2,7 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 3 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
+本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、2 张状态图和 4 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
 
 [用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1（评审稿）](../requirements/traceability-matrix.md)
 
@@ -19,6 +19,7 @@
 | 顺序图 | [为同一任务安排私人时段](#为同一任务安排私人时段) | `UC-06/07`。新增、编辑或单独取消。编辑时排除原时段自身，重叠与超期可同时提示。 | [Mermaid](analysis/schedule-sequence.mmd) | [PNG](analysis/previews/schedule-sequence.png) |
 | 顺序图 | [完成任务并处理本人时段](#完成任务并处理本人时段) | `UC-08`、`UC-12`、`UC-22`。执行中时段截短、未来时段处置、权限和版本复核及重试。 | [Mermaid](analysis/completion-sequence.mmd) | [PNG](analysis/previews/completion-sequence.png) |
 | 顺序图 | [更新本人剩余估时](#更新本人剩余估时) | `UC-08`、`UC-12`。保存本人的剩余分钟，需要调整时只改选中的本人时段。 | [Mermaid](analysis/remaining-estimate-sequence.mmd) | [PNG](analysis/previews/remaining-estimate-sequence.png) |
+| 顺序图 | [外部候选核对与确认](#外部候选核对与确认) | `UC-03/04`。授权范围、人工确认、重复识别和来源变化。 | [Mermaid](analysis/intake-confirmation-sequence.mmd) | [PNG](analysis/previews/intake-confirmation-sequence.png) |
 
 ## 课堂走查
 
@@ -163,6 +164,18 @@
 ![更新本人剩余估时](analysis/previews/remaining-estimate-sequence.png)
 
 [打开 Mermaid 图源](analysis/remaining-estimate-sequence.mmd)
+
+### 外部候选核对与确认
+
+[UC-03](../requirements/srs.md#uc-03-核对群消息提取候选) 只处理用户核对后的已选消息文本，[UC-04](../requirements/srs.md#uc-04-拉取并确认-canvas-作业) 在授权范围内只读获取作业。按[自动获取评审方案](../requirements/review-proposals.md#外部来源自动获取)，首次配置 Canvas Token 和授权课程后由软件按同步时机读取变更。授权群聊的新消息由接收组件送入绑定工作区，软件在本地初筛。发送给外部 AI 前仍要展示接收方和拟发送文本并由用户确认。两条入口均接回原候选核对流程。
+
+走查时，只做一次配置，之后在选定课程发布作业并修改截止日期，再在已绑定群中分别发送一条作业通知和一条闲聊。全程不点手动拉取，核对新作业出现待核对候选、改期出现字段差异、作业通知进入候选而闲聊不生成候选。比较群消息收到时与用户确认发送后的外部 AI 请求记录。重复确认同一 Canvas 作业只产生一条正式任务，来源撤回时仍可使用原任务及其状态。
+
+补走查 [UC-03](../requirements/srs.md#uc-03-核对群消息提取候选) 的异步取消。先记下候选列表和正式任务，再选一条已授权消息并确认发送。确认请求已经发出，在 AI 返回前取消这次提取，然后让该请求返回结果。软件应丢弃迟到结果，候选列表和已有候选字段保持原值，正式任务数量和内容保持原值。
+
+![外部候选核对与确认](analysis/previews/intake-confirmation-sequence.png)
+
+[打开 Mermaid 图源](analysis/intake-confirmation-sequence.mmd)
 
 ## 第 4 课走查结论
 
