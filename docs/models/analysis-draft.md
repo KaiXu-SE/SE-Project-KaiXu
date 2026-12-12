@@ -2,9 +2,9 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、3 张状态图和 8 张顺序图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
+本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、3 张状态图、8 张顺序图和 3 张活动图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
 
-[用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1（评审稿）](../requirements/traceability-matrix.md)
+[用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1（评审稿）](../requirements/traceability-matrix.md) · [分析类 CRC 卡索引](crc-cards.md#crc-卡索引)
 
 ## 图源与预览
 
@@ -25,6 +25,40 @@
 | 顺序图 | [桌面离线保存与重连同步](#桌面离线保存与重连同步) | `UC-13/14/22`。待同步恢复、权限和版本校验、响应丢失与跨端刷新。 | [Mermaid](analysis/offline-sync-sequence.mmd) | [PNG](analysis/previews/offline-sync-sequence.png) |
 | 顺序图 | [资料访问与附件版本](#资料访问与附件版本) | `UC-09/16`。资料授权读取、上传中断保护和恢复历史版本。 | [Mermaid](analysis/attachment-version-sequence.mmd) | [PNG](analysis/previews/attachment-version-sequence.png) |
 | 顺序图 | [工作区概览与日程查询](#工作区概览与日程查询) | `UC-05/24`。按权限聚合原记录、筛选和关联课程隐私。 | [Mermaid](analysis/workspace-overview-sequence.mmd) | [PNG](analysis/previews/workspace-overview-sequence.png) |
+| 活动图 | [手动创建任务](#手动创建任务) | [UC-02](../requirements/srs.md#uc-02-创建和维护任务)。本地录入、工作区归属、取消与保存失败。 | [Mermaid](analysis/create-task-activity.mmd) | [PNG](analysis/previews/create-task-activity.png) |
+| 活动图 | [安排多个个人时段](#安排多个个人时段) | [UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期)。新增、调整、取消和排期校验。 | [Mermaid](analysis/schedule-session-activity.mmd) | [PNG](analysis/previews/schedule-session-activity.png) |
+| 活动图 | [完成个人任务与处理本人时段](#完成个人任务与处理本人时段) | [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-02](../requirements/srs.md#uc-02-创建和维护任务)。完成时截短执行中时段，恢复成功回到待办。 | [Mermaid](analysis/complete-personal-task-activity.mmd) | [PNG](analysis/previews/complete-personal-task-activity.png) |
+
+## 关键用例活动图
+
+活动图按 [Issue #62](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/62) 核对现行 SRS。关联模型里的候选分支按 [Issue #61](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/61) 所列状态评审，相关走查与定稿由 [Issue #49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 跟踪。
+
+### 手动创建任务
+
+| 走查场景 | 预期结果 |
+| --- | --- |
+| Windows 本地模式下只填有效标题，直接保存 | 创建一项待办的独立任务，无工作区。全局列表打开该任务。 |
+| 粘贴标题，选择课程工作区后保存 | 只创建一条任务，两个列表打开的是同一任务标识。重启后仍能按原归属打开。 |
+| 提交空标题，另走一次中途取消 | 空标题提示补全并保留已填字段。取消录入结束流程。两种情况均没有新增正式任务。 |
+| 模拟本地保存未写入，再从原输入重试成功 | 失败时提示原因并保留输入。重试成功后只出现一项任务。 |
+
+### 安排多个个人时段
+
+| 走查场景 | 预期结果 |
+| --- | --- |
+| 同一任务新增周二、周四两个时段，尝试将周四结束写成早于或等于开始 | 保留错误输入供修正。合法保存后，可在任务详情和日程核对两条时段。 |
+| 调整周四原时段，分别让新时间与原时段、其他时段或固定事件重叠 | 校验排除正在编辑的原时段。与其他安排重叠会提示，首尾相接可以直接保存。 |
+| 截止日期为周五，调整到用户时区的周六 | 提示超期。改期或确认本次例外后按当前日程复核，再更新原时段，原截止日期保持周五。 |
+| 取消周四时段，分别模拟未写入和已保存但响应丢失 | 未写入保留原日程。结果待确认时沿用原操作重试，仅取消周四时段，任务与周二时段仍可查询。 |
+
+### 完成个人任务与处理本人时段
+
+| 走查场景 | 预期结果 |
+| --- | --- |
+| 本人有历史、14:00–15:00 执行中、两条未来时段，在 14:30 确认完成 | 执行中的时段保存为 14:00–14:30，未来时段按选择保留或取消，历史时段仍可查，任务状态与时段变更一并保存。 |
+| 无本人未来时段时确认完成 | 可直接确认。若仍有执行中的时段，保存时照常截短。 |
+| 关闭完成确认，另模拟一次完成确认未写入 | 两种路径均保留原任务状态和时段。确认未写入时保留本次选择供重试。 |
+| 对已完成任务模拟恢复确认未写入，再重试成功 | 未写入时仍为已完成。成功后回到待办并可重新排期（任务未归档时），保留已截短的时段，不重建已取消的时段。 |
 
 ## 课堂走查
 

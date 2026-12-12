@@ -33,6 +33,7 @@
 - [需求评审方案](requirements/review-proposals.md)
 - [用例图与关键场景](models/use-cases.md)
 - [KaiXu 分析模型](models/analysis-draft.md)
+- [KaiXu 分析类 CRC 卡](models/crc-cards.md#crc-卡索引)
 
 ### AI 使用记录
 

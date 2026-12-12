@@ -1,0 +1,24 @@
+flowchart TD
+    Start((开始)) --> Operation{"打开个人任务并选择操作"}
+    Operation -->|完成未完成任务| List["列出本人执行中与未来时段"]
+    List --> Future{"有未来时段？"}
+    Future -->|有| Choice["选择保留或取消清单中的未来时段"]
+    Future -->|无| Confirm{"确认完成？"}
+    Choice --> Confirm
+    Confirm -->|关闭| End((结束))
+    Confirm -->|确认| Save["记录完成时刻，尝试一并保存任务状态与时段处置<br/>执行中时段截到完成时刻，未来时段按选择处置"]
+    Save --> Saved{"完成保存成功？"}
+    Saved -->|否，确认未写入| Failed["提示失败，保留原任务状态、原时段和本次选择"]
+    Failed --> Confirm
+    Saved -->|是| Done["显示已完成，退出待排池，历史时段保留"]
+    Done --> Restore{"是否恢复为未完成？"}
+    Operation -->|恢复已完成任务| Restore
+    Restore -->|退出| End
+    Restore -->|确认恢复| RestoreSave["尝试保存恢复，目标状态为待办"]
+    RestoreSave --> Restored{"恢复保存成功？"}
+    Restored -->|否，确认未写入| RestoreFailed["提示失败，任务仍为已完成，可重试"]
+    RestoreFailed --> Restore
+    Restored -->|是| Todo["任务回到待办，未归档任务可重新排期<br/>保留截短后的时段，已取消时段不重建"]
+    Todo --> End
+    Unchanged["关闭完成确认时，本次任务状态和所有时段保持原值"]
+    Unchanged -.- Confirm
