@@ -25,6 +25,7 @@
 | 2026-12-13 | [UC-02 手动创建任务][issue-62] | OpenAI Codex 辅助按 SRS 绘制活动图、渲染预览并整理走查与需求追溯。 | 已核对图源、PNG 预览和文档入口。组内走查和非作者审核待完成。 |
 | 2026-12-13 | [UC-06/07 多个个人时段排期][issue-62] | OpenAI Codex 辅助按 SRS 绘制活动图、渲染预览并整理走查与需求追溯。 | 已核对图源、PNG 预览和文档入口。组内走查和非作者审核待完成。 |
 | 2026-12-13 | [UC-08 完成个人任务][issue-62] | OpenAI Codex 辅助按 SRS 绘制活动图、渲染预览并整理走查与需求追溯。 | 已核对图源、PNG 预览和文档入口。组内走查和非作者审核待完成。 |
+| 2026-12-13 | [分析类 CRC 卡][issue-62] | OpenAI Codex 辅助按四张领域类图整理 25 张 CRC 卡并补充文档入口。 | 已核对类名、卡片索引及需求和用例链接。职责与协作者待组内复核。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
