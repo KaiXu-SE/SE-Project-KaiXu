@@ -1,7 +1,7 @@
 flowchart TD
     Start((开始)) --> Open["在 Windows 本地模式打开新建任务"]
     Open --> Input["键入或粘贴标题，按需填写其他字段"]
-    Input --> Scope{"选择了工作区？"}
+    Input --> Scope{"是否关联工作区？"}
     Scope -->|是| Linked["选择课程或项目工作区"]
     Scope -->|否| Independent["作为独立任务"]
     Linked --> Action{"保存还是取消？"}
