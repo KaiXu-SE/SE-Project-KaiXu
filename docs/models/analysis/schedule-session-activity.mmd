@@ -1,0 +1,60 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 39
+    rankSpacing: 50.75
+---
+flowchart TD
+    %% PNG 预览用 Mermaid CLI 11.12.0 和 Mermaid 11.17.2 渲染，参数为 -w 3000 -s 2 -b white。
+    Start((开始)) --> Operation{"本次操作"}
+    Operation -->|新增，选择任务| Task{"任务可排期？"}
+    Task -->|否| Blocked["说明不能新增的原因<br/>保留原日程"]
+    Blocked --> Stop((结束))
+    Task -->|是| Add["填写新时段的起止时间"]
+    Operation -->|调整| Edit["从日程选中本人已有时段<br/>归档后仍可调整起止时间"]
+    Operation -->|取消单个时段| Pick["从日程选中本人已有时段<br/>工作区归档后仍可取消"]
+
+    Pick --> Cancel{"确认取消？"}
+    Cancel -->|否| End((结束))
+    Cancel -->|是| CancelSave["核对归属，先查原操作回执<br/>首次写入只取消所选时段"]
+    CancelSave --> CancelResult{"取消结果"}
+    CancelResult -->|未收到响应| Pending["显示结果待确认<br/>保留本次操作"]
+    Pending --> RetryChoice{"是否重试？"}
+    RetryChoice -->|暂不重试| Defer["保留待确认状态"]
+    Defer --> End
+    RetryChoice -->|是| Retry["沿用原操作标识和<br/>所选时段标识重试"]
+    Retry --> CancelSave
+    CancelResult -->|未写入| CancelFail["说明原因，保留原时段<br/>可重试或放弃"]
+    CancelFail --> Cancel
+    CancelResult -->|成功或复用原回执| Result
+
+    Add --> Submit{"是否提交？"}
+    Edit --> Submit
+    Submit -->|退出| End
+    Submit -->|提交| Validate{"结束晚于开始？"}
+    Validate -->|否| Invalid["提示结束须晚于开始<br/>保留输入"]
+    Invalid --> Revise["修改起止时间<br/>清除原例外确认"]
+    Revise --> Submit
+    Validate -->|是| Check["按当前日程和截止项复核<br/>调整时排除原时段自身<br/>新增时复核任务排期资格"]
+    Check --> Warn{"复核结果"}
+    Warn -->|新增资格失效| Blocked
+    Warn -->|重叠或超期未确认| Reasons["列出重叠对象和超期原因<br/>两者可同时提示"]
+    Reasons --> Choice{"如何处理提示？"}
+    Choice -->|改填时间| Revise
+    Choice -->|确认当前例外| Validate
+    Choice -->|退出| Exit((结束))
+
+    Warn -->|可保存| Save["新增一条时段，或按原标识<br/>只更新所选时段"]
+    Save --> Saved{"保存成功？"}
+    Saved -->|否，确认未写入| SaveFail["说明保存失败原因<br/>保留原输入和原日程"]
+    SaveFail -->|直接重试| Validate
+    SaveFail -->|修改时间| Revise
+    SaveFail -->|退出| End
+    Saved -->|是| Result["刷新日程和任务详情<br/>保留原任务、截止项<br/>及其他时段"]
+    Result -->|继续安排同一任务| Operation
+    Result -->|结束本次安排| End
+
+    Eligibility["本人有排期权限<br/>且任务未完成、未归档"]
+    Eligibility -.- Task
+    Rule["按半开区间检查本人的<br/>固定事件和工作时段<br/>首尾相接不算重叠<br/>日期型截止按用户时区"]
+    Rule -.- Check
