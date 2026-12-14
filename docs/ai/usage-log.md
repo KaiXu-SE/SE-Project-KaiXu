@@ -25,6 +25,8 @@
 | 2026-12-13 | [UC-02 手动创建任务][issue-62] | OpenAI Codex 辅助按 SRS 绘制活动图、渲染预览并整理走查与需求追溯。 | 已核对图源、PNG 预览和文档入口。组内走查和非作者审核待完成。 |
 | 2026-12-13 | [UC-06/07 多个个人时段排期][issue-62] | OpenAI Codex 辅助按 SRS 绘制活动图、渲染预览并整理走查与需求追溯。 | 已核对图源、PNG 预览和文档入口。组内走查和非作者审核待完成。 |
 | 2026-12-13 | [UC-08 完成个人任务][issue-62] | OpenAI Codex 辅助按 SRS 绘制活动图、渲染预览并整理走查与需求追溯。 | 已核对图源、PNG 预览和文档入口。组内走查和非作者审核待完成。 |
+| 2026-12-14 | [UC-06/07 排期活动图][issue-62] · [PR #65 评审](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/65#pullrequestreview-6329801937) | OpenAI Codex 辅助拆分新增与已有时段入口，补充保存失败后的选择，重绘预览并更新走查表。 | 已用 Mermaid CLI 渲染并核对箭头，23 条模型路径覆盖全部 51 条有向连线。文档与空白检查通过。修订待非作者人工复核，未实测产品。 |
+| 2026-12-14 | [UC-06/07 排期活动图版式][issue-62] · [PR #65](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/65) | OpenAI Codex 依照原图恢复取消、调整、新增三条并排分支，用 Mermaid CLI 11.12.0 重绘预览，保留归档规则和保存失败后的三种选择。 | 同比例对照原图和修订图，均为 4910×4208。26 条模型路径覆盖全部 44 条有向连线，另核对两条规则注释。文档和空白检查通过。归档后处理单个时段、修改后再校验及取消重试待非作者人工复核，未实测客户端。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
