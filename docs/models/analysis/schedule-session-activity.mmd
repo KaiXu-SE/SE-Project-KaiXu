@@ -8,10 +8,14 @@ flowchart TD
     Cancel -->|否| End((结束))
     Cancel -->|是| CancelSave["按原标识核对归属并保存取消"]
     CancelSave --> CancelResult{"取消结果"}
+    CancelResult -->|未收到响应| Pending["显示结果待确认，保留本次操作"]
+    Pending --> RetryChoice{"是否重试？"}
+    RetryChoice -->|暂不重试| Defer["保留待确认状态"]
+    Defer --> End
+    RetryChoice -->|是| Retry["沿用原操作标识和内容重试"]
+    Retry --> CancelSave
     CancelResult -->|确认未写入| CancelFail["提示失败，保留原时段，可重试"]
     CancelFail --> Cancel
-    CancelResult -->|未收到响应| Retry["沿用原操作标识和内容核对或重试"]
-    Retry --> CancelSave
     CancelResult -->|成功或返回原保存结果| Result
     Add --> Submit{"提交还是退出？"}
     Edit --> Submit
