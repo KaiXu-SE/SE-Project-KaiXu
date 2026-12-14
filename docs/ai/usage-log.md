@@ -24,6 +24,7 @@
 | 2026-12-11 | [开发问题与 AI 使用记录目录][issue-57] | Antigravity（Gemini）辅助起草开发问题与 AI 使用实践记录目录规范、个人记录模板并更新文档索引。 | 已执行文档结构校验、提交空白检查及相对链接与 UTF-8 核对；目录规范与模板待非作者成员人工评审确认。 |
 | 2026-12-13 | [UC-02 手动创建任务][issue-62] | OpenAI Codex 辅助按 SRS 绘制活动图、渲染预览并整理走查与需求追溯。 | 已核对图源、PNG 预览和文档入口。组内走查和非作者审核待完成。 |
 | 2026-12-13 | [UC-06/07 多个个人时段排期][issue-62] | OpenAI Codex 辅助按 SRS 绘制活动图、渲染预览并整理走查与需求追溯。 | 已核对图源、PNG 预览和文档入口。组内走查和非作者审核待完成。 |
+| 2026-12-14 | [UC-06/07 排期活动图][issue-62] · [PR #65 评审](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/65#pullrequestreview-6329801937) | OpenAI Codex 辅助拆分新增与已有时段入口，补充保存失败后的选择，重绘预览并更新走查表。 | 已用 Mermaid CLI 渲染并核对箭头，23 条模型路径覆盖全部 51 条有向连线。文档与空白检查通过。修订待非作者人工复核，未实测产品。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
