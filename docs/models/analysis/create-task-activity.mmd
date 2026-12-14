@@ -1,0 +1,25 @@
+flowchart TD
+    Start((开始)) --> Open["在 Windows 本地模式打开新建任务"]
+    Open --> Input["键入或粘贴标题，按需填写其他字段"]
+    Input --> Scope{"是否关联工作区？"}
+    Scope -->|是| Linked["选择课程或项目工作区"]
+    Scope -->|否| Independent["作为独立任务"]
+    Linked --> Action{"保存还是取消？"}
+    Independent --> Action
+    Action -->|取消| End((结束))
+    Action -->|保存| Title{"标题有效？"}
+    Title -->|否| Missing["提示补全标题，保留输入"]
+    Missing --> Input
+    Title -->|是| Write["尝试在本地保存一条待办任务"]
+    Write --> Saved{"保存成功？"}
+    Saved -->|否| Failed["说明保存失败的原因<br/>保留已填字段和工作区选择"]
+    Failed --> Recovery{"如何处理？"}
+    Recovery -->|修改字段| Edit["返回原表单修改字段<br/>未修改的内容保持不变"]
+    Edit --> Action
+    Recovery -->|直接重试| Write
+    Recovery -->|取消| End
+    Saved -->|是| List["在全局列表显示任务；有归属时也在工作区列表显示"]
+    List --> Detail["从可用列表按同一任务标识打开详情"]
+    Detail --> End
+    Note["取消、标题无效或确认保存未写入时，正式任务数量保持原值"]
+    Note -.- Action
