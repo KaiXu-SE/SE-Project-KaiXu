@@ -2,9 +2,9 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-本版用于 [#49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 的定稿评审，共有 4 张领域类图、3 张状态图、8 张顺序图和 3 张活动图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
+分析模型已通过[组内评审](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49#issuecomment-7831548636)并定稿。共 18 张图，包括 4 张领域类图、3 张状态图、8 张顺序图和 3 张活动图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
 
-[用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1（评审稿）](../requirements/traceability-matrix.md) · [分析类 CRC 卡索引](crc-cards.md#crc-卡索引)
+[用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1](../requirements/traceability-matrix.md) · [分析类 CRC 卡索引](crc-cards.md#crc-卡索引)
 
 ## 图源与预览
 
