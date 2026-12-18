@@ -6,7 +6,9 @@
 
 ![任务、资料和个人安排的实体关系](diagrams/core.png)
 
-图中连线按起点、终点顺序标注基数。例如 `workspace → task` 的 `0..1 : 0..*` 表示任务可独立存在，一个工作区可容纳多条任务。绿色实体的数据仅本人可以读取。为便于阅读，图中省略创建人、修改人等辅助关系。
+表头下逐行列出主要属性。`PK` 表示主键，`FK` 表示外键，`PK/FK` 表示该列同时是主键的一部分和外键。多列标有 `PK` 时共同组成复合主键。字段名后的 `?` 表示可空。
+
+图中连线按起点、终点顺序标注基数。例如 `workspace → task` 的 `0..1 : 0..*` 表示任务可独立存在，一个工作区可容纳多条任务。绿色实体的数据仅本人可以读取。连线只展示主要关系，其他外键的目标见下表。
 
 下表描述 PostgreSQL 逻辑结构。除单列或复合主键另有标注外，主键统一为 `id UUID`。箭头指向外键目标，问号表示可空。时间点为带时区时间戳，纯日期为 DATE，分钟数为整数，实体版本为从 1 递增的整数。
 
@@ -16,26 +18,28 @@
 | workspace | owner_user_id → app_user、kind、name、linked_course_id? → workspace、visibility、status、version | 仅项目可关联课程，归档后内容只读。关联不继承权限 |
 | task | workspace_id? → workspace、created_by → app_user、assignee_user_id? → app_user、title、status、priority、deadline_date?、deadline_at?、estimated_minutes?、version | 标题去空白后必填。截止精度二选一或均空。状态为 TODO、IN_PROGRESS、COMPLETED |
 | fixed_event | workspace_id? → workspace、owner_user_id → app_user、title、starts_at、ends_at、version | 结束晚于开始，独立事件归本人 |
-| work_session | task_id? → task、owner_user_id → app_user、starts_at、ends_at、note、cancelled_at?、detached_at?、version | 创建时必须关联可排任务。解除关联后 task_id 为空并记录脱离时间 |
+| work_session | task_id? → task、owner_user_id → app_user、starts_at、ends_at、note?、cancelled_at?、detached_at?、version | 创建时必须关联可排任务。解除关联后 task_id 为空并记录脱离时间 |
 | task_user_state | 主键 (task_id → task, user_id → app_user)、remaining_minutes?、version | 每人每任务至多一行。未填写与剩余 0 分钟含义不同 |
 | focus_session | user_id → app_user、task_id? → task、work_session_id? → work_session、target_minutes、status、segments、result | 仅本人可关联本人时段，按有效片段结算，不改任务状态 |
 | resource | workspace_id → workspace、name、kind、url?、text_content?、current_attachment_id? → resource_attachment、version | 按种类校验链接、正文或附件，当前版本须属于本资料 |
 | resource_task_link | 主键 (task_id → task, resource_id → resource)、created_at | 两端工作区相同。删除引用不删除实体 |
-| resource_attachment | resource_id → resource、version_no、restored_from_version_no?、created_by → app_user、file_name、size_bytes、sha256、data、completed_at? | (resource_id, version_no) 唯一。旧版恢复产生新版本，未完成上传不能成为当前版本 |
+| resource_attachment | resource_id → resource、version_no、restored_from_version_no?、created_by → app_user、file_name、size_bytes、sha256、data?、completed_at? | (resource_id, version_no) 唯一。旧版恢复产生新版本，未完成上传不能成为当前版本 |
 
 ## 2. 协作、同步与来源
 
 ![项目权限、设备会话与外部候选的实体关系](diagrams/access.png)
 
+紫色表记录同步操作与范围版本，橙色表记录外部来源及候选。`sync_scope` 以范围键独立寻址，与操作回执没有直接外键。虚线表示邀请被接受后才建立的成员资格关联。
+
 | 表 | 主要字段与外键 | 数据约束 |
 | --- | --- | --- |
-| refresh_session | user_id → app_user、device_id、family_id、token_hash、expires_at、revoked_at? | 按设备撤销，刷新时轮换令牌 |
+| refresh_session | user_id → app_user、device_id?、family_id、token_hash、expires_at、revoked_at? | 按设备撤销，刷新时轮换令牌 |
 | workspace_member | workspace_id → workspace、user_id → app_user、role、status、joined_at、left_at? | 同一账号在同一项目最多一条有效资格。退出后保留历史 |
 | project_invitation | workspace_id → workspace、inviter_user_id → app_user、token_hash、expires_at、membership_id? → workspace_member、accepted_at?、revoked_at? | 锁定邀请后检查有效期与消费状态，一次接受至多建立一条资格 |
 | ownership_transfer | workspace_id → workspace、from_user_id / to_user_id → app_user、status、version | 接任者须为有效成员。接受前所有者不变 |
-| operation_log | 主键 (user_id → app_user, id)、device_id、entity_id、operation_type、base_version、payload_hash、status、result | id 对应 operationId。相同用户和操作号只能对应一种请求内容 |
+| operation_log | 主键 (user_id → app_user, id)、device_id?、entity_id、operation_type、base_version?、payload_hash、status、result? | id 对应 operationId。相同用户和操作号只能对应一种请求内容 |
 | sync_scope | 主键 scope_key、revision、updated_at | 个人或工作区范围变化时递增。不能据此推断某一实体可写 |
-| source_connection | user_id → app_user、source_type、external_account_id、scope、status、last_success_at | (user_id, source_type, external_account_id) 唯一 |
+| source_connection | user_id → app_user、source_type、external_account_id、scope、status、last_success_at? | (user_id, source_type, external_account_id) 唯一 |
 | source_credential | 主键 source_connection_id → source_connection、ciphertext、nonce、key_version | 每个连接至多一份加密凭据，密钥单独管理 |
 | intake_candidate | user_id → app_user、source_connection_id? → source_connection、external_record_id?、source_version、status、target_task_id? → task、target_event_id? → fixed_event、version | 同一候选至多指向一种正式对象。无稳定标识时由用户核对，禁止仅凭标题合并 |
 
