@@ -1,0 +1,67 @@
+# 数据库设计
+
+[概要设计](overview-draft.md) · [核心 ER 图源](diagrams/core.dot) · [协作与来源 ER 图源](diagrams/access.dot)
+
+## 1. 个人计划与工作区
+
+![任务、资料和个人安排的实体关系](diagrams/core.png)
+
+图中连线按起点、终点顺序标注基数。例如 `workspace → task` 的 `0..1 : 0..*` 表示任务可独立存在，一个工作区可容纳多条任务。绿色实体的数据仅本人可以读取。为便于阅读，图中省略创建人、修改人等辅助关系。
+
+下表描述 PostgreSQL 逻辑结构。除单列或复合主键另有标注外，主键统一为 `id UUID`。箭头指向外键目标，问号表示可空。时间点为带时区时间戳，纯日期为 DATE，分钟数为整数，实体版本为从 1 递增的整数。
+
+| 表 | 主要字段与外键 | 数据约束 |
+| --- | --- | --- |
+| app_user | email、password_hash、display_name、timezone、status | 邮箱规范化后唯一，保存口令摘要 |
+| workspace | owner_user_id → app_user、kind、name、linked_course_id? → workspace、visibility、status、version | 仅项目可关联课程，归档后内容只读。关联不继承权限 |
+| task | workspace_id? → workspace、created_by → app_user、assignee_user_id? → app_user、title、status、priority、deadline_date?、deadline_at?、estimated_minutes?、version | 标题去空白后必填。截止精度二选一或均空。状态为 TODO、IN_PROGRESS、COMPLETED |
+| fixed_event | workspace_id? → workspace、owner_user_id → app_user、title、starts_at、ends_at、version | 结束晚于开始，独立事件归本人 |
+| work_session | task_id? → task、owner_user_id → app_user、starts_at、ends_at、note、cancelled_at?、detached_at?、version | 创建时必须关联可排任务。解除关联后 task_id 为空并记录脱离时间 |
+| task_user_state | 主键 (task_id → task, user_id → app_user)、remaining_minutes?、version | 每人每任务至多一行。未填写与剩余 0 分钟含义不同 |
+| focus_session | user_id → app_user、task_id? → task、work_session_id? → work_session、target_minutes、status、segments、result | 仅本人可关联本人时段，按有效片段结算，不改任务状态 |
+| resource | workspace_id → workspace、name、kind、url?、text_content?、current_attachment_id? → resource_attachment、version | 按种类校验链接、正文或附件，当前版本须属于本资料 |
+| resource_task_link | 主键 (task_id → task, resource_id → resource)、created_at | 两端工作区相同。删除引用不删除实体 |
+| resource_attachment | resource_id → resource、version_no、restored_from_version_no?、created_by → app_user、file_name、size_bytes、sha256、data、completed_at? | (resource_id, version_no) 唯一。旧版恢复产生新版本，未完成上传不能成为当前版本 |
+
+## 2. 协作、同步与来源
+
+![项目权限、设备会话与外部候选的实体关系](diagrams/access.png)
+
+| 表 | 主要字段与外键 | 数据约束 |
+| --- | --- | --- |
+| refresh_session | user_id → app_user、device_id、family_id、token_hash、expires_at、revoked_at? | 按设备撤销，刷新时轮换令牌 |
+| workspace_member | workspace_id → workspace、user_id → app_user、role、status、joined_at、left_at? | 同一账号在同一项目最多一条有效资格。退出后保留历史 |
+| project_invitation | workspace_id → workspace、inviter_user_id → app_user、token_hash、expires_at、membership_id? → workspace_member、accepted_at?、revoked_at? | 锁定邀请后检查有效期与消费状态，一次接受至多建立一条资格 |
+| ownership_transfer | workspace_id → workspace、from_user_id / to_user_id → app_user、status、version | 接任者须为有效成员。接受前所有者不变 |
+| operation_log | 主键 (user_id → app_user, id)、device_id、entity_id、operation_type、base_version、payload_hash、status、result | id 对应 operationId。相同用户和操作号只能对应一种请求内容 |
+| sync_scope | 主键 scope_key、revision、updated_at | 个人或工作区范围变化时递增。不能据此推断某一实体可写 |
+| source_connection | user_id → app_user、source_type、external_account_id、scope、status、last_success_at | (user_id, source_type, external_account_id) 唯一 |
+| source_credential | 主键 source_connection_id → source_connection、ciphertext、nonce、key_version | 每个连接至多一份加密凭据，密钥单独管理 |
+| intake_candidate | user_id → app_user、source_connection_id? → source_connection、external_record_id?、source_version、status、target_task_id? → task、target_event_id? → fixed_event、version | 同一候选至多指向一种正式对象。无稳定标识时由用户核对，禁止仅凭标题合并 |
+
+## 3. Windows 本地库
+
+Room 管理 SQLite 表。游客库与各账号库独立，业务主键在离线创建时生成，上传后继续使用。共享成员、来源凭据、附件授权与完整操作日志由服务端维护。
+
+| 本地表 | 保存内容与同步方式 |
+| --- | --- |
+| workspaces、tasks、fixed_events、resources | 本地工作区、任务、事件和资料。保留对象标识与版本，按授权范围刷新 |
+| work_sessions、personal_estimates | 本人时段与本人估时。单独同步，禁止写入共享任务正文 |
+| sync_outbox | operation_id 主键，记录 scope_key、对象、操作类型、基础版本、本地修订、依赖、载荷与状态。按状态和创建时间取待处理项 |
+| sync_scope_state | 以 scope_key 区分同步范围。分页应用成功后才推进对应进度 |
+
+升级前关闭写入并创建一致性备份。迁移后核验表结构、外键和抽样任务关联，成功后才启用新库。失败则恢复备份并用旧版本打开，保留诊断信息。验收包含离线未补传的操作。
+
+## 4. 事务与查询设计
+
+- **完成任务（BR03）。** 校验写权限和任务版本，同一事务更新任务、截短本人执行中时段并按选择处理未来时段。历史及其他人时段不变。恢复只将任务改为待办。
+- **撤权与删除（BR08、12、15）。** 失效资格和范围版本一起提交。删除任务或失去访问权时，按受影响用户解除时段关联，清理共享详情。归档仍允许本人处理已有时段，禁止给归档任务新增时段。
+- **接受来源变更（BR04、05）。** 按用户、来源类型、外部账号及稳定记录号定位已有目标。核对候选版本后，将用户选定字段和候选处理结果一起提交，保留私人安排、负责人和引用。
+- **附件发布（NFR-R04）。** 先分配版本并接收正文，核对大小与摘要后再切换当前指针。失败仍指向原版，恢复历史版本同样经过发布流程。
+- **查询路径。** 工作时段按 (owner_user_id, starts_at)、任务按 (workspace_id, status)、资料按 (workspace_id, name) 建索引。日周视图筛选“开始早于窗口结束且结束晚于窗口开始”，覆盖跨午夜的记录。先按权限缩小范围，再拼装概览。
+
+## 5. 第三范式检查
+
+账号资料只由账号 ID 决定，成员资格只存关联及角色，避免在每个项目重复邮箱。任务与资料的多对多关系拆成关联表，引用时间依赖整个组合键。个人估时由任务和用户共同决定，任务名、用户姓名均不随估时重复保存。附件文件名、摘要属于具体版本，当前版本指针不复制文件内容。
+
+需单独检查的字段有专注片段集合与操作回执快照。它们按整个会话或命令读写，不能用上述关系表的检查替代对嵌套数据的审查。如果需要按单个片段跨会话统计，应拆为以会话 ID 和片段序号为键的明细表。当前版本指针与所有者角色通过事务保持一致，评审时检查失败回滚。

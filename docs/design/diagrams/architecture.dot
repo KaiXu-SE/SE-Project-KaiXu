@@ -1,0 +1,24 @@
+digraph G {
+graph [bgcolor="#ffffff",pad=0.25,nodesep=0.35,ranksep=0.55,dpi=130,fontname="Microsoft YaHei"]
+node [shape=box,style="rounded,filled",fillcolor="#edf5fc",color="#6599be",fontcolor="#14334e",fontname="Microsoft YaHei",fontsize=12,margin="0.17,0.10"]
+edge [fontname="Microsoft YaHei",fontsize=10,color="#587189",fontcolor="#344e66",arrowsize=0.65]
+win [label="Windows  ·  Compose Desktop\n本地与账号模式"]
+android [label="Android  ·  Compose\n在线模式"]
+shared [label="Kotlin Multiplatform 共享层\nViewModel → UseCase → Repository",fillcolor="#d5e9fa"]
+local [label="Windows 本地数据源\nRoom / SQLite",shape=box3d]
+http [label="网络数据源\nREST / JSON"]
+api [label="FastAPI  ·  模块化单体\n身份与协作   |   工作区   |   任务   |   日程与专注\n资料   |   来源接入   |   同步",fillcolor="#d9f2ec",color="#378477"]
+pg [label="PostgreSQL\n业务表与操作回执",shape=box3d]
+redis [label="Redis\n限流与短期状态",shape=box3d]
+jobs [label="来源作业与适配器",fillcolor="#fff2d6",color="#c29747"]
+ext [label="Canvas 只读  /  AI 提取（扩展）",fillcolor="#fff2d6",color="#c29747"]
+win -> shared
+android -> shared
+shared -> local [label="仅桌面"]
+shared -> http [label="在线或补传"]
+http -> api [label="HTTPS  /api/v1"]
+api -> pg
+api -> redis
+api -> jobs
+jobs -> ext
+}
