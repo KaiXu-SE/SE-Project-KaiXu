@@ -1,0 +1,176 @@
+digraph G {
+graph [bgcolor="#ffffff",pad=0.22,nodesep=0.36,ranksep=0.46,dpi=150,fontname="Microsoft YaHei"]
+node [shape=none,margin=0,fontname="Microsoft YaHei",fontsize=11,fontcolor="#17324a"]
+edge [fontname="Microsoft YaHei",fontsize=10,color="#59738b",fontcolor="#344e66",arrowsize=0.65,label="1 : 0..*"]
+w [label=<
+  <TABLE BORDER="1" COLOR="#244e76" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#244e76" CELLPADDING="6"><FONT COLOR="white"><B>workspace</B>  ·  课程与项目</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">owner_user_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">linked_course_id?</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">kind</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">name</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">visibility</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">status</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">version</TD></TR>
+  </TABLE>
+>]
+u [label=<
+  <TABLE BORDER="1" COLOR="#244e76" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#244e76" CELLPADDING="6"><FONT COLOR="white"><B>app_user</B>  ·  账号</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">email</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">password_hash</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">display_name</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">timezone</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">status</TD></TR>
+  </TABLE>
+>]
+i [label=<
+  <TABLE BORDER="1" COLOR="#244e76" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#244e76" CELLPADDING="6"><FONT COLOR="white"><B>project_invitation</B>  ·  邀请</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">workspace_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">inviter_user_id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">membership_id?</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">token_hash</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">expires_at</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">accepted_at?</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">revoked_at?</TD></TR>
+  </TABLE>
+>]
+m [label=<
+  <TABLE BORDER="1" COLOR="#244e76" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#244e76" CELLPADDING="6"><FONT COLOR="white"><B>workspace_member</B>  ·  成员资格</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">workspace_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">user_id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">role</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">status</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">joined_at</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">left_at?</TD></TR>
+  </TABLE>
+>]
+o [label=<
+  <TABLE BORDER="1" COLOR="#244e76" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#244e76" CELLPADDING="6"><FONT COLOR="white"><B>ownership_transfer</B>  ·  交接申请</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">workspace_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">from_user_id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">to_user_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">status</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">version</TD></TR>
+  </TABLE>
+>]
+h [label=<
+  <TABLE BORDER="1" COLOR="#244e76" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#244e76" CELLPADDING="6"><FONT COLOR="white"><B>refresh_session</B>  ·  设备会话</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">user_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">device_id?</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">family_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">token_hash</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">expires_at</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">revoked_at?</TD></TR>
+  </TABLE>
+>]
+g [label=<
+  <TABLE BORDER="1" COLOR="#505783" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#505783" CELLPADDING="6"><FONT COLOR="white"><B>operation_log</B>  ·  操作回执</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#505783" POINT-SIZE="9"><B>PK/FK</B></FONT></TD><TD ALIGN="LEFT">user_id</TD></TR>
+    <TR><TD><FONT COLOR="#505783" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#505783" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">device_id?</TD></TR>
+    <TR><TD><FONT COLOR="#505783" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">entity_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#505783" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">operation_type</TD></TR>
+    <TR><TD><FONT COLOR="#505783" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">base_version?</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#505783" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">payload_hash</TD></TR>
+    <TR><TD><FONT COLOR="#505783" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">status</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#505783" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">result?</TD></TR>
+  </TABLE>
+>]
+v [label=<
+  <TABLE BORDER="1" COLOR="#505783" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#505783" CELLPADDING="6"><FONT COLOR="white"><B>sync_scope</B>  ·  同步范围</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#505783" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">scope_key</TD></TR>
+    <TR><TD><FONT COLOR="#505783" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">revision</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#505783" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">updated_at</TD></TR>
+  </TABLE>
+>]
+c [label=<
+  <TABLE BORDER="1" COLOR="#925519" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#925519" CELLPADDING="6"><FONT COLOR="white"><B>source_connection</B>  ·  来源连接</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD><FONT COLOR="#925519" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">user_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">source_type</TD></TR>
+    <TR><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">external_account_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">scope</TD></TR>
+    <TR><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">status</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">last_success_at?</TD></TR>
+  </TABLE>
+>]
+k [label=<
+  <TABLE BORDER="1" COLOR="#925519" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#925519" CELLPADDING="6"><FONT COLOR="white"><B>source_credential</B>  ·  授权凭据</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B>PK/FK</B></FONT></TD><TD ALIGN="LEFT">source_connection_id</TD></TR>
+    <TR><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">ciphertext</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">nonce</TD></TR>
+    <TR><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">key_version</TD></TR>
+  </TABLE>
+>]
+b [label=<
+  <TABLE BORDER="1" COLOR="#925519" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#925519" CELLPADDING="6"><FONT COLOR="white"><B>intake_candidate</B>  ·  候选</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD><FONT COLOR="#925519" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">user_id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">source_connection_id?</TD></TR>
+    <TR><TD><FONT COLOR="#925519" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">target_task_id?</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">target_event_id?</TD></TR>
+    <TR><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">external_record_id?</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">source_version</TD></TR>
+    <TR><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">status</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#925519" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">version</TD></TR>
+  </TABLE>
+>]
+t [label=<
+  <TABLE BORDER="1" COLOR="#244e76" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#244e76" CELLPADDING="6"><FONT COLOR="white"><B>task</B>  ·  任务</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">workspace_id?</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">created_by</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">assignee_user_id?</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">title</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">status</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">priority</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">deadline_date?</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">deadline_at?</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">estimated_minutes?</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">version</TD></TR>
+  </TABLE>
+>]
+e [label=<
+  <TABLE BORDER="1" COLOR="#244e76" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD COLSPAN="2" BGCOLOR="#244e76" CELLPADDING="6"><FONT COLOR="white"><B>fixed_event</B>  ·  固定事件</FONT></TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>PK</B></FONT></TD><TD ALIGN="LEFT">id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">workspace_id?</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B>FK</B></FONT></TD><TD ALIGN="LEFT">owner_user_id</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">title</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">starts_at</TD></TR>
+    <TR><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">ends_at</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD><FONT COLOR="#244e76" POINT-SIZE="9"><B> </B></FONT></TD><TD ALIGN="LEFT">version</TD></TR>
+  </TABLE>
+>]
+u -> w [label="1 : 0..*  拥有"]
+w -> i
+w -> m
+w -> o
+i -> m [label="0..1 : 0..1",style=dashed]
+u -> m
+u -> h
+u -> g
+u -> c
+c -> k [label="1 : 0..1"]
+c -> b [label="0..1 : 0..*"]
+b -> t [label="0..* : 0..1"]
+b -> e [label="0..* : 0..1"]
+g -> v [style=invis,label=""]
+}
