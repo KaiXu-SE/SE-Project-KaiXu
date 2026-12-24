@@ -29,6 +29,7 @@
 | 2026-12-13 | [分析类 CRC 卡][issue-62] | OpenAI Codex 辅助按四张领域类图整理 25 张 CRC 卡并补充文档入口。 | 已核对类名、卡片索引及需求和用例链接。职责与协作者待组内复核。 |
 | 2026-12-14 | [UC-06/07 排期活动图][issue-62] · [PR #65 评审](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/65#pullrequestreview-6329801937) | OpenAI Codex 辅助拆分新增与已有时段入口，补充保存失败后的选择，重绘预览并更新走查表。 | 已用 Mermaid CLI 渲染并核对箭头，23 条模型路径覆盖全部 51 条有向连线。文档与空白检查通过。修订待非作者人工复核，未实测产品。 |
 | 2026-12-14 | [UC-06/07 排期活动图版式][issue-62] · [PR #65](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/65) | OpenAI Codex 依照原图恢复取消、调整、新增三条并排分支，用 Mermaid CLI 11.12.0 重绘预览，保留归档规则和保存失败后的三种选择。 | 同比例对照原图和修订图，均为 4910×4208。26 条模型路径覆盖全部 44 条有向连线，另核对两条规则注释。文档和空白检查通过。归档后处理单个时段、修改后再校验及取消重试待非作者人工复核，未实测客户端。 |
+| 2026-12-23 | [概要设计 #75](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/75) · [PR #79 评审](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/79#pullrequestreview-6490084737) | OpenAI Codex 对照 SRS 和顺序图，补充候选与目标版本校验、排期例外复查和本人估时写入条件，同步事务说明与 OpenAPI。 | 文档、空白、OpenAPI 3.1 校验通过。55 个字段样例与 40 个独立规则模拟样例符合预期。修改待非作者人工复核，未实测客户端、服务端或数据库并发。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43

@@ -11,11 +11,12 @@ M1 用户动作调用本地接口，断网也能完成。M2 起账号模式开�
 | 首页 → 工作区 | overview(workspaceId, dateRange) | 返回当前有权查看的任务、事件与资料摘要。关联课程独立过滤，拒绝访问时清空旧视图 |
 | 任务编辑器 → 任务 | createTask(id, title, workspaceId?, deadline?) | 返回任务与保存状态。标题去首尾空白后按 UTF-16 计 1–120 单元。独立任务允许工作区为空 |
 | 日历 → 排期 | checkConflicts(taskId, startsAt, endsAt, excludeSessionId?) | 返回重叠项和截止警告。结束不晚于开始则拒绝。修改时排除原时段 |
+| 日历 → 排期 | saveSession(session, baseVersion?, confirmedOverlaps?, confirmedDeadline?) | 调整时校验本人时段版本。写入前复查两类例外，未确认时保留输入并返回最新检查结果 |
 | 排程 → 日历 | acceptDraft(sessions) | 确认时复查任务与时间范围，返回已保存时段。过期草案保留草稿并提示重新核对 |
 | 任务 → 排期 | complete(taskId, baseVersion, sessionPolicy) | 同一事务返回新任务和本人时段处理计数。失败全部回滚 |
 | 资料 → 权限与任务 | linkResource(resourceId, taskId) | 校验资格和工作区一致性。返回引用，拒绝跨区关联 |
 | 同步 → 协作 | reconcileScopes(knownScopes) | 返回仍可见范围、变化版本及失效范围。核验超时只暂停，明确撤权才清除 |
-| 来源 → 任务或事件 | accept(candidateId, candidateVersion, targetType, fields) | 返回确认结果和正式对象标识。版本变化先重新比较，不能覆盖本地未选字段 |
+| 来源 → 任务或事件 | accept(candidateId, candidateVersion, targetType, fields, workspaceId?, targetId?, targetVersion?) | 更新时同时校验候选和已核对的目标，返回确认结果和正式对象标识。仅写入选定字段 |
 
 重叠判定为 `a.start < b.end && b.start < a.end`。只给日期时按用户时区比较自然日，次日才逾期。有偏移量的时间先还原为时间点再显示。外部时间含义不明确时交给用户核对。
 
@@ -44,17 +45,35 @@ M1 用户动作调用本地接口，断网也能完成。M2 起账号模式开�
 | POST /ownership-transfers/{transferId}:accept | 交接标识、当前接任人 | 原子切换所有者，过期申请拒绝 |
 | POST /tasks | id、title，可选 workspaceId 和截止 | 201，返回带版本的任务。共享响应排除本人估时、时段与专注信息 |
 | POST /tasks/{taskId}:complete、:reopen | baseVersion，完成时另传 sessionPolicy | 200，完成返回任务和处理计数，恢复返回待办任务 |
-| PUT /tasks/{taskId}/my-state | remainingMinutes、本人状态的 baseVersion | 返回本人的剩余分钟与独立版本，空值表示清除 |
+| PUT /tasks/{taskId}/my-state | 请求头 Idempotency-Key，正文必传 remainingMinutes、baseVersion | 返回本人剩余分钟和新版本。首次填写传空版本，更新与清空须匹配本人估时版本 |
 | GET /events、GET /work-sessions | 日期范围 | 分别返回可见固定事件和本人时段。客户端按时间合并 |
-| POST /work-sessions:check-conflicts | 起止时间，可选 taskId、excludeSessionId | 仅检查，返回 conflicts、deadlineWarning、requiresConfirmation |
-| POST /work-sessions、PATCH /work-sessions/{sessionId} | 创建传 id、taskId、startsAt、endsAt，调整传版本与变更字段 | 保存本人时段。重叠经确认后提交 overlapConfirmed。Android 仅调整已有时段 |
+| POST /work-sessions:check-conflicts | 起止时间，可选 taskId、excludeSessionId | 仅预览。conflicts 非空或 deadlineWarning 非空时 requiresConfirmation 为 true |
+| POST /work-sessions、PATCH /work-sessions/{sessionId} | 创建传 id、taskId、startsAt、endsAt，调整传 baseVersion 与变更字段。按需附 confirmedOverlaps、confirmedDeadline | 复查后保存本人时段，保留原任务截止项。Android 仅调整已有时段 |
 | POST /work-sessions:accept-draft | sessions，1–100 个不同 ID 的时段 | 按草案批量确认，重复 ID 需修正 |
 | POST /resources/{resourceId}/links | taskId | 同区且有权访问时建立引用 |
 | POST /resources/{resourceId}/attachments:presign | 文件名、长度、摘要等元数据 | 分配上传目标。上传后调用 /resources/{resourceId}/attachments/{versionNo}:complete 发布 |
 | POST /resources/{resourceId}/attachments/{versionNo}:restore | 历史版本编号 | 创建新版本。下载时通过 /attachments/{attachmentId}/download-url 获取授权 |
 | POST /focus-sessions、POST /focus-sessions/{sessionId}:stop | 客户端会话号、目标分钟或待结算会话 | 记录专注状态并结算本人有效时间，不改变任务完成状态 |
 | POST /sources/{sourceId}:retrieve、POST /timetable:import | 已授权来源或课表数据 | 返回读取进度或候选，未确认前不写正式日历 |
-| POST /candidates/{candidateId}:accept | candidateVersion、targetType、fields、可选 workspaceId | 目标为 TASK 或 EVENT。候选改变时重新核对 |
+| POST /candidates/{candidateId}:accept | candidateVersion、targetType、fields、可选 workspaceId。更新另传 targetId 和 targetVersion | 目标为 TASK 或 EVENT。核对后返回正式对象标识，冲突时重新比较 |
+
+### 候选确认（FR-I03、FR-I04）
+
+核对页展示候选版本。已有目标时同时读取目标类型、标识和版本。新建时省略 `targetId` 和 `targetVersion`，只允许在没有关联目标时创建。更新时两项必须成对传入核对时的值，缺一项返回 422。
+
+保存前复核权限、必填字段、工作区归属和来源关联。同一来源版本、同一确认内容的重试复用原结果。若候选版本、目标标识或目标版本已变，或另一端已确认不同内容，返回 409，保持候选与正式记录原值。客户端保留仍有权访问的输入，重新展示差异供用户核对。
+
+### 排期例外（FR-S05、FR-S06）
+
+对同一任务、时段和起止时间，用户确认重叠后用 `confirmedOverlaps` 逐项回传 `conflicts` 中的 `kind`、`entityId` 和 `version`。确认超期后用 `confirmedDeadline` 回传 `deadlineWarning` 中的截止项。仅超期时只传后者，两类同时出现时分别确认。修改排期输入后重新检查，不能沿用原确认。
+
+创建、调整、确认草案及离线补传都在写入前按当前数据逐段复查。只检查本人日程，调整时排除原时段。结束时间晚于截止时刻才算超期，纯日期以用户时区次日零点为界。新增或发生变化的重叠、尚未确认的超期或变更后仍超期的截止项均阻止写入。在线保存返回 409 和最新检查结果，保留输入供改期或重新确认。保留超期时段不改任务截止项。
+
+### 本人剩余估时（FR-S08、NFR-R03）
+
+任务须未完成且本人仍有访问权。首次填写传 `baseVersion: null` 和 0–100000 的整数分钟，仅在本人尚无该任务的估时记录时创建版本 1。更新或清空传当前本人估时的正整数版本。`remainingMinutes: null` 表示清空，保留记录并递增版本，0 表示剩余零分钟。漏传任一字段或首次即清空返回 422。
+
+同一操作号与相同请求重试复用回执。不同操作并发首次填写，或两端基于同一版本修改、清空时，只有先提交的操作成功。后者收到 409，保留输入并读取本人最新估时供比较。补传沿用相同规则，`baseVersion` 必须放在操作外层。
 
 ### 完成任务示例
 
