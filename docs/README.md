@@ -10,6 +10,7 @@
 | `docs/requirements/` | 调研计划、访谈记录、竞品分析、调研报告、用户故事、SRS 与追溯矩阵 | [SRS v1.0 已发布](https://github.com/KaiXu-SE/SE-Project-KaiXu/releases/tag/srs-v1.0)，需求追溯矩阵 v1 已定稿 |
 | `docs/models/` | 需求分析模型与图源文件（用例图、类图、状态图、顺序图等） | 分析模型已定稿，含 18 张图和 25 张分析类 CRC 卡。第 4 课已归档任务完成与恢复的走查结论，并回填对应的需求追溯关系 |
 | [`docs/design/`](design/README.md) | 概要设计、数据库、接口契约与架构决策记录（ADR） | 第 6 课 · v1.0 |
+| [`docs/planning/`](planning/iteration-plan.md) | 开发迭代计划、任务分工与里程碑验收标准 | #83 组内评审稿，2026-12-25 至 2027-01-07 |
 | `docs/testing/` | 测试计划、测试用例与测试报告 | 编码与迭代阶段建设 |
 | `docs/iterations/` | 迭代计划、回顾报告与会议/课堂反馈记录 | 迭代阶段建设 |
 | `docs/ai/` | AI 使用台账、开发问题与 AI 使用实践记录目录及期末《AI 使用报告》 | 持续维护 |
@@ -21,6 +22,7 @@
 - [KaiXu 项目章程](governance/project-charter.md)
 - [KaiXu 软件开发过程模型选型](governance/process-model.md)
 - [团队成员与角色分工](governance/team.md)
+- [开发迭代计划与里程碑验收标准（评审稿）](planning/iteration-plan.md)
 
 ### 需求调研与分析
 - [调研计划表](requirements/research-plan.md)
