@@ -1,0 +1,21 @@
+digraph Planning {
+graph [pad=.25,nodesep=.42,ranksep=.55,dpi=145]
+node [shape=record,style=filled,fontname="Microsoft YaHei",fontsize=11,fillcolor="#edf6ff",color="#5085ac",fontcolor="#193850",margin=".58,.12"]
+edge [color="#567386",arrowsize=.7,fontname="Microsoft YaHei",fontsize=10]
+vm [label="{TaskEditorViewModel|state: TaskEditorUiState|save(): Unit}"]
+uc [label="{CreateTaskUseCase|tasks: TaskRepository|invoke(input: TaskInput): SaveResult}"]
+port [label="{«interface» TaskRepository|create(task: Task): SaveResult\ncomplete(id: UUID, version: Long, policy: Policy): Completion\nreopen(id: UUID, version: Long): Task\n}"]
+impl [label="{DefaultTaskRepository|local: LocalStore?\nremote: TaskApi?\n|create(task: Task): SaveResult}"]
+vm -> uc -> port
+impl -> port [arrowhead=empty,style=dashed]
+node [fillcolor="#e8f6f1",color="#418e7a"]
+t [label="{Task|id: UUID\nworkspaceId: UUID?\ntitle: String\nstatus: TaskStatus\ndeadline: Deadline?\nversion: Long\n|canSchedule(): Boolean}"]
+s [label="{WorkSession|id: UUID\ntaskId: UUID?\nownerId: UUID\nstartsAt, endsAt: Instant\ncancelledAt: Instant?\nversion: Long\n|overlaps(range: Range): Boolean}"]
+r [label="{ScheduleRepository|checkConflicts(input: SlotInput): Check\nsaveSession(input: SlotInput, proof: Proof): SaveResult\n}"]
+port -> t [style=dashed,label="读写"]
+r -> s [style=dashed,label="读写"]
+t -> s [dir=none,taillabel="0..1",headlabel="0..*",labeldistance=2,label="任务关联"]
+{rank=same;vm;uc}
+{rank=same;impl;port;r}
+{rank=same;t;s}
+}

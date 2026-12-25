@@ -1,5 +1,7 @@
 # KaiXu 需求追溯矩阵 v1
 
+[构件与需求映射](../design/detailed-design.md#调用契约与追溯)按 FR 编号定位接口和依赖，[构件验证](../design/detailed-design.md#8-构件验证)按 UC 编号列出测试输入及预期结果。
+
 每行对应一个现行需求和至少一个验收用例。先从「需求与验收点」打开 SRS 条目，再从「用例」查看场景，最后在「模型元素或验收依据」查看可编辑图源与具体元素，或按对应规约完成验收。性能、易用性和升级等条目记录验收方法，实际结果随测试和走查留档。
 
 需求基线总任务见 [#11][issue-11]，本版已通过[组内复核](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49#issuecomment-7831548636)并定稿。`FR-S07` 与 `FR-T02` 沿用[任务完成与恢复的走查结论](../models/analysis-draft.md#第-4-课走查结论)。图源和预览索引见[分析模型](../models/analysis-draft.md#图源与预览)。业务追溯依据见[访谈](interviews.md)、[调研目标](research-report.md#4-业务目标与衡量方式)及章程对应章节，Issue 按「用户故事」列的顺序列出。候选方案见[需求评审方案](review-proposals.md)。
