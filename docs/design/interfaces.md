@@ -1,6 +1,6 @@
 # 接口设计
 
-[概要设计](overview-draft.md) · [OpenAPI 3.1 核心路径](openapi.yaml) · [表结构](database.md)
+[概要设计](overview.md) · [OpenAPI 3.1 核心路径](openapi.yaml) · [表结构](database.md)
 
 M1 用户动作调用本地接口，断网也能完成。M2 起账号模式开放 HTTP 接口。下表列出模块间的逻辑契约，方法名用于设计讨论。网络契约覆盖创建、排期检查、完成、恢复、估时和补传，其他路径在本文约定业务输入与结果。
 
@@ -12,7 +12,7 @@ M1 用户动作调用本地接口，断网也能完成。M2 起账号模式开�
 | 任务编辑器 → 任务 | createTask(id, title, workspaceId?, deadline?) | 返回任务与保存状态。标题去首尾空白后按 UTF-16 计 1–120 单元。独立任务允许工作区为空 |
 | 日历 → 排期 | checkConflicts(taskId, startsAt, endsAt, excludeSessionId?) | 返回重叠项和截止警告。结束不晚于开始则拒绝。修改时排除原时段 |
 | 日历 → 排期 | saveSession(session, baseVersion?, confirmedOverlaps?, confirmedDeadline?) | 调整时校验本人时段版本。写入前复查两类例外，未确认时保留输入并返回最新检查结果 |
-| 排程 → 日历 | acceptDraft(sessions) | 确认时复查任务与时间范围，返回已保存时段。过期草案保留草稿并提示重新核对 |
+| 排程 → 日历 | acceptDraft(sessions) | 生成时将后续阶段安排在前置阶段结束后。确认时复查任务依赖和日程，若新增会议占用建议时段则暂停写入，保留原日程并提示重新排程。通过后只保存选定时段 |
 | 任务 → 排期 | complete(taskId, baseVersion, sessionPolicy) | 同一事务返回新任务和本人时段处理计数。失败全部回滚 |
 | 资料 → 权限与任务 | linkResource(resourceId, taskId) | 校验资格和工作区一致性。返回引用，拒绝跨区关联 |
 | 同步 → 协作 | reconcileScopes(knownScopes) | 返回仍可见范围、变化版本及失效范围。核验超时只暂停，明确撤权才清除 |

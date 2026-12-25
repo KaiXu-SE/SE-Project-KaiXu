@@ -1,0 +1,29 @@
+digraph KaiXu {
+graph [rankdir=LR,bgcolor="white",pad=.25,nodesep=.26,ranksep=.45,dpi=145]
+node [shape=box,style="rounded,filled",fontname="Microsoft YaHei",fontsize=11,color="#5886ab",fillcolor="#edf6ff",fontcolor="#183955",margin=".32,.14"]
+edge [color="#668799",arrowsize=.65,fontname="Microsoft YaHei",fontsize=9,fontcolor="#345066"]
+ui [label="Compose 界面\nViewModel"]
+use [label="共享业务动作\nUseCase"]
+repo [label="Repository 接口\nDefault 实现"]
+ui -> use [label="事件"]
+use -> repo [label="领域命令"]
+node [fillcolor="#e2f5ee",color="#398775"]
+local [label="Windows · Room\n本地事务与发件箱"]
+sync [label="同步协调器\n核权 / 补传 / 拉取"]
+api [label="在线接口\n会话与请求解析"]
+repo -> local [label="本地读写"]
+repo -> api [label="在线请求"]
+local -> sync [label="待提交操作"]
+sync -> api [label="同步请求"]
+node [fillcolor="#fff5e6",color="#bc8744"]
+svc [label="应用服务\n命令分派与事务"]
+api -> svc
+auth [label="身份与协作\n权限与范围"]
+base [label="工作区与资料\n概览 / 引用 / 版本"]
+task [label="任务与日程\n任务 / 时段 / 估时"]
+extra [label="排程与专注\n草案 / 有效片段"]
+feed [label="来源接入\n候选与字段差异"]
+svc -> {auth base task extra feed}
+db [label="服务端 Repository\n业务数据与操作回执",fillcolor="#edf6ff",color="#5886ab"]
+{auth base task extra feed} -> db
+}
