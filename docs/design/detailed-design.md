@@ -8,6 +8,10 @@
 
 ![客户端、本地存储、同步和服务端构件](diagrams/components.png)
 
+![客户端读写路径与十个业务构件的对外接口](diagrams/component-interfaces.png)
+
+[编辑源文件（Draw.io）](diagrams/component-interfaces.drawio)
+
 平台入口 AppGraph 根据运行端和会话装配依赖。Compose 页面收集 ViewModel 的 StateFlow，通过回调提交动作。共享 UseCase 处理领域输入，Repository 实现负责在领域模型、Room 实体和 HTTP DTO 之间转换。服务端路由解析会话，应用服务在一次事务中协调相关构件。
 
 | 入口 | 读取来源 | 写入与反馈 |
