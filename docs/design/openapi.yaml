@@ -2,7 +2,7 @@ openapi: "3.1.0"
 info:
   title: "KaiXu 任务、排期与同步核心契约"
   version: "0.1.0"
-  description: "课堂评审稿。列出主流程及关键响应字段，其他模块见 interfaces.md。"
+  description: "对应概要设计规约 v1.0。列出主流程及关键响应字段，其他模块见 interfaces.md。"
 servers: [{"url":"/api/v1"}]
 security: [{"bearerAuth":[]}]
 paths:

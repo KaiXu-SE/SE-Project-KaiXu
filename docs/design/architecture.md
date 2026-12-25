@@ -1,6 +1,6 @@
 # 体系结构与部署
 
-[概要设计](overview-draft.md) · [架构图源](diagrams/architecture.dot) · [ADR](adr/README.md)
+[概要设计](overview.md) · [架构图源](diagrams/architecture.dot) · [ADR](adr/README.md)
 
 ![双端与服务端](diagrams/architecture.png)
 

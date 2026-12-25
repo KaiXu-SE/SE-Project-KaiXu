@@ -1,30 +1,31 @@
 # 开序 KaiXu 概要设计评审单
 
-待评审 · [概要设计 v0.1](overview-draft.md) · [任务 #75](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/75)
+[概要设计规约 v1.0](overview.md) · [起草任务 #75](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/75) · [定稿任务 #80](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/80)
 
-评审日期、方式、参与人、设计 PR 与提交号均待填写。评审时以 PR 对应提交为准。
+## 评审结论与参与记录
 
-## 评审项目
+2026-12-24，CNnx686 在 GitHub 上批准了 [PR #79](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/79)，随后合入 main（[877448a](https://github.com/KaiXu-SE/SE-Project-KaiXu/commit/877448a)）。三项评审意见均已落实到设计文档。以下链接记录起草与电子确认，批准范围为 #79，#80 的增补随定稿 PR 另行复核。
 
-| 材料 | 需要核对的问题 | 结论或问题编号 |
+| 日期 | 参与人及角色 | 工作与确认依据 |
 | --- | --- | --- |
-| [体系结构](architecture.md)与 [ADR-001～005](adr/README.md) | 各增量的运行节点与模块边界是否清楚？重连时如何处理撤权、版本冲突与响应丢失？ | 待评 |
-| [数据库](database.md) | ER 图、外键与第三范式检查是否一致？完成任务和发布附件时发生异常能否保持数据一致？ | 待评 |
-| [接口](interfaces.md)与 [OpenAPI](openapi.yaml) | 关键用例的输入、输出、失败与重试语义是否一致？ | 待评 |
-| [SRS 修订 #77](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/77) | FR-X01、FR-X05、UC-13、UC-14 的账号隔离、离线保存和刷新行为是否有设计支撑？ | 待评 |
-| ADR-006 附件存储 | [上传限制](interfaces.md#4-外部系统与文件)、[清理条件](database.md#附件发布与清理)及[容量预警](architecture.md#附件存储与迁移)是否适合部署环境？如何保证旧版本可恢复？ | 待评 |
-| ADR-007 游客导入 | [导入](architecture.md#游客导入)期间断网、重启及切换账号后，能否分别核对本地进度和服务端回执，避免重复导入？ | 待评 |
+| 2026-12-18 至 12-24 | CAPTCHA-Ma（Git 提交署名 POII09），起草人 | [起草总体方案](https://github.com/KaiXu-SE/SE-Project-KaiXu/commit/1eceeeb)，组织架构、数据、接口和 ADR，随后[补充游客导入、附件存储与评审单](https://github.com/KaiXu-SE/SE-Project-KaiXu/commit/e0f41d0)，提交 #79。 |
+| 2026-12-24 | CNnx686，评审及修订 | 对照 SRS 和顺序图[提出三项意见](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/79#pullrequestreview-6490084737)，在 [df8c9f3](https://github.com/KaiXu-SE/SE-Project-KaiXu/commit/df8c9f3) 补齐写入条件，随后[批准 #79](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/79#pullrequestreview-6495406338)。 |
 
 ## 问题与复核
 
-| 编号 | 评审意见 | 处理决定与负责人 | 修改提交或跟踪 Issue | 复核人及结果 |
-| --- | --- | --- | --- | --- |
-| | | | | |
-
-## 评审结论与签字
-
-评审结论、遗留事项及放行条件待评审后记录。
-
-| 参与人及角色 | 意见与签字或确认链接 | 日期 |
+| 需求 | 原问题 | 修订结果与核对位置 |
 | --- | --- | --- |
-| | | |
+| FR-I03 | 核对候选后，另一端可能已修改目标任务。 | [候选确认](interfaces.md)要求更新时同时提交目标 ID 和版本。[写入事务](database.md)核对候选和目标，任一不符都保留输入并重新比较。 |
+| FR-S05、FR-S06 | 仅超期时无法用重叠确认表示用户选择。 | [排期接口](interfaces.md)分别接收 confirmedOverlaps 和 confirmedDeadline。保存时复查，新增重叠需再次确认，保留超期时段不改变截止项。 |
+| NFR-R03 | 省略版本时无法区分首次填写和更新。 | [Estimate](openapi.yaml)要求显式提交 baseVersion。首次填写传 null，修改或清空须匹配本人版本。清空保留记录并递增版本，同一版本的第二次独立写入返回 409。 |
+
+## 定稿核对与后续验证
+
+| 材料 | 设计结论 | 实现阶段验证 |
+| --- | --- | --- |
+| [体系结构](architecture.md)与 [ADR-001～005](adr/README.md) | Windows 按账号分库，Android 在线访问。重连先核权限，再补传、拉取。 | 切换账号、撤权重连及丢失回执后重试。 |
+| [数据库](database.md)与[接口](interfaces.md) | 分开保存本人估时与共享任务。移除成员仅影响本人，删除任务影响全部关联成员。 | 先移除 B 再删除任务，核对 A、B 的时段和私人备注。 |
+| ADR-006 附件存储 | 正文与版本同库提交，迁移核验后切换读取位置。 | 按部署容量复核预警值，验证失败回退和旧版下载。 |
+| ADR-007 游客导入 | 本地保存清单与进度，服务端按操作号复用回执。 | 中断后重启，验证已确认项不重复导入，切换账号不串库。 |
+
+上述核对限于规约和接口约束。运行时并发、数据库回滚和客户端恢复由后续开发测试验证。
