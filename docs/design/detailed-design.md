@@ -1,6 +1,6 @@
 # 开序 KaiXu 构件级详细设计
 
-[概要设计](overview.md) · [体系结构与部署](architecture.md) · [数据库](database.md) · [接口](interfaces.md) · [OpenAPI](openapi.yaml) · [需求追溯](../requirements/traceability-matrix.md) · [评审记录](detailed-design-review.md) 
+[概要设计](overview.md) · [体系结构与部署](architecture.md) · [数据库](database.md) · [接口](interfaces.md) · [OpenAPI](openapi.yaml) · [需求追溯](../requirements/traceability-matrix.md) · [评审记录](detailed-design-review.md)
 
 学生在 Windows 创建“提交实验报告”，截止日为 6 月 12 日，安排当天 14:00–15:00 和 19:00–20:00 两段。14:35 完成任务时，第一段保留 35 分钟，第二段按用户选择取消。重新打开任务后，这两条时间记录保持原样。
 
