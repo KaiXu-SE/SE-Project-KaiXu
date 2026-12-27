@@ -109,7 +109,7 @@ digraph KaiXuDeployment {
         margin=16
 
         nginx [
-            label="«container» Nginx 反向代理（公网入口）\n监听 HTTPS :443（TLS 终止）· 安全响应头 · gzip\n/api/* → 内网 api:8000",
+            label="«container» Nginx 反向代理（公网入口）\n监听 HTTPS :443（TLS 终止）· 安全响应头 · gzip\n/api/* → api:8000 · 日志不记票据/查询串/凭据",
             fillcolor="#d9f2ec",
             color="#2f766a",
             fontcolor="#133b34"
@@ -132,7 +132,7 @@ digraph KaiXuDeployment {
             ]
 
             obj [
-                label="«optional» 对象存储（S3 兼容 · ADR-006）\n附件 ≥ 5 GB 或磁盘余量 < 20% 时迁出正文\n版本指针与下载鉴权仍由 PG / API 维护",
+                label="«optional» 对象存储（S3 兼容 · ADR-006）\n附件累计 ≥ 5 GB 或余量 < 20% 时评估迁移\n版本指针与下载鉴权仍由 PG / API 维护",
                 shape=box3d,
                 style="dashed,filled",
                 fillcolor="#f7f9fc",
