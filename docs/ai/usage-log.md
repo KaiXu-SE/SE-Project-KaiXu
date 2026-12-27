@@ -32,6 +32,9 @@
 | 2026-12-23 | [概要设计 #75](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/75) · [PR #79 评审](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/79#pullrequestreview-6490084737) | OpenAI Codex 对照 SRS 和顺序图，补充候选与目标版本校验、排期例外复查和本人估时写入条件，同步事务说明与 OpenAPI。 | 文档、空白、OpenAPI 3.1 校验通过。55 个字段样例与 40 个独立规则模拟样例符合预期。修改待非作者人工复核，未实测客户端、服务端或数据库并发。 |
 | 2026-12-25 | [概要设计定稿 #80](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/80) | OpenAI Codex 整理 #79 起草与评审记录，对照 #78 更新规约、事务、接口与索引。 | #79 已获批准，#80 的文档修订待人工复核。未执行运行时测试。 |
 | 2026-12-25 | [开发迭代计划 #83](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/83) | OpenAI Codex 对照 SRS、用户故事、追溯矩阵、详细设计和 GitHub 里程碑，将 2026-12-25 至 2027-01-07 的交付计划拆为六轮，同步章程与过程模型。 | 已核对三版拟发布日期、任务依赖和人员工时。模块分工沿用团队文档，具体估时和验收安排待交叉评审，实际验收结果按版本记录。 |
+| 2026-12-25 | [详细设计 #82](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/82) · [PR #84](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/84)、[PR #86](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/86)、[PR #88](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/88) | OpenAI Codex 辅助梳理需求与概要设计，编写构件级详细设计规约、核心算法伪代码、构件/接口/类/顺序图源及任务构件细化说明，并更新追溯矩阵。 | 文档、空白与图源预览检查通过。PR #84、#86 已获非作者批准并合入 main，PR #88 已获批准待合入；未执行运行时测试。 |
+| 2026-12-27 | [系统部署图 #89](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/89) · [PR #90](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/90) | Antigravity（Gemini）辅助起草 Graphviz 部署图源（`deployment.dot`），整理节点端口、安全边界及分阶段部署说明。 | 人工核验 Android 仅在线无本地业务库、Windows Room/SQLite 分库及 ADR-006 附件演进路径，并由人工决定采用 Nginx 反向代理；图源渲染与文档检查通过，PR #90 待非作者评审。 |
+| 2026-12-27 | [详细设计定稿 #91](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/91) | Antigravity（Gemini）辅助整理详细设计评审单，同步 v1.0 版本信息、修订记录、文档索引与 AI 使用台账。 | 已核对 PR #84/#86/#88/#90 评审记录、链接与文档结构检查；#91 定稿修订待非作者人工复核，未执行运行时测试。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
