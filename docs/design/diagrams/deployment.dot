@@ -1,0 +1,209 @@
+digraph KaiXuDeployment {
+    graph [
+        rankdir=TB,
+        bgcolor="#ffffff",
+        pad="0.32",
+        nodesep="0.46",
+        ranksep="0.62",
+        dpi=150,
+        compound=true,
+        fontname="Microsoft YaHei",
+        fontsize=12.5,
+        fontcolor="#14334e",
+        label="开序 KaiXu 系统部署图（M1 本地闭环 · M2 双端与服务端 · M3 来源作业与附件）",
+        labelloc="t",
+        labeljust="l"
+    ]
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Microsoft YaHei",
+        fontsize=10.2,
+        fontcolor="#14334e",
+        margin="0.19,0.11"
+    ]
+    edge [
+        fontname="Microsoft YaHei",
+        fontsize=9.2,
+        color="#587189",
+        fontcolor="#344e66",
+        arrowsize=0.68
+    ]
+
+    subgraph cluster_clients {
+        label="用户终端层（校园网 / 公网）"
+        style="rounded,dashed"
+        color="#8aa8c2"
+        bgcolor="#f8fbfe"
+        fontsize=11
+        fontcolor="#2b4c6b"
+        margin=16
+
+        subgraph cluster_win {
+            label="«device» Windows 桌面端（主工作台 · M1 起）"
+            style="rounded,filled"
+            color="#5886ab"
+            fillcolor="#edf5fc"
+            fontsize=10.5
+            fontcolor="#14334e"
+            margin=12
+
+            win_app [
+                label="«artifact» KaiXu Desktop (MSI / EXE)\nJVM 21 · Compose Desktop · KMP 共享层\nM1 离线闭环 · 升级保留本地库",
+                fillcolor="#d5e9fa",
+                color="#4d7ea3"
+            ]
+            win_cred [
+                label="«artifact» OS 凭据存储与本地文件\n会话令牌 · 自备 AI Key · 本地课表 CSV",
+                fillcolor="#ffffff",
+                color="#5886ab"
+            ]
+            win_db [
+                label="«datastore» Room / SQLite 分库\nguest.db（游客库）+ account_<id>.db\n业务表 · sync_outbox · 游客导入清单",
+                shape=box3d,
+                style="filled",
+                fillcolor="#ffffff",
+                color="#5886ab"
+            ]
+            { rank=same; win_cred; win_db }
+        }
+
+        subgraph cluster_android {
+            label="«device» Android 移动端（Android 10+ · M2 起）"
+            style="rounded,filled"
+            color="#5886ab"
+            fillcolor="#edf5fc"
+            fontsize=10.5
+            fontcolor="#14334e"
+            margin=12
+
+            android_app [
+                label="«artifact» KaiXu Android (APK · minSdk 29)\nJetpack Compose · KMP 共享层\n仅在线模式 · 断网收起业务视图",
+                fillcolor="#d5e9fa",
+                color="#4d7ea3"
+            ]
+            android_store [
+                label="«datastore» 设备会话存储（无本地业务库）\nAndroid Keystore / DataStore\n仅存 Access / Refresh Token，重连重读",
+                shape=box3d,
+                style="filled",
+                fillcolor="#ffffff",
+                color="#5886ab"
+            ]
+        }
+    }
+
+    ai_ext [
+        label="«external» 外部 AI 服务（M3 P2 扩展）\nOpenAI 兼容 HTTP API\n用户确认范围后直连，仅生成候选",
+        fillcolor="#fff2d6",
+        color="#c29747",
+        fontcolor="#4a3210"
+    ]
+
+    subgraph cluster_server {
+        label="«device» 服务端宿主机（Linux · Docker Compose · M2 起）"
+        style="rounded,filled"
+        color="#378477"
+        fillcolor="#f2fbf8"
+        fontsize=11
+        fontcolor="#133b34"
+        margin=16
+
+        nginx [
+            label="«container» Nginx 反向代理（公网入口）\n监听 HTTPS :443（TLS 终止）· 安全响应头 · gzip\n/api/* → 内网 api:8000",
+            fillcolor="#d9f2ec",
+            color="#2f766a",
+            fontcolor="#133b34"
+        ]
+
+        subgraph cluster_privnet {
+            label="Docker 私有内网 kaixu-net（禁止公网直连）"
+            style="rounded,dashed"
+            color="#398775"
+            bgcolor="#ffffff"
+            fontsize=10.5
+            fontcolor="#1f5c51"
+            margin=14
+
+            api [
+                label="«container» FastAPI API 服务 (kaixu-api)\nPython 3.12 · Uvicorn :8000（--no-access-log）\n模块化单体（7 业务模块）· Alembic 迁移 · /api/v1/readyz",
+                fillcolor="#d9f2ec",
+                color="#378477",
+                fontcolor="#133b34"
+            ]
+
+            obj [
+                label="«optional» 对象存储（S3 兼容 · ADR-006）\n附件 ≥ 5 GB 或磁盘余量 < 20% 时迁出正文\n版本指针与下载鉴权仍由 PG / API 维护",
+                shape=box3d,
+                style="dashed,filled",
+                fillcolor="#f7f9fc",
+                color="#7c96ad",
+                fontcolor="#3f5970"
+            ]
+            pg [
+                label="«container» PostgreSQL 16 (:5432)\n业务表 · 实体版本 · 操作回执 · 加密外部凭据\nM3 附件正文与版本（卷 pgdata · 每日备份）",
+                shape=box3d,
+                style="filled",
+                fillcolor="#edf5fc",
+                color="#5886ab"
+            ]
+            redis [
+                label="«container» Redis 7 (:6379)\n接口限流配额 · 短期状态 · Arq 作业队列\nAOF 持久化（卷 redisdata）",
+                shape=box3d,
+                style="filled",
+                fillcolor="#edf5fc",
+                color="#5886ab"
+            ]
+            { rank=same; obj; pg; redis }
+
+            worker [
+                label="«container» 后台来源作业 (kaixu-worker · M3)\nArq 异步 Worker\n外部来源只读拉取（可取消 / 重试 / 状态查询）",
+                fillcolor="#fff2d6",
+                color="#c29747",
+                fontcolor="#4a3210"
+            ]
+        }
+    }
+
+    canvas [
+        label="«external» Canvas / 授权来源适配器（M3）\nHTTPS 只读接口（已授权课程作业）\n凭据加密存库，结果先入候选区（ADR-005）",
+        fillcolor="#fff2d6",
+        color="#c29747",
+        fontcolor="#4a3210"
+    ]
+
+    /* Client local edges */
+    win_app -> win_cred [label=" 令牌 / AI Key\n 导入课表 CSV"]
+    win_app -> win_db [label=" 本地事务读写\n（含离线发件箱）"]
+    android_app -> android_store [label=" 仅读写会话令牌"]
+
+    /* Device-level communication paths (clipped cleanly at device borders) */
+    win_cred -> ai_ext [
+        ltail=cluster_win,
+        style=dashed,
+        color="#bc8744",
+        fontcolor="#7a5318",
+        label="  HTTPS 出站（用户确认）\n  本机自备 AI Key",
+        weight=3
+    ]
+    win_db -> nginx [
+        ltail=cluster_win,
+        label="  HTTPS :443 (/api/v1)\n  REST/JSON + Bearer JWT\n  （M2 起同步与在线操作）",
+        weight=5
+    ]
+    android_store -> nginx [
+        ltail=cluster_android,
+        label="  HTTPS :443 (/api/v1)\n  REST/JSON + Bearer JWT\n  （仅在线读写与专注）",
+        weight=5
+    ]
+
+    /* Internal server network */
+    nginx -> api [label="  HTTP 内网反代\n  api:8000", weight=6]
+    api -> obj [style=dashed, color="#7c96ad", fontcolor="#4d677e", label="  S3 API\n  按需迁移"]
+    api -> pg [label="  TCP :5432\n  SQLAlchemy Async", weight=6]
+    api -> redis [label="  TCP :6379\n  限流 / 作业入队"]
+    redis -> worker [label="  TCP :6379\n  消费 Arq 队列", dir=both, weight=5]
+    worker -> pg [label="  TCP :5432\n  读凭据 / 写候选", dir=both, constraint=false]
+
+    /* Outbound external source */
+    worker -> canvas [color="#bc8744", fontcolor="#7a5318", label="  HTTPS 出站只读\n  （带授权凭据）", weight=5]
+}

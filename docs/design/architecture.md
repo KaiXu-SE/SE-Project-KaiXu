@@ -1,6 +1,6 @@
 # 体系结构与部署
 
-[概要设计](overview.md) · [架构图源](diagrams/architecture.dot) · [ADR](adr/README.md)
+[概要设计](overview.md) · [架构图源](diagrams/architecture.dot) · [部署图源](diagrams/deployment.dot) · [ADR](adr/README.md)
 
 ![双端与服务端](diagrams/architecture.png)
 
@@ -15,6 +15,31 @@
 | 外部来源 | Canvas 授权只读、用户选择的课表文件、可选 AI 服务 | 失败停留在来源或候选阶段，保留手工录入入口 |
 
 M1 只部署 Windows。M2 增加 Android、API 与数据节点。M3 启用来源作业和附件等能力。双端仅通过 HTTPS 访问服务端，数据库与 Redis 只对服务内部开放。
+
+## 部署拓扑与网络边界
+
+![KaiXu 系统部署图](diagrams/deployment.png)
+
+服务端以 Linux 宿主机上的 Docker Compose 组织容器，所有数据与队列服务收敛在私有内网 `kaixu-net` 中，仅反向代理面向公网暴露 HTTPS 入口。客户端按双端职责区分本地存储策略：Windows 通过 Room/SQLite 维护游客库与按账号隔离的本地库，Android 不设本地业务库，仅保存设备会话令牌并全程在线访问（见 [ADR-003](adr/README.md)）。
+
+### 节点、端口与安全边界
+
+| 链路或节点 | 协议与端口 | 暴露范围 | 运行与安全约束 |
+| --- | --- | --- | --- |
+| Windows / Android → Nginx | HTTPS `:443`（`/api/v1`） | 公网 / 校园网 | TLS 终止、安全响应头与 `gzip` 压缩，请求携带 `Authorization: Bearer <token>`；本地开发或验收可按配置映射到 `:8080` |
+| Nginx → `kaixu-api` | HTTP `:8000` | 仅 `kaixu-net` 内网 | Python 3.12 + FastAPI/Uvicorn，启动前执行 `alembic upgrade head`，关闭访问日志（`--no-access-log`）避免泄露下载票据；`/api/v1/readyz` 分别检查 PostgreSQL 与 Redis |
+| `kaixu-api` / `kaixu-worker` → PostgreSQL 16 | TCP `:5432` | 仅 `kaixu-net` 内网 | 禁止公网直连；持久化至 `pgdata` 卷并每日备份；M3 课程环境同步保存附件正文与版本元数据 |
+| `kaixu-api` / `kaixu-worker` → Redis 7 | TCP `:6379` | 仅 `kaixu-net` 内网 | 禁止公网直连；开启 AOF 持久化（`redisdata` 卷），承载接口限流配额、短期状态与 Arq 后台作业队列 |
+| `kaixu-worker` → Canvas 等来源适配器 | HTTPS 出站 | 仅服务端出站 | 凭据经主密钥加密存于 `source_credential`；仅只读拉取已授权范围，拉取结果先写入候选区（见 [ADR-005](adr/README.md)） |
+| Windows → 外部 AI 服务（M3 扩展） | HTTPS 出站 | 仅桌面端出站 | 用户自备 OpenAI 兼容 API Key 保存在本机 OS 凭据存储，确认最小发送范围后由桌面端直连，服务端不接触第三方 AI 凭据 |
+
+### 分阶段部署与回退
+
+| 增量 | 部署节点与交付物 | 验证与回退要点 |
+| --- | --- | --- |
+| M1 · v0.1.0 | 仅部署 Windows 桌面端（MSI/EXE 安装包 + 本地 Room/SQLite 访客库） | 无需服务端即可完成断网重启闭环；升级前自动备份本地库，迁移失败恢复备份并回退旧版本 |
+| M2 · v0.2.0 | 增补 Android 移动端（APK，minSdk 29，仅在线）及服务端宿主机（Nginx + `kaixu-api` + PostgreSQL 16 + Redis 7） | 启用 GitHub Actions 自动部署与 `/api/v1/readyz`、核心写接口冒烟测试；服务端迁移只前进，异常按最近数据库备份与上一镜像标签回滚 |
+| M3 · v0.3.0 | 启用 `kaixu-worker`（Arq 异步作业）、Canvas 只读接入、PostgreSQL 附件版本、本地课表 CSV 导入及桌面直连 AI 扩展 | 演练数据库与附件备份恢复及失权后重连对账；附件容量触及阈值时按下方策略迁出至 S3 兼容对象存储 |
 
 ### 附件存储与迁移
 
