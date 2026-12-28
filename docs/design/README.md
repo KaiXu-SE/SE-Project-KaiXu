@@ -4,7 +4,7 @@
 
 | 评审材料 | 关注的问题 |
 | --- | --- |
-| [构件级详细设计（评审稿）](detailed-design.md) | 构件接口、核心算法、事务边界与验证场景 |
+| [构件级详细设计 v1.0](detailed-design.md) | 构件接口、核心算法、事务边界与验证场景 |
 | [概要设计规约 v1.0](overview.md) | 三个增量如何衔接，关键用例怎样验收 |
 | [体系结构与部署](architecture.md) | 客户端、服务端与外部系统的职责 |
 | [数据库设计](database.md) | ER 图、表结构、键与事务约束 |
@@ -15,7 +15,7 @@
 
 Windows 本地导入 ER 图内嵌在[数据库设计](database.md#游客导入与发件箱)中，采用 Mermaid。架构图、ER 图、构件图和类图采用 Graphviz DOT。进入 `docs/design/diagrams/` 后执行 `dot -Tpng architecture.dot -o architecture.png`，其余图按同名方式生成。图中的数据库关系按业务语义标注，字段约束见表结构说明。
 
-[概要设计评审单](overview-review.md)记录了 #79 的起草、修改和批准过程，[详细设计评审单](detailed-design-review.md)汇总了 #84、#86、#88 与 #90 的评审进度，详细设计待定稿。详细设计按[关键用例](overview.md)拆分构件，并沿用数据库事务与接口约束。
+[概要设计评审单](overview-review.md)记录了 #79 的起草、修改和批准过程，[详细设计评审单](detailed-design-review.md)汇总了 #84、#86、#88、#90 的批准与合并记录，以及 #92 的定稿依据。详细设计按[关键用例](overview.md)拆分构件，并沿用数据库事务与接口约束。
 
 ## 详细设计图源
 

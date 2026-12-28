@@ -1,6 +1,8 @@
 # 开序 KaiXu 构件级详细设计
 
-[概要设计](overview.md) · [体系结构与部署](architecture.md) · [数据库](database.md) · [接口](interfaces.md) · [OpenAPI](openapi.yaml) · [需求追溯](../requirements/traceability-matrix.md) · [评审记录](detailed-design-review.md)
+v1.0 · 2026-12-28 · [评审记录](detailed-design-review.md) · [定稿任务 #91](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/91)
+
+[概要设计](overview.md) · [体系结构与部署](architecture.md) · [数据库](database.md) · [接口](interfaces.md) · [OpenAPI](openapi.yaml) · [需求追溯](../requirements/traceability-matrix.md)
 
 学生在 Windows 创建“提交实验报告”，截止日为 6 月 12 日，安排当天 14:00–15:00 和 19:00–20:00 两段。14:35 完成任务时，第一段保留 35 分钟，第二段按用户选择取消。重新打开任务后，这两条时间记录保持原样。
 
@@ -17,7 +19,7 @@
 | 入口 | 读取来源 | 写入与反馈 |
 | --- | --- | --- |
 | Windows 游客 | 游客库的 Room Flow | 提交后显示已保存在本机 |
-| Windows 账号 | 当前账号库与待确认变更 | 支持离线的修改与发件箱同事务保存，显示待同步。收到回执后显示已确认 |
+| Windows 账号 | 当前账号库与待确认变更 | 支持离线的修改与发件箱同事务保存，显示待同步。仅对应操作的回执为 `APPLIED` 时显示已确认 |
 | Android | 在线读取授权范围 | 更新任务状态、调整本人已有时段、记录在线专注。收到成功响应才替换已确认状态。断网收起业务视图，重连后重读 |
 
 ### 调用契约与追溯
@@ -217,3 +219,12 @@ FocusService.start 校验当前用户拥有选中时段，建立目标分钟数�
 | UC-03、04、19 | 同一来源重拉三次，核对期间修改目标 | 唯一正式对象，旧确认触发重新比较 |
 | UC-15、17 | 草案生成后插入会议，计时中断网两分钟 | 原日历不被草案覆盖，断网时间不计入专注 |
 | UC-20、23、26 | 升级前保留旧库，以跨午夜数据验证日周查询，模拟迁移失败 | 两天均可检索，失败后可回到旧库并按原 ID 读取 |
+
+## 修订记录
+
+| 版本 | 日期 | 主要变化 |
+| --- | --- | --- |
+| 初稿 | 2026-12-25 | [#84](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/84) 形成构件契约、类图、顺序图、核心算法与事务边界。 |
+| 评审修订 | 2026-12-25 | [#86](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/86) 补充十个业务构件的接口图。 |
+| 评审修订 | 2026-12-27 | [#88](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/88) 细化任务创建与读取、重复提交处理及版本复核。 |
+| v1.0 | 2026-12-28 | [#90](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/90) 补齐部署图与网络边界。[#92](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/92) 汇总评审依据，明确逐项同步确认规则及 M1、M2 的回滚验证范围。 |
