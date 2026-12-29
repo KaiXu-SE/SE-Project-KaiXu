@@ -19,14 +19,17 @@ t -> s [dir=none,taillabel="0..1",headlabel="0..*",labeldistance=2,label="任务
 {rank=same;port;r;w}
 
 w [label="{Workspace|id: UUID\nkind: WorkspaceKind\nlinkedCourseId: UUID?}"]
-stage [label="{TaskStage|id: String\nname: String\nestimatedMinutes: Int?\nstatus: TaskStatus}"]
+stage [label="{TaskStage|id: String\nname: String\ngoal: String?\ndependsOn: List〈String〉\nestimatedMinutes: Int?\nstatus: TaskStatus}"]
 step [label="{TaskStep|id: String\ntext: String\ndone: Boolean}"]
 estimate [label="{PersonalEstimate|ownerId, taskId: UUID\nminutes: Int?}"]
 link [label="{ResourceTaskLink|taskId, resourceId: UUID}"]
 w -> t [dir=none,label="归属 0..1 对多"]
 t -> stage [dir=both,arrowtail=diamond,arrowhead=none,label="有序 0..*"]
 stage -> step [dir=both,arrowtail=diamond,arrowhead=none,label="有序 0..*"]
-s -> stage [style=dashed,label="选定 0..1"]
+binding [label="{WorkSessionMilestone|sessionId, taskId: UUID\ntargetKind: STAGE / STEP\ntargetId: String\nsortOrder: Int\ncreatedAt: Instant}",fillcolor="#fff6df",color="#a67b29"]
+s -> binding [dir=both,arrowtail=diamond,arrowhead=none,label="有序 0..*"]
+binding -> stage [style=dashed,label="STAGE"]
+binding -> step [style=dashed,label="STEP"]
 t -> estimate [dir=none,label="每人 0..1"]
 t -> link [dir=none,label="引用 0..*"]
 }

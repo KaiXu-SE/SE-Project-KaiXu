@@ -8,7 +8,7 @@
 
 表头下逐行列出主要属性。`PK` 表示主键，`FK` 表示外键，`PK/FK` 表示该列同时是主键的一部分和外键。多列标有 `PK` 时共同组成复合主键。字段名后的 `?` 表示可空。
 
-图中连线按起点、终点顺序标注基数。例如 `workspace → task` 的 `0..1 : 0..*` 表示任务可独立存在，一个工作区可容纳多条任务。图底部列出 Room 对应关系，图中 FK 按服务端定义。绿色实体的数据仅本人可以读取。连线只展示主要关系，其他外键的目标见下表。
+图中连线按起点、终点顺序标注基数。例如 `workspace → task` 的 `0..1 : 0..*` 表示任务可独立存在，一个工作区可容纳多条任务。图下方的 Windows 区块单独列出 Room 表和本地外键，其余实体按服务端模型定义。个人时段、本人估时和专注会话仅本人可读。连线只展示主要关系，其他外键的目标见下表。
 
 下表描述 PostgreSQL 逻辑结构。除单列或复合主键另有标注外，主键统一为 `id UUID`。箭头指向外键目标，问号表示可空。时间点为带时区时间戳，纯日期为 DATE，分钟数为整数，实体版本为从 1 递增的整数。
 
@@ -49,29 +49,49 @@
 
 ### 本地数据模型与事务
 
-Windows 客户端拟使用 Room 管理 SQLite，每个空间独占一个数据库文件。M1 支持游客空间，M2 启用账号空间及同步事务。首次建库按下表直接创建完整结构，随首个实现提交导出的结构文件，作为后续升级的比对基准。离线创建的对象在上传、重启和升级后沿用原 ID。下表列出拟建的 13 张业务表及其对应的 9 个 DAO，最后一列给出一次提交的边界。同一操作跨行时使用同一个 Room 事务。成员资格、来源凭据和附件授权由服务端维护。
+Windows 客户端拟使用 Room 管理 SQLite，每个空间独占一个数据库文件。M1 支持游客空间，M2 启用账号空间及同步事务。首次建库按下表直接创建完整结构，随首个实现提交导出的结构文件，作为后续升级的比对基准。离线创建的对象在上传、重启和升级后沿用原 ID。下表列出拟建的 14 张业务表及其对应的 10 个 DAO，最后一列给出一次提交的边界。同一操作跨行时使用同一个 Room 事务。成员资格、来源凭据和附件授权由服务端维护。
 
 | Room 实体 | 表与主键（按列顺序） | DAO | 写入与约束 |
 | --- | --- | --- | --- |
 | WorkspaceEntity | `workspaces(id)` | WorkspaceDao | 一起保存所有者、类型、名称、可见性、详情和归档状态。项目的 `linked_course_id` 自引用工作区，校验目标类型为课程 |
 | TaskEntity | `tasks(id)` | TaskDao | 标题、描述、负责人、优先级、截止项、总估时、状态及 `stages_json` 整体保存。按当前空间校验可空的 `workspace_id` |
-| FixedEventEntity | `fixed_events(id)` | FixedEventDao | 校验可选工作区，保存起止时间、系列与原日期。保留本机 `local_notes` |
-| WorkSessionEntity | `work_sessions(id)` | WorkSessionDao | `task_id` 可空，外键限制物理删除。写入时核验本人、起止时间与阶段。脱离时清空任务和阶段，记录时间和原因 |
-| ResourceEntity | `resources(id)` | ResourceDao | 工作区外键，按种类保存名称及链接、正文或文件内容与摘要 |
+| FixedEventEntity | `fixed_events(id)` | FixedEventDao | 校验可选工作区，按系列与原日期唯一定位课次。保存重复规则、例外标记与提醒偏移，保留本机 `local_notes` |
+| WorkSessionEntity | `work_sessions(id)` | WorkSessionDao | `task_id` 可空，外键限制物理删除。写入时核验本人、起止时间与冲突确认。脱离时清空任务、阶段及全部关联行，记录时间和原因 |
+| WorkSessionMilestoneEntity | `work_session_milestones(session_id, target_kind, target_id)` | WorkSessionMilestoneDao | `session_id`、`task_id` 分别引用时段和任务。按 `sort_order` 保存目标顺序，随时段一起提交 |
+| ResourceEntity | `resources(id)` | ResourceDao | 工作区外键。按种类保存链接、正文或文件元数据，`file_bytes` 记录字节数，`file_sha256` 记录摘要 |
 | ResourceTaskLink | `resource_task_link(task_id, resource_id)` | ResourceDao | 两列分别引用任务和资料。校验同工作区后写入，解除引用只删关联行 |
 | ResourceEventLink | `resource_event_link(event_id, file_id)` | ResourceDao | 事件外键必填。工作区资料用 `resource_id` 外键，独立事件保留文件标识与私有名称 |
-| FocusSessionEntity | `focus_sessions(id)` | FocusSessionDao | 校验本人及关联时段，结算时一并更新会话和片段 |
+| FocusSessionEntity | `focus_sessions(id)` | FocusSessionDao | 校验本人及关联时段，目标时长取自时段的 `focus_target_seconds`，结算时一并更新会话、反馈和片段 |
 | FocusSegmentEntity | `focus_segments(id)` | FocusSegmentDao | `session_id` 引用专注会话，保留客户端片段号、模式与起止时间 |
-| PersonalEstimateEntity | `personal_estimates(owner_id, task_id)` | SyncDao | 按本人和任务保存 `minutes`、`revision`、`state`、`version` 与远端值。空值与零分钟分开处理，不覆盖任务总估时 |
+| PersonalEstimateEntity | `personal_estimates(owner_id, task_id)` | SyncDao | 按本人和任务保存 `minutes`、`revision`、`state`、`version` 与远端值 `remoteMinutes`、`remoteVersion`。空值与零分钟分开处理，不覆盖任务总估时 |
 | SyncOutboxEntity | `sync_outbox(operation_id)` | SyncDao | 账号可同步变更与操作号、范围、实体、基准版本、本地修订、载荷、依赖和状态共同提交。重试复用操作号 |
-| SyncScopeStateEntity | `sync_scope_state(scope_key)` | SyncDao | 同一页数据全部落库后，在事务内更新该范围的 `revision` 与 `updated_at` |
+| SyncScopeStateEntity | `sync_scope_state(scope_key)` | SyncDao | 同一页数据全部落库后，在事务内更新该范围的文本进度标识 `revision` 与 `updated_at` |
 | RoutineWindowEntity | `weekly_routine_windows(owner_id, weekday, start_minute)` | WeeklyRoutineDao | 按本人和星期校验时段，批量替换时一并写入结束分钟 |
 
-任务的 `stages_json` 为空表示无阶段。有阶段时按顺序保存数组，每项含 `id`、`name`、`estimatedMinutes`、`status` 和有序的 `steps`。步骤保存 `id`、`text`、`done`。重排不重建标识。时段的 `stage_id` 必须在该时段关联的任务内解析。任务和事件的工作区归属、个人估时的任务引用及阶段引用由仓储核验，SQLite 外键检查无法覆盖这些关系。
+工作区、任务、固定事件、个人时段及资料分别维护创建时间、更新时间、更新人、本地修订号、服务端版本和同步状态。工作区使用归档状态，其余四类记录可用 `deleted_at` 标识删除。任务和事件的工作区归属、个人估时的任务引用均需在当前空间内校验。
+
+<a name="session-targets"></a>
+
+### 任务拆解与时段关联
+
+任务的 `stages_json` 为空表示无阶段。有阶段时按顺序保存数组，每项含稳定标识 `id`、名称 `name`、估时 `estimatedMinutes`、状态 `status`、可选目标 `goal`、前置阶段标识列表 `dependsOn` 和步骤列表 `steps`。缺省的前置列表和步骤列表按空列表读取。步骤保存 `id`、`text`、`done`。同一任务中阶段标识和步骤标识各自唯一。重排只改变顺序，前置关系和时段引用仍按标识解析。
+
+一个时段可引用所属任务的多个阶段或步骤。每条关联以 `target_kind` 区分阶段（STAGE）与步骤（STEP），以 `target_id` 标识具体目标。按 `session_id, sort_order` 读取完整列表，按 `task_id, target_kind, target_id` 反查受影响的时段。外键只保证任务和时段存在，写入和升级验证还须检查两者归属一致、目标能在该任务内按类型解析。
+
+`work_sessions.stage_id` 仅保存列表中唯一的阶段标识。统计阶段数时不计步骤。下表中 S1、S2 表示阶段，K1 表示步骤。
+
+| 时段关联顺序 | `stage_id` | 重开后的结果 |
+| --- | --- | --- |
+| S1、K1 | S1 | 保留阶段与步骤两条关联 |
+| S2、S1、K1 | NULL | 按原顺序返回三条关联 |
+| K1 | NULL | 保留步骤，不推断其所属阶段 |
+| 空列表 | NULL | 清除关联，时段仍属于原任务 |
+
+替换列表时，保留未移除目标的 `created_at`，新目标以本次写入时间登记，`sort_order` 从 0 连续编号。同步更新时段的 `stage_id`、`updated_at` 和 `local_revision`。目标重复、跨任务、已失效或任一行写入失败时，整笔事务回滚。物理删除时段或任务时外键级联清理关联行。软删除、撤权和脱离必须显式清理，保留时段的起止时间和本人备注。
 
 ### 分空间打开与恢复
 
-以 Windows 的 `%LOCALAPPDATA%/KaiXu` 为数据根目录。未设置该环境变量时使用用户主目录下的 `.local/share/KaiXu`。切换前停止旧空间的写入和同步，取消订阅并关闭连接。只对选定文件执行以下流程。
+以 Windows 的 `%LOCALAPPDATA%/KaiXu` 为数据根目录。未设置该环境变量时使用用户主目录下的 `.local/share/KaiXu`。开发或验收时可用绝对路径 `KAIXU_DATA_ROOT` 指定独立数据根目录，其下仍按空间分目录。切换前停止旧空间的写入和同步，取消订阅并关闭连接。只对选定文件执行以下流程。
 
 | 空间 | 打开 | 升级 | 回退 |
 | --- | --- | --- | --- |
@@ -88,12 +108,14 @@ Windows 客户端拟使用 Room 管理 SQLite，每个空间独占一个数据�
 
 ### 新建与升级验收样例
 
-样例 A 验证首次建库。样例 B 用临时构造的旧结构演练升级，待首次发布后再用实际发布库做回归。W1、P1 等为固定 ID 的简写。两组均在游客与账号 A 各运行一次，用账号 B 的独立记录验证隔离。账号队列断言适用于 M2。
+W1、P1 等为固定 ID 的简写。首次建库和升级均先验证游客空间。M2 再对账号 A 执行相同操作，另以账号 B 的独立记录检查隔离。以下是验收条件，测试时分别记录已执行的路径。
 
 | 样例 | 准备与动作 | 重开后的断言 |
 | --- | --- | --- |
-| A · 空目录新建 | 新建课程 W1、关联项目 P1、项目任务 T1（总估时 60）、阶段 S1、已完成步骤 K1、指向 S1 的时段 H1、资料 R1 和本人估时 0。关联 T1 与 R1，写入 H1 本机备注，再创建独立任务 T2 | 建库结构与设计一致。P1 仍指向 W1，项目与全局列表返回同一 T1，T2 无归属。H1 能定位 T1/S1，K1 完成状态与顺序不变。资料引用仅一条，两个估时分别为 60 和 0，本机备注可读 |
-| B · 模拟升级 | 构造缺少 `work_sessions.local_notes` 的测试库，迁移时新增该可空文本列。准备同组记录，H1 只写原备注，另备事件 E1 的本机备注及文件 F1 指向 R1。账号 A 保留待发操作 O1 和范围进度。分别正常升级、在副本迁移时中断、在替换后重开前中断 | 成功时复核样例 A 的 ID 和关系，H1 原备注不变且新列为 NULL，E1/F1 仍指向 R1，事件备注保留。两处中断均从启动检查恢复到测试库的原始结构和数据。O1 的载荷、依赖、状态与范围进度不变，账号 B 的记录不变 |
+| A · 空目录新建 | 新建课程 W1、关联项目 P1、项目任务 T1（总估时 60）和独立任务 T2。为 T1 保存阶段 S1、S2，S1 有目标和已完成步骤 K1，S2 依赖 S1。H1 依次关联 S2、S1、K1 并写入本机备注。关联资料 R1，设置本人剩余估时为 0 | P1 仍指向 W1，项目与全局列表返回同一 T1，T2 无归属。按原 ID 读取目标、前置关系和步骤完成状态。H1 的三条关联顺序不变，`stage_id` 为空，备注可读。资料引用仅一条，两个估时分别为 60 和 0 |
+| B · 模拟升级 | 用首版结构和样例 A 的数据创建测试副本。只在测试版本中新增探针表，分别验证迁移成功、迁移事务内写入后抛错及旧客户端打开较新库 | 成功后按样例 A 逐项比对。事务失败时，记录与结构一同回滚，原版可继续读写并重试升级。旧客户端拒绝降级，较新版本仍能读到原记录 |
+
+**文件替换与恢复。** 在支持跨版本发布的构建中，另用两份旧库分别在副本迁移中、替换后首次重开前模拟进程中断。再次启动从[空间恢复流程](#分空间打开与恢复)第 5 步进入，检查恢复后的文件版本和样例 A 的关联。同时核对固定事件 E1 的本机备注，以及事件 E1 与文件 F1 组成的引用仍指向资料 R1。账号 A 的待发操作 O1、载荷、依赖、状态及范围进度保持原值，账号 B 的文件不变。
 
 ### 游客导入与发件箱
 
