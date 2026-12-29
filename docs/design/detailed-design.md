@@ -14,11 +14,13 @@ v1.0 · 2026-12-28 · [评审记录](detailed-design-review.md) · [定稿任务
 
 [编辑源文件（Draw.io）](diagrams/component-interfaces.drawio)
 
+Windows 入口先按[空间打开与升级规则](database.md#local-storage)验证当前库，再装配仓储。恢复期间不向页面发布数据，也不启动同步。
+
 平台入口 AppGraph 根据运行端和会话装配依赖。Compose 页面收集 ViewModel 的 StateFlow，通过回调提交动作。共享 UseCase 处理领域输入，Repository 实现负责在领域模型、Room 实体和 HTTP DTO 之间转换。服务端路由解析会话，应用服务在一次事务中协调相关构件。
 
 | 入口 | 读取来源 | 写入与反馈 |
 | --- | --- | --- |
-| Windows 游客 | 游客库的 Room Flow | 提交后显示已保存在本机 |
+| Windows 游客 | 从游客库读取并由用例发布的任务快照 | 提交后显示已保存在本机 |
 | Windows 账号 | 当前账号库与待确认变更 | 支持离线的修改与发件箱同事务保存，显示待同步。仅对应操作的回执为 `APPLIED` 时显示已确认 |
 | Android | 在线读取授权范围 | 更新任务状态、调整本人已有时段、记录在线专注。收到成功响应才替换已确认状态。断网收起业务视图，重连后重读 |
 
@@ -51,7 +53,7 @@ v1.0 · 2026-12-28 · [评审记录](detailed-design-review.md) · [定稿任务
 | --- | --- | --- |
 | 创建任务 · `createTask` | 系统分配的 `id`、必填的 `title`，可选的 `workspaceId` 和 `deadline` | 成功时得到状态为待办的 `Task`。编辑器显示保存状态，失败时保留输入。 |
 | 保存任务 · `TaskRepository.create` | 通过校验的任务对象 `Task` | 返回 `SaveResult`，由调用方据此更新保存状态或提示错误。 |
-| 读取列表 · `TaskDao.observe` | 查询范围 `scope` 和筛选条件 `filter` | 返回 `Flow<List<Task>>`。每次数据提交后，订阅方可收到符合条件的最新列表。 |
+| 读取列表 · `ObserveTasksUseCase` | 查询范围 `scope` 和筛选条件 `filter` | 返回 `Flow<List<Task>>`。每次数据提交后，订阅方可收到符合条件的最新列表。 |
 
 ### 关键处理逻辑
 
@@ -59,14 +61,16 @@ v1.0 · 2026-12-28 · [评审记录](detailed-design-review.md) · [定稿任务
 
 1. **合并重复提交。** `TaskEditorViewModel` 在首次提交时分配任务 ID。保存尚未结束时，连续点击共用本次提交。提交失败后保留表单和本次 ID，供用户重试。
 2. **校验输入。** `CreateTaskUseCase` 去除标题首尾空白，按 UTF-16 代码单元计算长度。长度不在 1–120 之间时，在标题栏提示错误并停止写入。未选择工作区时创建独立任务，选择工作区时先校验写权限。
-3. **按当前空间写入。** Windows 端由 `DefaultTaskRepository` 选择当前 Room 数据库，通过 `LocalStore.write` 在 SQLite 中执行事务。访客模式只写任务记录。账号模式还须在同一事务中调用 `OutboxDao.append`，写入待同步操作。
+3. **按当前空间写入。** Windows 端由 `DefaultTaskRepository` 选择当前 Room 数据库，通过 `LocalStore.write` 在 SQLite 中执行事务。访客模式只写任务记录。账号模式还须在同一事务中调用 `SyncDao.enqueue`，写入待同步操作。
 4. **处理提交结果。** 任一步写入失败，整个事务回滚，列表保留上一次提交的结果。成功后，访客端显示“已保存在本机”，账号端显示“待同步”。同步请求在事务外发送，收到服务端回执后才标为“已确认”。
 
 **读取与更新**
 
 `ObserveTasksUseCase` 订阅当前范围的查询结果。列表按任务 ID 合并保存结果和数据库通知：相同 ID 更新已有项，新 ID 仅在符合筛选条件时加入，已不符合条件的任务从当前视图移除。切换账号时先取消旧订阅，再读取新账号的数据。
 
-编辑已有任务时，`TaskDao.updateIfVersion` 同时匹配任务 ID 和预期版本。匹配成功则写入并将版本加一。若更新行数为零，终止本次写入并复核权限与当前版本。用户仍有权限时，保留本地输入供其与最新内容比较。
+编辑已有任务时，仓储在写事务内通过 `TaskDao.findById` 读取当前行，比对编辑开始时的 `local_revision`，再调用 `TaskDao.update` 递增本地修订。版本不符或更新行数为零时回滚并复核权限，仍有权限时保留输入。`server_version` 记录服务端确认版本，本地编辑不递增该值。
+
+阶段和步骤随任务整体读写。调整阶段顺序后，按阶段 ID 复核关联时段。删除任务通过 `TaskDao.deleteById` 在事务内中断相关专注、解除时段与阶段的关联、清理个人估时和资料引用，并写入任务删除标记。资料实体保持原样。
 
 > **示例**　学生在“软件工程”课程页创建“提交实验报告”，保存时连续点击两次。课程页与全局列表应各显示一条记录，且任务 ID 相同。若账号库写入待同步操作失败，两处列表均不新增记录，编辑器保留原输入。
 
@@ -90,12 +94,15 @@ v1.0 · 2026-12-28 · [评审记录](detailed-design-review.md) · [定稿任务
 
 ### 持久化接口
 
+下表将调用契约映射到 Room。LocalStore.write 表示仓储的事务边界，列表订阅由用例提供。仅保存在本机的备注不进入同步载荷。
+
 | 接口 | 读写范围 | 事务约束 |
 | --- | --- | --- |
-| TaskDao.observe(scope, filter) → Flow<List<Task>> | 按工作区和状态读取任务，独立任务单列 | 只发布提交后的快照，账号切换时取消旧订阅 |
-| TaskDao.updateIfVersion(task, expected) → Int | 按 ID 和旧版本更新，版本加一 | 影响行数为零时复核权限和当前版本，终止本次写入 |
-| CalendarDao.intersect(owner, range) → List<Slot> | 按本人及开始时间索引缩小范围，再检查结束时间 | 排除取消项，合入本人可见的固定事件 |
-| OutboxDao.append(op) → ID | 保存操作号、实体、原始载荷、基准版本及依赖 | 与账号库业务写入共同提交 |
+| TaskDao.list / listByWorkspace / findById | 仓储按范围读取快照，映射阶段和步骤并筛选 | ObserveTasksUseCase 对外发布订阅结果，切换空间后丢弃旧结果 |
+| TaskDao.insert / update | 建立稳定 ID 或在事务内复核本地修订后更新 | 失败保留编辑输入，不提前发布 |
+| FixedEventDao、WorkSessionDao | 读取可见固定事件和本人时段 | 排除取消项后按区间检查重叠 |
+| SyncDao.estimate / merge | 按本人和任务读取或写入剩余估时 | 与任务总估时分开保存 |
+| SyncDao.enqueue(row) | 保存操作号、实体、原始载荷、基准版本及依赖 | 与账号库业务写入共同提交 |
 | LocalStore.write(block) → T | 在选定 Room 库中向 block 提供同一事务的 DAO | 抛错回滚，提交后才唤醒同步，网络请求在事务外执行 |
 
 本地事务失败时编辑器保留输入，数据库仍返回上一次提交的记录。服务端以操作号识别重复提交，将业务变更和成功回执一起提交。客户端分别保存服务端确认版本与本地待提交输入，后续依赖操作从前项回执取得基准版本。
@@ -158,6 +165,8 @@ check(input, actor, zone):
 个人剩余估时按任务与本人联合定位。首次填写传空基准版本，分钟数为 0–100000 的整数。更新或清空须匹配个人估时版本，清空写 null 并保留版本记录。0 表示剩余零分钟。并发首次填写仅一项成功，失败方保留输入并读取最新值。任务总估时与专注统计独立维护。
 
 ## 5. 工作区、项目与资料
+
+Windows 端用 WorkspaceDao 读取工作区，以项目的 `linked_course_id` 查找关联课程。TaskDao 按项目 ID 读取任务，ResourceDao 通过 `resource_task_link` 加载资料。保存引用时在同一事务内重查两端归属并插入组合键。事件引用按事件和文件定位，读取工作区资料时使用可空的 `resource_id`。
 
 WorkspaceOverviewRepository 先读工作区和当前资格，再按相同范围并行查询任务、事件和资料摘要。工作区创建时分配稳定 ID，编辑按版本更新名称与说明。课程与项目的关联独立保存，进入关联课程时另行核权。切换工作区后丢弃旧请求的迟到结果，拒绝访问时清空旧视图。
 
@@ -249,7 +258,8 @@ FocusService.start 校验当前用户拥有选中时段，建立目标分钟数�
 | UC-13、14、22 | 丢弃提交响应，切换账号再切回，重复查询回执 | 新账号看不到旧命令，原操作只生效一次 |
 | UC-03、04、19 | 同一来源重拉三次，核对期间修改目标 | 唯一正式对象，旧确认触发重新比较 |
 | UC-15、17 | 草案生成后插入会议，计时中断网两分钟 | 原日历不被草案覆盖，断网时间不计入专注 |
-| UC-20、23、26 | 升级前保留旧库，以跨午夜数据验证日周查询，模拟迁移失败 | 两天均可检索，失败后可回到旧库并按原 ID 读取 |
+| UC-02、26 | 在游客库和账号库执行[建库、升级与中断恢复样例](database.md#room-samples) | 升级后按原 ID 核对阶段、步骤、资料、估时和备注。中断后旧版可继续读写。M2 另核对待发操作与同步进度 |
+| UC-20、23 | 按规定数据量测量日周查询和跨午夜检索，记录快速录入和打开关联资料的操作次数 | 跨午夜记录在两天均可检索，响应时间和操作次数符合验收阈值 |
 
 ## 修订记录
 
@@ -259,3 +269,4 @@ FocusService.start 校验当前用户拥有选中时段，建立目标分钟数�
 | 评审修订 | 2026-12-25 | [#86](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/86) 补充十个业务构件的接口图。 |
 | 评审修订 | 2026-12-27 | [#88](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/88) 细化任务创建与读取、重复提交处理及版本复核。 |
 | v1.0 | 2026-12-28 | [#90](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/90) 补齐部署图与网络边界。[#92](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/92) 汇总评审依据，明确逐项同步确认规则及 M1、M2 的回滚验证范围。 |
+| [#93](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/93) 评审稿 | 2026-12-29 | 细化 Windows 本地库打开、任务持久化、资料引用与升级验收。 |

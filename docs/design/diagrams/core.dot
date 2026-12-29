@@ -1,5 +1,5 @@
 digraph G {
-graph [bgcolor="#ffffff",pad=0.22,nodesep=0.36,ranksep=0.46,dpi=150,fontname="Microsoft YaHei"]
+graph [labelloc=b,fontsize=12,fontcolor="#244e76",label="Windows · 本地存储设计\nworkspace → workspaces     task → tasks（stages_json 包含阶段和步骤）    work_session → work_sessions（stage_id 按任务解析）\ntask_user_state → personal_estimates（owner_id, task_id）    任务资料 → resource_task_link（task_id, resource_id）",bgcolor="#ffffff",pad=0.22,nodesep=0.36,ranksep=0.46,dpi=150,fontname="Microsoft YaHei"]
 node [shape=none,margin=0,fontname="Microsoft YaHei",fontsize=11,fontcolor="#17324a"]
 edge [fontname="Microsoft YaHei",fontsize=10,color="#59738b",fontcolor="#344e66",arrowsize=0.65,label="1 : 0..*"]
 u [label=<

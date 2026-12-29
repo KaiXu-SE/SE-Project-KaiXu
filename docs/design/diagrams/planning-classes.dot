@@ -10,12 +10,23 @@ vm -> uc -> port
 impl -> port [arrowhead=empty,style=dashed]
 node [fillcolor="#e8f6f1",color="#418e7a"]
 t [label="{Task|id: UUID\nworkspaceId: UUID?\ntitle: String\nstatus: TaskStatus\ndeadline: Deadline?\nversion: Long\n|canSchedule(): Boolean}"]
-s [label="{WorkSession|id: UUID\ntaskId: UUID?\nownerId: UUID\nstartsAt, endsAt: Instant\ncancelledAt: Instant?\nversion: Long\n|overlaps(range: Range): Boolean}"]
+s [label="{WorkSession|id: UUID\ntaskId: UUID?\nstageId: String?\nownerId: UUID\nstartsAt, endsAt: Instant\ncancelledAt: Instant?\nversion: Long\n|overlaps(range: Range): Boolean}"]
 r [label="{ScheduleRepository|checkConflicts(input: SlotInput): Check\nsaveSession(input: SlotInput, proof: Proof): SaveResult\n}"]
 port -> t [style=dashed,label="读写"]
 r -> s [style=dashed,label="读写"]
 t -> s [dir=none,taillabel="0..1",headlabel="0..*",labeldistance=2,label="任务关联"]
-{rank=same;vm;uc}
-{rank=same;impl;port;r}
-{rank=same;t;s}
+{rank=same;vm;impl}
+{rank=same;port;r;w}
+
+w [label="{Workspace|id: UUID\nkind: WorkspaceKind\nlinkedCourseId: UUID?}"]
+stage [label="{TaskStage|id: String\nname: String\nestimatedMinutes: Int?\nstatus: TaskStatus}"]
+step [label="{TaskStep|id: String\ntext: String\ndone: Boolean}"]
+estimate [label="{PersonalEstimate|ownerId, taskId: UUID\nminutes: Int?}"]
+link [label="{ResourceTaskLink|taskId, resourceId: UUID}"]
+w -> t [dir=none,label="归属 0..1 对多"]
+t -> stage [dir=both,arrowtail=diamond,arrowhead=none,label="有序 0..*"]
+stage -> step [dir=both,arrowtail=diamond,arrowhead=none,label="有序 0..*"]
+s -> stage [style=dashed,label="选定 0..1"]
+t -> estimate [dir=none,label="每人 0..1"]
+t -> link [dir=none,label="引用 0..*"]
 }
