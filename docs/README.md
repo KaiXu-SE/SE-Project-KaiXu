@@ -11,8 +11,8 @@
 | `docs/models/` | 需求分析模型与图源文件（用例图、类图、状态图、顺序图等） | 分析模型已定稿，含 18 张图和 25 张分析类 CRC 卡。第 4 课已归档任务完成与恢复的走查结论，并回填对应的需求追溯关系 |
 | [`docs/design/`](design/README.md) | 概要设计、详细设计、部署图、数据库、接口契约、ADR 与评审单 | 概要与详细设计 v1.0 |
 | [`docs/planning/`](planning/iteration-plan.md) | 开发迭代计划、任务分工与里程碑验收标准 | #83 组内评审稿，2026-12-25 至 2027-01-07 |
-| `docs/testing/` | 测试计划、测试用例与测试报告 | 编码与迭代阶段建设 |
-| `docs/iterations/` | 迭代计划、回顾报告与会议/课堂反馈记录 | 迭代阶段建设 |
+| [`docs/testing/`](testing/m1-offline-tasks.md) | 测试计划、测试用例与测试报告 | M1 Windows 离线任务验收步骤及核对工具 |
+| [`docs/iterations/`](iterations/m1-a.md) | 迭代计划、回顾报告与会议/课堂反馈记录 | M1 A 轮离线任务验证记录，待实测 |
 | `docs/ai/` | AI 使用台账、开发问题与 AI 使用实践记录目录及期末《AI 使用报告》 | 持续维护 |
 
 ## 当前已建文档
