@@ -139,4 +139,21 @@ r -> a
 s -> f [label="0..1 : 0..*"]
 u -> p
 u -> s
+local [label=<
+  <TABLE BORDER="1" COLOR="#116c63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+    <TR><TD COLSPAN="2" BGCOLOR="#116c63"><FONT COLOR="white"><B>Windows · Room</B>　时段与任务阶段</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>tasks</B></TD><TD ALIGN="LEFT">id　·　stages_json（阶段及步骤）</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD ALIGN="LEFT"><B>work_sessions</B></TD><TD ALIGN="LEFT">id　·　task_id?　·　stage_id?（唯一阶段）</TD></TR>
+    <TR><TD COLSPAN="2" BGCOLOR="#d9efe8"><B>work_session_milestones</B>　每个时段 0..* 条</TD></TR>
+    <TR><TD ALIGN="LEFT">PK/FK　session_id</TD><TD ALIGN="LEFT">→ work_sessions.id</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD ALIGN="LEFT">FK　task_id</TD><TD ALIGN="LEFT">→ tasks.id</TD></TR>
+    <TR><TD ALIGN="LEFT">PK　target_kind</TD><TD ALIGN="LEFT">STAGE 或 STEP</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD ALIGN="LEFT">PK　target_id</TD><TD ALIGN="LEFT">在所属任务的 stages_json 内解析</TD></TR>
+    <TR><TD ALIGN="LEFT">sort_order　·　created_at</TD><TD ALIGN="LEFT">引用顺序与首次关联时间</TD></TR>
+    <TR BGCOLOR="#eef4f8"><TD ALIGN="LEFT">task_user_state</TD><TD ALIGN="LEFT">→ personal_estimates (owner_id, task_id)</TD></TR>
+    <TR><TD ALIGN="LEFT">任务资料</TD><TD ALIGN="LEFT">→ resource_task_link (task_id, resource_id)</TD></TR>
+  </TABLE>
+>]
+{rank=same;local;f}
+l -> local [style=invis,label=""]
 }
