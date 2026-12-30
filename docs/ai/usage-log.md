@@ -39,6 +39,7 @@
 | 2026-12-27 | [详细设计评审 #91](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/91) | Antigravity（Gemini）辅助起草评审单、索引与台账。OpenAI Codex 按 [PR #92 评审意见](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/92#pullrequestreview-6521576084)更新 #88、#90 进度，区分 M1 本地写入与 M2 发件箱回滚。 | 已核对 #84、#86、#88 的批准与合并记录及 #90 的修订状态，文档、引用与空白检查通过。评审稿 3e719c2 于 2026-12-28 [获批准](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/92#pullrequestreview-6527180709)，未执行运行时测试。 |
 | 2026-12-28 | [详细设计定稿 #91](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/91) · [PR #92](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/92) | OpenAI Codex 核对 #90、#92 批准记录及 #90 合并提交，补充十个构件核对表、v1.0 修订历史与逐项同步确认条件，更新索引和台账。 | 本轮修订待非作者复核。未执行运行时测试。 |
 | 2026-12-29 | [本地数据模型与升级 #93](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/93) | OpenAI Codex 辅助整理 Room 表与 DAO、时段关联事务、升级恢复流程、图示及验收用例。 | 对照 [客户端提交 31fb777](https://github.com/KaiXu-SE/SE-Project-KaiXu/commit/31fb777) 的结构快照与测试核对设计。已模拟 SQLite 升级和恢复，发布库文件替换及账号隔离仍待实测，待非作者复核。 |
+| 2026-12-29 | [离线任务验证 #102](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/102) | OpenAI Codex 辅助编写 SQLite 核对脚本、自动化测试、A-01 至 A-07 验收步骤及记录表。 | 临时 SQLite 库上的工具测试通过。脚本和用例待人工复核，Windows 构建实测及非作者复验待进行。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
