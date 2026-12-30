@@ -38,6 +38,7 @@
 | 2026-12-27 | [系统部署图 #89](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/89) · [PR #90](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/90) | Antigravity（Gemini）辅助起草 Graphviz 部署图源（`deployment.dot`），整理节点端口、安全边界及分阶段部署说明。 | 人工核验 Android 仅在线无本地业务库、Windows Room/SQLite 分库及 ADR-006 附件演进路径，并由人工决定采用 Nginx 反向代理；图源渲染与文档检查通过，修订后于 2026-12-28 [获批准](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/90#pullrequestreview-6527180306)并[合入 main](https://github.com/KaiXu-SE/SE-Project-KaiXu/commit/52756f0cdc0e08fff76ae66a089cd404d615dbff)。 |
 | 2026-12-27 | [详细设计评审 #91](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/91) | Antigravity（Gemini）辅助起草评审单、索引与台账。OpenAI Codex 按 [PR #92 评审意见](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/92#pullrequestreview-6521576084)更新 #88、#90 进度，区分 M1 本地写入与 M2 发件箱回滚。 | 已核对 #84、#86、#88 的批准与合并记录及 #90 的修订状态，文档、引用与空白检查通过。评审稿 3e719c2 于 2026-12-28 [获批准](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/92#pullrequestreview-6527180709)，未执行运行时测试。 |
 | 2026-12-28 | [详细设计定稿 #91](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/91) · [PR #92](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/92) | OpenAI Codex 核对 #90、#92 批准记录及 #90 合并提交，补充十个构件核对表、v1.0 修订历史与逐项同步确认条件，更新索引和台账。 | 本轮修订待非作者复核。未执行运行时测试。 |
+| 2026-12-29 | [离线任务验证 #102](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/102) | OpenAI Codex 辅助编写 SQLite 核对脚本、自动化测试、A-01 至 A-07 验收步骤及记录表。 | 临时 SQLite 库上的工具测试通过。脚本和用例待人工复核，Windows 构建实测及非作者复验待进行。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
