@@ -17,6 +17,7 @@
 | 状态图 | [任务状态](#任务状态) | `UC-02`、`UC-08`。待办、进行中、已完成；恢复成功回到待办，删除后时段脱离原任务。 | [Mermaid](analysis/task-state.mmd) | [PNG](analysis/previews/task-state.png) |
 | 状态图 | [项目邀请状态](#项目邀请状态) | `UC-10`。接受、失败重试、撤销、过期，已使用邀请重试时复核成员资格。 | [Mermaid](analysis/invitation-state.mmd) | [PNG](analysis/previews/invitation-state.png) |
 | 状态图 | [Android 在线番茄钟状态](#android-在线番茄钟状态) | `UC-17`。开始、断网恢复、结束判定，以及待评审的手动暂停、继续和结算。 | [Mermaid](analysis/focus-session-state.mmd) | [PNG](analysis/previews/focus-session-state.png) |
+| 顺序图 | [单次课次改期与取消](#单次课次改期与取消) | [UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程)。复用原课次键，处理重复取消、失败回滚与提交后的提醒。 | [Mermaid](analysis/uc05-occurrence-sequence.mmd) | [PNG](analysis/previews/uc05-occurrence-sequence.png) |
 | 顺序图 | [为同一任务安排私人时段](#为同一任务安排私人时段) | `UC-06/07`。新增、编辑或单独取消。编辑时排除原时段自身，重叠与超期可同时提示。 | [Mermaid](analysis/schedule-sequence.mmd) | [PNG](analysis/previews/schedule-sequence.png) |
 | 顺序图 | [完成任务并处理本人时段](#完成任务并处理本人时段) | `UC-08`、`UC-12`、`UC-22`。执行中时段截短、未来时段处置、权限和版本复核及重试。 | [Mermaid](analysis/completion-sequence.mmd) | [PNG](analysis/previews/completion-sequence.png) |
 | 顺序图 | [更新本人剩余估时](#更新本人剩余估时) | `UC-08`、`UC-12`。保存本人的剩余分钟，需要调整时只改选中的本人时段。 | [Mermaid](analysis/remaining-estimate-sequence.mmd) | [PNG](analysis/previews/remaining-estimate-sequence.png) |
@@ -101,6 +102,7 @@
 | [UC-03](../requirements/srs.md#uc-03-核对群消息提取候选)、[UC-04](../requirements/srs.md#uc-04-拉取并确认-canvas-作业) | [FR-I02](../requirements/srs.md#fr-i02)、[FR-I03](../requirements/srs.md#fr-i03)、[FR-I04](../requirements/srs.md#fr-i04)、[FR-I05](../requirements/srs.md#fr-i05) | [外部事项的核对](analysis/external-intake.mmd) | 来源记录、候选、确认后的任务或固定事件 |
 | [UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时) | [FR-T02](../requirements/srs.md#fr-t02)、[FR-T04](../requirements/srs.md#fr-t04)、[FR-S07](../requirements/srs.md#fr-s07) | [任务状态](analysis/task-state.mmd) | 完成、按 BR15 删除与解除时段关联、恢复成功回到待办或未写入时保持已完成、逾期标记 |
 | [UC-10](../requirements/srs.md#uc-10-邀请成员和撤回访问) | [FR-C01](../requirements/srs.md#fr-c01)、[FR-C09](../requirements/srs.md#fr-c09) | [项目邀请状态](analysis/invitation-state.mmd) | 首次接受确认未写入后的重试、撤销与过期时拒绝加入、重复接受时检查成员资格 |
+| [UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期) | [FR-S01](../requirements/srs.md#fr-s01)、[FR-S02](../requirements/srs.md#fr-s02)、[FR-S05](../requirements/srs.md#fr-s05) | [单次课次改期与取消](analysis/uc05-occurrence-sequence.mmd) | 单次操作复用原课次键。权限、版本或冲突校验失败不更新日程，提交成功后才调整提醒 |
 | [UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期) | [FR-S03](../requirements/srs.md#fr-s03)、[FR-S04](../requirements/srs.md#fr-s04)、[FR-S05](../requirements/srs.md#fr-s05)、[FR-S06](../requirements/srs.md#fr-s06) | [为同一任务安排私人时段](analysis/schedule-sequence.mmd) | 新增、编辑或单独取消本人时段。编辑时排除原时段自身，保存前复核冲突和超期 |
 | [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排)、[UC-22](../requirements/srs.md#uc-22-验证保存重试与版本一致性) | [FR-S07](../requirements/srs.md#fr-s07)、[FR-C06](../requirements/srs.md#fr-c06)、[FR-C08](../requirements/srs.md#fr-c08)、[NFR-R03](../requirements/srs.md#nfr-r03) | [完成任务并处理本人时段](analysis/completion-sequence.mmd) | 清单列出执行中和未来的时段，前者截到完成时刻，后者按选择处置。共享任务复核权限和版本，同一操作重试复用首次结果 |
 | [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排) | [FR-S08](../requirements/srs.md#fr-s08) | [更新本人剩余估时](analysis/remaining-estimate-sequence.mmd) | 未完成时单独提交本人剩余估时，可按 UC-06/07 调整选中的本人时段 |
@@ -198,6 +200,17 @@
 [打开 Mermaid 图源](analysis/focus-session-state.mmd)
 
 ## 用例顺序图
+
+### 单次课次改期与取消
+
+按 [D02 评审结论](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94#issuecomment-8274457517)，单次改期和取消都用系列 ID 与系列时区的原定日期定位。以下场景从同一节每周一 08:00–09:00、提前 10 分钟提醒的数学课开始，时间均按北京时间核对。
+
+| 走查场景 | 预期结果 |
+| --- | --- |
+| A · 把 2026 年 12 月 28 日的课改到 2027 年 1 月 5 日 10:00 | 旧时段释放。5 日只显示一次，09:50 提醒 |
+| B · 接 A，再移至 6 日 14:00 | 仍按原定 12 月 28 日定位并更新同一例外，5 日旧提醒撤销，6 日 13:50 提醒 |
+| C · 接 B，连续取消两次 | 第一次保留取消标记并撤销提醒，第二次复用已有结果，其他课次照常显示 |
+| G · 从 A 开始，在再次改期的事务提交前模拟写入失败 | 日程返回失败，不更新提醒。重启后 5 日的课和 09:50 提醒保留 |
 
 ### 为同一任务安排私人时段
 
