@@ -43,6 +43,7 @@
 | 2026-12-29 | [Windows 访客启动与持久化 #99](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/99) | OpenAI Codex 辅助配置客户端构建、桌面入口和 Room 访客库，补齐时段关联与阶段校验，编写迁移、异常和跨进程测试及运行说明。 | Windows JDK 21 下清理构建产物后离线构建成功，11 项测试通过。MSI 解包后在隔离目录两次启动、建库与重开检查通过。断网安装验收与人工复核待完成。 |
 | 2026-12-29 | [离线任务验证 #102](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/102) | OpenAI Codex 辅助编写 SQLite 核对脚本、自动化测试、A-01 至 A-07 验收步骤及记录表。 | 临时 SQLite 库上的工具测试通过。脚本和用例待人工复核，Windows 构建实测及非作者复验待进行。 |
 | 2026-12-31 | [任务分解](../planning/development-backlog.md)与[变更登记](../planning/change-register.md)，关联 [#108](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/108) | OpenAI Codex 辅助整理变更、任务、依赖与迭代对应关系，核对 GitHub 链接和状态。 | 已检查编号、任务映射和依赖。分工、前置条件与变更范围待组内复核，未执行产品验收。 |
+| 2027-01-01 | [D02 · 周期课次修改活动图](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94) | OpenAI Codex 辅助绘制活动图、渲染 PNG 并整理切点边界走查。 | 核对 D、E、H、I 四种切分结果及图源和预览路径。模型待非作者评审，未执行客户端验收。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
