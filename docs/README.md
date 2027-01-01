@@ -23,6 +23,8 @@
 - [KaiXu 软件开发过程模型选型](governance/process-model.md)
 - [团队成员与角色分工](governance/team.md)
 - [开发迭代计划与里程碑验收标准（评审稿）](planning/iteration-plan.md)
+- [开发任务分解（T01–T42）](planning/development-backlog.md)
+- [需求与设计变更登记表（D01–D12）](planning/change-register.md)
 
 ### 需求调研与分析
 - [调研计划表](requirements/research-plan.md)

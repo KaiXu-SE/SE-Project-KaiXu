@@ -94,9 +94,13 @@ P0 为当前轮主流程及其依赖，P1 为该版本签收前必须完成的�
 
 下表记录排期时的主责人及预计工时。实际交付分工以对应 Issue 和 PR 为准。[团队分工](../governance/team.md)列出长期职责，跨模块任务由相关[组件维护人](../governance/components-and-dependencies.md)共同核对接口和验收结果。
 
-下列编号是拟建开发任务的本地代号，带 `#` 的编号指已有故事或任务。每行可建立一条 `type:task`，标题用「[迭代代号] 动作与对象」，例如「[A2] 保存独立任务与课程任务」，关联对应故事 Issue、需求、用例、里程碑和前置任务。创建后用实际 Issue 号回填依赖。前置列指联调所需成果，界面和单测可按约定接口并行开发。上一轮验收通过后，将对应构建作为下一轮联调的起点。
+保留 A1 至 F5 共 29 个计划项，按轮次关联[开发任务分解表](development-backlog.md)中的 T 编号。涉及基线调整时，先查[变更登记表](change-register.md)中的 D 编号。D 轮的 D2 表示共享任务协作，D02 表示周期事件变更。带 `#` 的编号指 GitHub 事项。建单前按编号和范围查重，沿用已有 Issue。
+
+下表的前置列指联调所需成果，界面和单测可按约定接口并行开发。上一轮验收通过后，将对应构建作为下一轮联调的起点。
 
 ### A · 12 月 25–26 日 · Windows 离线创建与恢复任务
+
+<a name="plan-a"></a>**实施分解**　A1 → [T01](development-backlog.md#t01)、[T02](development-backlog.md#t02)　A2 → [T05](development-backlog.md#t05)　A3 → [T04](development-backlog.md#t04)　A4 → [T05](development-backlog.md#t05)　A5 → [T06](development-backlog.md#t06)　A6 → [T01](development-backlog.md#t01)、[T03](development-backlog.md#t03)　A7 → [T07](development-backlog.md#t07)　A8 → [T06](development-backlog.md#t06)
 
 交付可启动的 Windows 构建、脱敏测试库及第 3 节的走查记录。只做个人课程入口和无时段任务，不依赖服务器。项目管理、带时段的完成操作、删除联动及完整日程留到 B。
 
@@ -113,6 +117,8 @@ P0 为当前轮主流程及其依赖，P1 为该版本签收前必须完成的�
 
 ### B · 12 月 27–28 日 · 个人工作区与日程
 
+<a name="plan-b"></a>**实施分解**　B1 → [T08](development-backlog.md#t08)、[T10](development-backlog.md#t10)、[T13](development-backlog.md#t13)　B2 → [T09](development-backlog.md#t09)、[T10](development-backlog.md#t10)、[T13](development-backlog.md#t13)　B3 → [T11](development-backlog.md#t11)、[T13](development-backlog.md#t13)　B4 → [T12](development-backlog.md#t12)、[T13](development-backlog.md#t13)
+
 交付 M1 安装包。用 A 的课程任务排两段，验证冲突、完成、重启及归档。账号、共享、任务与资料关联暂缓。
 
 | 代号与拟建任务 | 优先级 | 主责 / 人时 | 前置 | 故事、用例与需求 | 构件与验收结果 |
@@ -123,6 +129,8 @@ P0 为当前轮主流程及其依赖，P1 为该版本签收前必须完成的�
 | B4 完成、删除与本人时段联动 | P0 | 陈南 / 7 | A4、B3 | US-08 #26、US-02 #15 · UC-08、UC-02 · FR-S07、FR-S08、FR-T02 | 同一事务截短执行中时段并处理未来时段，剩余估时仅本人可见，失败回滚，删除按 BR15 解除关联 |
 
 ### C · 12 月 29–30 日 · 账号与桌面离线同步
+
+<a name="plan-c"></a>**实施分解**　C1 → [T14](development-backlog.md#t14)、[T15](development-backlog.md#t15)、[T16](development-backlog.md#t16)　C2 → [T17](development-backlog.md#t17)　C3 → [T16](development-backlog.md#t16)、[T18](development-backlog.md#t18)　C4 → [T18](development-backlog.md#t18)、[T19](development-backlog.md#t19)
 
 交付可部署的服务端、桌面登录版和断网重放测试。用同一账号的两个客户端验证导入与离线补传。多人权限、共享冲突和 Android 端到端验收留到 D。
 
@@ -135,6 +143,8 @@ P0 为当前轮主流程及其依赖，P1 为该版本签收前必须完成的�
 
 ### D · 12 月 31 日至 1 月 2 日 · 项目协作与 Android 在线操作
 
+<a name="plan-d"></a>**实施分解**　D1 → [T20](development-backlog.md#t20)、[T21](development-backlog.md#t21)、[T27](development-backlog.md#t27)、[T28](development-backlog.md#t28)　D2 → [T22](development-backlog.md#t22)、[T23](development-backlog.md#t23)、[T24](development-backlog.md#t24)、[T27](development-backlog.md#t27)、[T28](development-backlog.md#t28)　D3 → [T25](development-backlog.md#t25)、[T27](development-backlog.md#t27)、[T28](development-backlog.md#t28)　D4 → [T26](development-backlog.md#t26)、[T27](development-backlog.md#t27)、[T28](development-backlog.md#t28)
+
 交付 M2 两端构建、服务端部署及权限测试记录。两名成员共同维护任务，各自排期。附件、外部接入与番茄钟留到 M3。
 
 | 代号与拟建任务 | 优先级 | 主责 / 人时 | 前置 | 故事、用例与需求 | 构件与验收结果 |
@@ -146,6 +156,8 @@ P0 为当前轮主流程及其依赖，P1 为该版本签收前必须完成的�
 
 ### E · 1 月 3–4 日 · 外部事项、课表与资料
 
+<a name="plan-e"></a>**实施分解**　E1 → [T29](development-backlog.md#t29)、[T30](development-backlog.md#t30)、[T41](development-backlog.md#t41)　E2 → [T31](development-backlog.md#t31)、[T42](development-backlog.md#t42)　E3 → [T32](development-backlog.md#t32)　E4 → [T33](development-backlog.md#t33)
+
 交付可在真实授权环境演示的导入流程和资料版本功能。正式数据只在用户确认后变更。规则排程、专注与选定的群消息扩展留到 F。
 
 | 代号与拟建任务 | 优先级 | 主责 / 人时 | 前置 | 故事、用例与需求 | 构件与验收结果 |
@@ -156,6 +168,8 @@ P0 为当前轮主流程及其依赖，P1 为该版本签收前必须完成的�
 | E4 上传、下载与恢复附件 | P1 | 邹世豪 / 7 | D1、E3 的资料接口 | US-16 #29 · UC-16 · FR-R04、FR-R05、FR-R06、NFR-R04 | 附件服务逐次鉴权，上传中断保留原版，恢复旧内容生成新版本，可查操作者和时间 |
 
 ### F · 1 月 5–7 日 · 规则排程、专注与全量验收
+
+<a name="plan-f"></a>**实施分解**　F1 → [T34](development-backlog.md#t34)　F2 → [T35](development-backlog.md#t35)　F3 → [T36](development-backlog.md#t36)　F4 → [T37](development-backlog.md#t37)、[T38](development-backlog.md#t38)、[T40](development-backlog.md#t40)　F5 → [T39](development-backlog.md#t39)、[T40](development-backlog.md#t40)
 
 交付 M3 候选版本及全量验收记录。未获确认的候选功能继续留在 #61，不挤占回归时间。
 
