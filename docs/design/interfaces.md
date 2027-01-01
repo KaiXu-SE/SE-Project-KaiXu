@@ -10,6 +10,7 @@ M1 用户动作调用本地接口，断网也能完成。M2 起账号模式开�
 | --- | --- | --- |
 | 首页 → 工作区 | overview(workspaceId, dateRange) | 返回当前有权查看的任务、事件与资料摘要。关联课程独立过滤，拒绝访问时清空旧视图 |
 | 任务编辑器 → 任务 | createTask(id, title, workspaceId?, deadline?) | 返回任务与保存状态。标题去首尾空白后按 UTF-16 计 1–120 单元。独立任务允许工作区为空 |
+| 日历 → 固定事件 | [单次改期、取消与后续修改](#d02-api) | 按原定日期定位，返回保存结果、冲突或受影响的例外明细 |
 | 日历 → 排期 | checkConflicts(taskId, startsAt, endsAt, excludeSessionId?) | 返回重叠项和截止警告。结束不晚于开始则拒绝。修改时排除原时段 |
 | 日历 → 排期 | saveSession(session, baseVersion?, confirmedOverlaps?, confirmedDeadline?) | 调整时校验本人时段版本。写入前复查两类例外，未确认时保留输入并返回最新检查结果 |
 | 排程 → 日历 | acceptDraft(sessions) | 生成时将后续阶段安排在前置阶段结束后。确认时复查任务依赖和日程，若新增会议占用建议时段则暂停写入，保留原日程并提示重新排程。通过后只保存选定时段 |
@@ -19,6 +20,22 @@ M1 用户动作调用本地接口，断网也能完成。M2 起账号模式开�
 | 来源 → 任务或事件 | accept(candidateId, candidateVersion, targetType, fields, workspaceId?, targetId?, targetVersion?) | 更新时同时校验候选和已核对的目标，返回确认结果和正式对象标识。仅写入选定字段 |
 
 重叠判定为 `a.start < b.end && b.start < a.end`。只给日期时按用户时区比较自然日，次日才逾期。有偏移量的时间先还原为时间点再显示。外部时间含义不明确时交给用户核对。
+
+<a name="d02-api"></a>
+
+### D02 固定事件操作
+
+下表是 M1 本地逻辑契约。新建系列保存 `seriesTimezone`，读回时返回系列时区和原定日期。用 `seriesId` 和 `originalDate` 定位课次，`versions` 携带系列和已读取例外的版本。有权访问的重复取消请求先返回已有结果。其余写入复核当前版本，遇到新增或变化的例外时不得覆盖。
+
+| 操作 | 成功结果 | 边界与失败 |
+| --- | --- | --- |
+| `moveOne(seriesId, originalDate, start, end, versions, confirmedOverlaps?)` | 返回例外 ID、原定日期、实际起止和新版本。再次改期沿用例外 ID | 取消后拒绝改期。排除本次课次后仍有未确认重叠时，返回最新冲突供核对 |
+| `cancelOne(seriesId, originalDate, versions)` | 返回例外 ID、版本和已取消状态 | 确认权限和归属后，已取消的课次直接返回原结果，无需再次写入或安排提醒 |
+| `rescheduleFrom(seriesId, originalDate, rule, versions, confirmedOverlaps?)` | 旧系列截断与后续系列创建一同提交，返回两个系列的 ID 和版本 | 用原定日期指定切点，即使当天课次已取消也可校验。原定日期大于或等于切点的例外全部返回，整批不写入 |
+
+批量拒绝结果按 `originalDate` 升序列出原定日期和状态。改期项附实际起止时间，取消项显示“已取消”。界面逐项显示，不提供确认覆盖。例如[场景 H、I](d02-event-exceptions.md#d02-cases)分别返回原定 1 月 11 日和 1 月 4 日的例外。时间重叠允许核对后重提，不能用重叠确认绕过例外保护。
+
+写入前在事务内复查权限、版本、切点和冲突。写入失败则回滚，日程和提醒均保留原值。成功提交后再刷新日程、撤销旧提醒并按有效课次重建。
 
 ### 游客导入进度
 
