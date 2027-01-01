@@ -1,9 +1,14 @@
 # AI 使用台账
 
+2027-01-01 · [D02 #94](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94#issuecomment-8274457517) · OpenAI Codex 辅助对照组员评审意见和 Room v1 结构，补充反向跨周和切点当天的验收样例，更新需求、设计、追溯与变更登记。方案由 CAPTCHA-Ma 确认，文档修改待交叉评审，产品行为待实测。
+
+2026-12-30 · #94 · Codex 辅助起草课次规则与日程图及验收样例，当时尚待组内复核，未执行产品验收。
+
 2026-12-10 · [分析模型定稿][issue-49] · OpenAI Codex 辅助修订 PR #50、#56、#53、#51 的补充评审意见，更新排期和番茄钟图源及预览、补写四项走查。已核对分支差异和模型路径，实际产品行为待验收。
 
 | 日期 | 关联任务 | 工具与用途 | 已验证内容与人工复核 |
 | --- | --- | --- | --- |
+| 2027-01-01 | [D02 · 单次课次改期与取消顺序图](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94) | OpenAI Codex 辅助绘制顺序图、渲染 PNG 并整理重复取消与事务失败路径。 | 核对 A、B、C、G 的课次标识、写入结果和提醒顺序。模型待非作者评审，未执行客户端验收。 |
 | 2026-12-11 | [分析模型定稿][issue-49] | OpenAI Codex 辅助核对组内评审结论，更新文档索引、分析模型与需求追溯矩阵的定稿状态。 | 组内已确认分析模型及矩阵 v1 定稿。本次仅同步文档状态，未修改图源或需求映射。 |
 | 2026-12-10 | [分析模型定稿][issue-49] | OpenAI Codex 辅助按 PR #56、#53 和 #51 评审修订外部候选、Android 撤权和番茄钟模型及走查说明。 | 按现行规约核对模型边界，自动获取和手动暂停由组内评审确认。 |
 | 2026-11-25 | [第 3 课 SRS 草稿及需求模型][issue-11] | OpenAI Codex 辅助核对项目范围、起草 SRS 和用户故事、整理用例图与追溯矩阵。 | 已核对需求编号、文档链接和图源渲染。需求范围、增量归属与验收口径待组内人工评审。 |
@@ -44,6 +49,7 @@
 | 2026-12-29 | [离线任务验证 #102](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/102) | OpenAI Codex 辅助编写 SQLite 核对脚本、自动化测试、A-01 至 A-07 验收步骤及记录表。 | 临时 SQLite 库上的工具测试通过。脚本和用例待人工复核，Windows 构建实测及非作者复验待进行。 |
 | 2026-12-31 | [任务分解](../planning/development-backlog.md)与[变更登记](../planning/change-register.md)，关联 [#108](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/108) | OpenAI Codex 辅助整理变更、任务、依赖与迭代对应关系，核对 GitHub 链接和状态。 | 已检查编号、任务映射和依赖。分工、前置条件与变更范围待组内复核，未执行产品验收。 |
 | 2027-01-01 | [个人工作时段 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写访客时段查询、写入及 Room 回归测试。 | 共享层和桌面端测试通过，归档后已有时段的改期与取消已覆盖，待非作者复核。 |
+| 2027-01-01 | [D02 · 周期课次修改活动图](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94) | OpenAI Codex 辅助绘制活动图、渲染 PNG 并整理切点边界走查。 | 核对 D、E、H、I 四种切分结果及图源和预览路径。模型待非作者评审，未执行客户端验收。 |
 | 2027-01-01 | [排期冲突检查 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写排期检查、事务保存与回归测试。 | 已核对首尾相接、并发写入和截止边界，待非作者复核。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
