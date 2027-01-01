@@ -50,6 +50,7 @@
 | 2026-12-31 | [任务分解](../planning/development-backlog.md)与[变更登记](../planning/change-register.md)，关联 [#108](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/108) | OpenAI Codex 辅助整理变更、任务、依赖与迭代对应关系，核对 GitHub 链接和状态。 | 已检查编号、任务映射和依赖。分工、前置条件与变更范围待组内复核，未执行产品验收。 |
 | 2027-01-01 | [个人工作时段 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写访客时段查询、写入及 Room 回归测试。 | 共享层和桌面端测试通过，归档后已有时段的改期与取消已覆盖，待非作者复核。 |
 | 2027-01-01 | [D02 · 周期课次修改活动图](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94) | OpenAI Codex 辅助绘制活动图、渲染 PNG 并整理切点边界走查。 | 核对 D、E、H、I 四种切分结果及图源和预览路径。模型待非作者评审，未执行客户端验收。 |
+| 2027-01-01 | [排期冲突检查 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写排期检查、事务保存与回归测试。 | 已核对首尾相接、并发写入和截止边界，待非作者复核。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
