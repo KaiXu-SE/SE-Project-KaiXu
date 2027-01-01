@@ -25,6 +25,7 @@ import androidx.room.RoomDatabase
 )
 abstract class KaiXuDatabase : RoomDatabase() {
     abstract fun workSessionMilestoneDao(): WorkSessionMilestoneDao
+    abstract fun taskSessionDao(): TaskSessionDao
     abstract fun taskDao(): TaskDao
     abstract fun workspaceDao(): WorkspaceDao
     abstract fun fixedEventDao(): FixedEventDao

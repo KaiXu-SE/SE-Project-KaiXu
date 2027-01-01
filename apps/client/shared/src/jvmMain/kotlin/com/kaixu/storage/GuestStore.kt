@@ -57,6 +57,7 @@ class GuestStore private constructor(
 ) : AutoCloseable {
     val tasks = database.taskDao().observe()
     val sessions = GuestSessions(database)
+    val taskActions = GuestTaskActions(database)
 
     suspend fun addTask(title: String): TaskEntity {
         val text = title.trim()

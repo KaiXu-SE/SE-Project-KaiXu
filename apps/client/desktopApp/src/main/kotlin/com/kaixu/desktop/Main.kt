@@ -163,20 +163,21 @@ private fun TaskList(store: GuestStore) {
                 key(task.id) { SessionEditor(store.sessions, task) { selected = null } }
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(tasks, key = { it.id }) { TaskRow(it) { selected = it.id } }
+                items(tasks, key = { it.id }) { TaskRow(it, store) { selected = it.id } }
             }
         }
     }
 }
 
 @Composable
-private fun TaskRow(task: TaskEntity, onSchedule: () -> Unit) {
+private fun TaskRow(task: TaskEntity, store: GuestStore, onSchedule: () -> Unit) {
     Surface(shape = RoundedCornerShape(12.dp), color = Color.White) {
         Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(8.dp).background(teal, RoundedCornerShape(4.dp)))
             Text(task.title, Modifier.weight(1f).padding(horizontal = 14.dp), fontWeight = FontWeight.Medium)
             Text(timestamp.format(Instant.ofEpochMilli(task.createdAt)), color = muted, fontSize = 13.sp)
-            TextButton(onClick = onSchedule) { Text("排期") }
+            TextButton(onClick = onSchedule) { Text(if (task.status == "COMPLETED") "时段" else "排期") }
+            TaskActions(task, store.taskActions)
         }
     }
 }

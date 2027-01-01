@@ -23,6 +23,8 @@ data class ScheduleWarning internal constructor(
     val conflicts: List<ScheduleConflict>,
     val deadline: Long?,
     val zone: ZoneId,
+    val deadlineDate: String?,
+    val taskRevision: Long,
 ) : SaveResult {
     fun confirm(overlaps: Boolean, overdue: Boolean): ScheduleConfirmation? =
         if ((conflicts.isEmpty() || overlaps) && (deadline == null || overdue)) ScheduleConfirmation(this) else null
@@ -59,6 +61,12 @@ class GuestSessions internal constructor(private val database: KaiXuDatabase) {
         connection.immediateTransaction {
             val (taskId, start, end, editing) = draft
             require(start < end && (editing == null || editing.taskId == taskId))
+            // 先核对任务和原时段，再返回其他安排的明细。
+            require(dao.canSchedule(taskId, editingExisting = editing != null)) { "任务不存在或不可排期" }
+            if (editing != null) {
+                require(editing.ownerUserId == "guest" && editing.status == "PLANNED" && !editing.isLocked)
+                check(forTask(taskId).any { it == editing }) { "时段已变化，请重新打开。" }
+            }
             val task = requireNotNull(database.taskDao().findById(taskId))
             val limit = task.deadlineAt ?: task.deadlineDate?.let {
                 LocalDate.parse(it).plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
@@ -66,7 +74,7 @@ class GuestSessions internal constructor(private val database: KaiXuDatabase) {
             val late = limit?.takeIf { end > it }
             val conflicts = conflicts(draft)
             if (late != null || conflicts.isNotEmpty()) {
-                val warning = ScheduleWarning(draft, conflicts, late, zone)
+                val warning = ScheduleWarning(draft, conflicts, late, zone, task.deadlineDate, task.localRevision)
                 if (confirmed?.warning != warning) return@immediateTransaction warning
             }
 
@@ -93,8 +101,12 @@ class GuestSessions internal constructor(private val database: KaiXuDatabase) {
     }
 
     suspend fun cancel(row: WorkSessionEntity) {
-        check(dao.cancelGuest(row.id, row.localRevision, System.currentTimeMillis()) == 1) {
-            "时段已变化或不可取消"
+        database.useWriterConnection { connection ->
+            connection.immediateTransaction {
+                val now = System.currentTimeMillis()
+                check(dao.cancelGuest(row.id, row.localRevision, now) == 1) { "时段已变化或不可取消" }
+                database.taskSessionDao().interruptFocusSessions(row.id, now)
+            }
         }
     }
 }
