@@ -158,20 +158,25 @@ private fun TaskList(store: GuestStore) {
                     Text("还没有任务，添加第一件要做的事吧。", color = muted)
                 }
             }
+            var selected by remember { mutableStateOf<String?>(null) }
+            tasks.find { it.id == selected }?.let { task ->
+                key(task.id) { SessionEditor(store.sessions, task) { selected = null } }
+            }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(tasks, key = { it.id }) { TaskRow(it) }
+                items(tasks, key = { it.id }) { TaskRow(it) { selected = it.id } }
             }
         }
     }
 }
 
 @Composable
-private fun TaskRow(task: TaskEntity) {
+private fun TaskRow(task: TaskEntity, onSchedule: () -> Unit) {
     Surface(shape = RoundedCornerShape(12.dp), color = Color.White) {
         Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(8.dp).background(teal, RoundedCornerShape(4.dp)))
             Text(task.title, Modifier.weight(1f).padding(horizontal = 14.dp), fontWeight = FontWeight.Medium)
             Text(timestamp.format(Instant.ofEpochMilli(task.createdAt)), color = muted, fontSize = 13.sp)
+            TextButton(onClick = onSchedule) { Text("排期") }
         }
     }
 }
