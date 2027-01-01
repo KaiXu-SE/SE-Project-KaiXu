@@ -2,7 +2,7 @@
 
 学生可以只填标题创建任务，也可以把同一项任务安排到几天里执行。项目成员共享任务进度，各自管理自己的工作时段。课堂走查围绕一个问题展开：一名成员完成共享任务时，谁的日程会发生什么变化？
 
-分析模型已通过[组内评审](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49#issuecomment-7831548636)并定稿。共 18 张图，包括 4 张领域类图、3 张状态图、8 张顺序图和 3 张活动图。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
+第 4 课分析模型已通过[组内评审](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49#issuecomment-7831548636)并定稿。原定稿共 18 张图，包括 4 张领域类图、3 张状态图、8 张顺序图和 3 张活动图。D02 补充图按变更单独评审。[任务完成与恢复的走查结论](#第-4-课走查结论)已由项目组确认。类图合计有 25 个分析类，同名类跨图只计一次。类图中，`0..1` 表示可选且至多一个，`0..*` 表示零个或多个。
 
 [用例图与关键场景](use-cases.md) · [SRS 业务规则](../requirements/srs.md#业务规则) · [需求追溯矩阵 v1](../requirements/traceability-matrix.md) · [分析类 CRC 卡索引](crc-cards.md#crc-卡索引)
 
@@ -25,6 +25,7 @@
 | 顺序图 | [桌面离线保存与重连同步](#桌面离线保存与重连同步) | `UC-13/14/22`。待同步恢复、权限和版本校验、响应丢失与跨端刷新。 | [Mermaid](analysis/offline-sync-sequence.mmd) | [PNG](analysis/previews/offline-sync-sequence.png) |
 | 顺序图 | [资料访问与附件版本](#资料访问与附件版本) | `UC-09/16`。资料授权读取、上传中断保护和恢复历史版本。 | [Mermaid](analysis/attachment-version-sequence.mmd) | [PNG](analysis/previews/attachment-version-sequence.png) |
 | 顺序图 | [工作区概览与日程查询](#工作区概览与日程查询) | `UC-05/24`。按权限聚合原记录、筛选和关联课程隐私。 | [Mermaid](analysis/workspace-overview-sequence.mmd) | [PNG](analysis/previews/workspace-overview-sequence.png) |
+| 活动图 | [周期课次修改](#周期课次修改) | [UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程)。按原定日期保护已有改期及取消，处理单次修改、切分和重叠确认。 | [Mermaid](analysis/uc05-series-activity.mmd) | [PNG](analysis/previews/uc05-series-activity.png) |
 | 活动图 | [手动创建任务](#手动创建任务) | [UC-02](../requirements/srs.md#uc-02-创建和维护任务)。本地录入、工作区归属、取消与保存失败。 | [Mermaid](analysis/create-task-activity.mmd) | [PNG](analysis/previews/create-task-activity.png) |
 | 活动图 | [安排多个个人时段](#安排多个个人时段) | [UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期)。新增、调整、取消和排期校验。 | [Mermaid](analysis/schedule-session-activity.mmd) | [PNG](analysis/previews/schedule-session-activity.png) |
 | 活动图 | [完成个人任务与处理本人时段](#完成个人任务与处理本人时段) | [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-02](../requirements/srs.md#uc-02-创建和维护任务)。完成时截短执行中时段，恢复成功回到待办。 | [Mermaid](analysis/complete-personal-task-activity.mmd) | [PNG](analysis/previews/complete-personal-task-activity.png) |
@@ -32,6 +33,18 @@
 ## 关键用例活动图
 
 活动图按 [Issue #62](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/62) 核对现行 SRS。关联模型里的候选分支按 [Issue #61](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/61) 所列状态评审，相关走查与定稿由 [Issue #49](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/49) 跟踪。
+
+### 周期课次修改
+
+按 [D02 评审结论](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94#issuecomment-8274457517)，切分系列时只比较系列时区的原定日期。以 2027 年 1 月 4 日为切点，以下场景分别从每周一上课的原始系列开始。
+
+| 走查场景 | 预期结果 |
+| --- | --- |
+| D · 2026 年 12 月 28 日的课已移至 1 月 5 日 | 不因此阻止切分。5 日的课保留在旧系列，新系列继承原时区 |
+| E · 1 月 11 日的课改至 12 日，18 日的课已取消 | 列出 11 日的改期详情与 18 日的取消状态，整批不写入 |
+| H · 1 月 11 日的课提前到 3 日 | 列出这次改期并拒绝整批修改，即使实际时间早于切点 |
+| I · 1 月 4 日的课已改期或取消 | 两种情况都拒绝，原系列、例外及提醒不变。已取消时可通过系列 ID 和原定日期验证 |
+| 本次改期与其他有效课次重叠 | 列出冲突，学生可调整或确认后重提。冲突确认不能覆盖已有例外 |
 
 ### 手动创建任务
 
@@ -93,6 +106,7 @@
 
 | 用例 | 需求 | 图源 | 定位到的元素或交互 |
 | --- | --- | --- | --- |
+| [UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期) | [FR-S01](../requirements/srs.md#fr-s01)、[FR-S02](../requirements/srs.md#fr-s02)、[FR-S05](../requirements/srs.md#fr-s05) | [周期课次修改](analysis/uc05-series-activity.mmd) | 按原定日期检查切点及以后全部例外，区分批量拒绝与本人重叠确认，写入失败时保留原安排 |
 | [UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程) | [FR-W05](../requirements/srs.md#fr-w05)、[FR-T01](../requirements/srs.md#fr-t01) | [个人任务与排期](analysis/personal-planning.mmd) | 任务和固定事件的可选工作区归属（FR-W05）。创建任务时标题必填，描述和优先级可选（FR-T01、UC-02）。 |
 | [UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程)、[UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-12](../requirements/srs.md#uc-12-保留并隔离私人安排) | [FR-S02](../requirements/srs.md#fr-s02)、[FR-S03](../requirements/srs.md#fr-s03)、[FR-S04](../requirements/srs.md#fr-s04)、[FR-C06](../requirements/srs.md#fr-c06) | [个人任务与排期](analysis/personal-planning.mmd) | 固定事件、任务、时段所有者和个人剩余估时 |
 | [UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时) | [FR-S08](../requirements/srs.md#fr-s08) | [个人任务与排期](analysis/personal-planning.mmd) | 「个人剩余估时」按本人和任务记录分钟数，与任务总估时独立 |
