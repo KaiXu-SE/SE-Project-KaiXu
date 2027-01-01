@@ -4,6 +4,7 @@
 
 | 评审材料 | 关注的问题 |
 | --- | --- |
+| [D02 重复固定事件](d02-event-exceptions.md) | 单次改期与取消、按原定日期切分、时区迁移、[验收样例 A–I](d02-event-exceptions.md#d02-cases) |
 | [构件级详细设计 v1.0](detailed-design.md) | 构件接口、核心算法、事务边界与验证场景 |
 | [概要设计规约 v1.0](overview.md) | 三个增量如何衔接，关键用例怎样验收 |
 | [体系结构与部署](architecture.md) | 逻辑架构、部署图、网络拓扑与运行节点职责 |

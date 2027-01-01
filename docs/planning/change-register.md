@@ -1,12 +1,12 @@
 # KaiXu 需求与设计变更登记表
 
-**2026-12-31 评审稿** · [迭代计划](iteration-plan.md) · [开发任务分解](development-backlog.md) · [需求追溯矩阵](../requirements/traceability-matrix.md)
+**2027-01-01 更新** · [迭代计划](iteration-plan.md) · [开发任务分解](development-backlog.md) · [需求追溯矩阵](../requirements/traceability-matrix.md)
 
-本表把 12 项变更按目标版本归类。7 项已有 Issue，其中 6 项待评审，1 项已关闭但结论待补。其余 5 项仅登记拟讨论的问题。日期为本次汇总时间，各项提出、审批和合入时间以 GitHub 记录为准。
+本表把 12 项变更按目标版本归类。7 项已有 Issue，D01 已关闭，D02 已通过方案评审，另 5 项待评审。其余 5 项仅登记拟讨论的问题。各项提出、审批和合入时间以 GitHub 记录为准。
 
 ## 如何核对一项变更
 
-以 **D02** 为例，[#94](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94) 记录待评审的规则，[现有数据库设计](../design/database.md)已定义系列与原日期的匹配关系。本次需确认单次例外对日程、冲突和提醒的影响。评审人可以从下表打开相关用例，再查看 [T09](development-backlog.md#t09) 的联调依赖。共享事件、课表导入分别在 M2、M3 复验。
+以 **D02** 为例，从 [#94 的评审结论](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94#issuecomment-8274457517)查看适用版本，再用[场景 D、H、I](../design/d02-event-exceptions.md#d02-cases)核对原定日期和实际日期在切点两侧或当天的处理，最后查看 [T09](development-backlog.md#t09) 的联调依赖。
 
 - **编号**：D 加两位数字表示变更，例如 D02。原迭代计划的 D2 指 D 轮第 2 项工作。编号一经引用就保留，按实际需要建单，后续变更顺延。
 - **责任**：主责人整理方案和影响范围。未建单项为建议分工。评审人按[变更模板](../../.github/ISSUE_TEMPLATE/04-change-request.md)在 Issue 中记录决定、理由、确认人和适用版本。
@@ -16,10 +16,8 @@
 
 | 编号与主题 | 需要确认的规则 | 主责 | 需求与用例 | 关联任务举例 | Issue 与进展 |
 | --- | --- | --- | --- | --- | --- |
-| <a name="d01"></a>**D01** 本地数据模型与升级 | 升级后如何保留任务、估时、工作区的关联？升级中断后从哪里恢复？ | CAPTCHA-Ma | FR-W01、FR-T01、NFR-R06<br>[UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-26](../requirements/srs.md#uc-26-验证本地库升级和回退) | [T02](development-backlog.md#t02)、[T04](development-backlog.md#t04)、[T05](development-backlog.md#t05) | [#93](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/93) 已关闭，[#104](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/104) 已合入，结论待补 |
-| <a name="d02"></a>**D02** 周期事件的单次改期与取消 | 沿用系列和原定日期定位课次。跨周改期、取消和修改后续时，哪些课次参与展示、冲突计算和提醒？ | 2637321927 | FR-S01、FR-S02、FR-S05、FR-S11<br>[UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期)、[UC-19](../requirements/srs.md#uc-19-预览并导入标准课表) | [T09](development-backlog.md#t09)、[T11](development-backlog.md#t11)、[T23](development-backlog.md#t23)、[T31](development-backlog.md#t31) | [#94](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94) 待评审 |
-
-**D01 的记录差异**　[#93](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/93) 正文仍写「待评审」，关联的 [#104](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/104) 已获批准并合入。请主责人核对原始评审依据，补充决定和合入记录。缺少原始决定时标明待复核。
+| <a name="d01"></a>**D01** 本地数据模型与升级 | 升级后如何保留任务、估时、工作区的关联？升级中断后从哪里恢复？ | CAPTCHA-Ma | FR-W01、FR-T01、NFR-R06<br>[UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-26](../requirements/srs.md#uc-26-验证本地库升级和回退) | [T02](development-backlog.md#t02)、[T04](development-backlog.md#t04)、[T05](development-backlog.md#t05) | [#93](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/93) 已关闭，[#104](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/104) 已合入，[结论已补记](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/93#issuecomment-8259352416) |
+| <a name="d02"></a>**D02** 周期事件的单次改期与取消 | 按系列时区的原定日期定位。切点前的例外保留，切点当天及以后有例外时列出详情并拒绝整批修改。 | 2637321927 | FR-S01、FR-S02、FR-S05、FR-S11<br>[UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期)、[UC-19](../requirements/srs.md#uc-19-预览并导入标准课表) | [T09](development-backlog.md#t09)、[T11](development-backlog.md#t11)、[T23](development-backlog.md#t23)、[T31](development-backlog.md#t31) | [#94](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94#issuecomment-8274457517) 由 CAPTCHA-Ma 于 2027-01-01 确认纳入 M1，M2、M3 复验。实测待记录 |
 
 ## M2 · 账号、同步与项目协作
 

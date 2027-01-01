@@ -32,7 +32,7 @@ Windows 入口先按[空间打开与升级规则](database.md#local-storage)验�
 | --- | --- | --- |
 | 工作区 FR-W01–06 | overview(id, range) → Overview，archive(id, version) → Workspace | 成员资格、任务、事件、资料查询 |
 | 任务 FR-T01、02、04 | createTask(id, title, workspaceId?, deadline?) → Task，reopen(id, baseVersion) → Task | TaskRepository、工作区写权限 |
-| 日程 FR-S01–08、11 | checkConflicts(input) → Check，saveSession(input, proof) → SaveResult | 任务截止项、本人时段与固定事件 |
+| 日程 FR-S01–08、11 | [固定事件操作](interfaces.md#d02-api)、checkConflicts(input) → Check，saveSession(input, proof) → SaveResult | 系列和例外、任务截止项、本人时段与固定事件 |
 | 资料 FR-R01–06 | linkResource(resourceId, taskId) → Link，restoreVersion(id, number) → Attachment | 工作区权限、引用表和版本存储 |
 | 身份 FR-X01–02 | login(email, password, deviceId) → Session，confirmImport(manifest) → Job | 会话存储、分库管理、导入映射 |
 | 协作 FR-C01–11 | acceptInvite(token) → Membership，reconcileScopes(knownScopes) → ScopeDelta | 项目、邀请、成员与范围版本 |
@@ -104,7 +104,7 @@ Windows 入口先按[空间打开与升级规则](database.md#local-storage)验�
 | GuestStore.addTask / TaskDao.insert | 访客创建任务时生成稳定 ID，写入本地记录，不加入发件箱 | 失败保留编辑输入，不提前发布 |
 | WorkSessionMilestoneDao.forSession | 按时段读取有序的阶段和步骤引用 | 列表为空时仍保留时段与任务的关联 |
 | WorkSessionMilestoneDao.bindGuestTargets | 提交访客时段的完整目标列表 | 校验归属后替换列表，时段修订号和关联行一起提交或回滚 |
-| FixedEventDao、WorkSessionDao | 读取可见固定事件和本人时段 | 排除取消项后按区间检查重叠 |
+| FixedEventDao、WorkSessionDao | 读取可见系列、单次例外及本人时段 | 保留取消标记用于屏蔽默认课次，再按有效区间检查重叠 |
 | SyncDao.estimate / merge（估时写入设计） | 按本人和任务读取或写入剩余估时 | 与任务总估时分开保存 |
 | SyncDao.enqueue(row)（账号同步设计） | 保存操作号、实体、原始载荷、基准版本及依赖 | 与账号库业务写入共同提交 |
 | LocalStore.write(block) → T | 在选定 Room 库中向 block 提供同一事务的 DAO | 抛错回滚，提交后才唤醒同步，网络请求在事务外执行 |
@@ -113,7 +113,28 @@ Windows 入口先按[空间打开与升级规则](database.md#local-storage)验�
 
 ## 3. 日程与冲突检查
 
-日历按用户时区将日、周窗口转换为半开时间区间。固定事件保存起止与课程信息，周期课表保留学期与周期来源。查询窗口与保存检查使用相同的相交条件，跨午夜的安排在两天均可见。
+日历按用户时区把日、周窗口换算成半开时间区间。固定事件保存起止与课程信息，周期课表保留学期与周期来源。跨午夜的安排在两天均可见。
+
+### 周期课次与批量修改
+
+[D02](d02-event-exceptions.md) 以[系列时区和原定日期](database.md#d02-storage)定位课次。日历、冲突检查、排程占用和提醒共用下列有效课次。
+
+1. 按系列时区展开与窗口相交的默认课次。按课次键查找全部对应例外，包含取消记录，排除已改期或取消的默认课次。
+2. 独立读取实际区间与窗口相交的有效改期记录，避免漏掉从其他周移入的课次。按课次键合并，并按用户时区显示。
+3. 单次改期只排除本次课次，批量修改只排除将被替换的课次。对其余课次和本人时段按半开区间检查。重提时复核课次、版本和实际区间，出现新冲突或已有冲突变化时重新提示。
+
+修改本次及后续时，先核对权限、版本和切点是否属于原周期。以下步骤在同一写事务中执行。
+
+```text
+affected = 本系列中 is_override = 1 且 original_date >= 切点的全部例外
+if affected 非空:
+    按原定日期排序，返回改期时间或取消状态，结束本次操作
+复核新安排与其他有效课次及本人时段的冲突，存在未确认重叠则不写入
+将旧系列截断至切点前一天（切点为首日时停用旧系列）
+从切点建立后续系列，继承系列时区，保留原定日期早于切点的例外
+```
+
+写入任一步失败则全部回滚。提交成功后撤销受影响的旧提醒，按有效课次的实际开始时间减去本人提前量重新安排。取消只撤销该次提醒。重启后按有效课次重建未到期提醒。
 
 ![时段检查与确认后复查](diagrams/schedule-check.png)
 
@@ -132,6 +153,7 @@ check(input, actor, zone):
     if input.sessionId exists:
         requireOwnedSession(input.sessionId, actor, task.id)
     hits = []
+    # 固定事件只返回展开并合并例外后的有效课次
     for item in calendar.intersect(actor, [input.start, input.end)):
         if item.kind == WORK_SESSION and item.id == input.sessionId: continue
         if item.start < input.end and input.start < item.end:
@@ -153,7 +175,7 @@ check(input, actor, zone):
 | 截止 6 月 12 日 | 12 日 23:30 至 13 日 00:00 | 时段恰好在边界结束 |
 | 同一截止日 | 结束延至 13 日 00:01 | 提示超期，有重叠时分别确认 |
 
-固定事件的编辑只更新选中事件。共同事件由成员维护同一条记录，返回给操作者的冲突列表仅含本人可见安排。取消个人时段写入 cancelledAt，其余时段保持原值。
+非重复固定事件只更新选中事件。周期事件按[单次或后续修改契约](interfaces.md#d02-api)处理。共同事件由成员维护同一条记录，返回给操作者的冲突列表仅含本人可见安排。取消个人时段写入 cancelledAt，其余时段保持原值。
 
 ## 4. 完成、恢复与个人估时
 
@@ -261,6 +283,7 @@ FocusService.start 校验当前用户拥有选中时段，建立目标分钟数�
 | 用例 | 测试准备与动作 | 断言 |
 | --- | --- | --- |
 | UC-02 | 固定 ID，输入 120 与 121 个普通字符，模拟发件箱写入失败 | 前者可提交，后者报字段错误。事务失败时任务表与发件箱均无新行 |
+| UC-05 | [D02 样例 D、E、H、I](d02-event-exceptions.md#d02-cases) 分别覆盖切点前、切点后及当天的例外 | 只允许 D 切分。其余逐项返回受影响课次，原系列、例外及提醒保持原值 |
 | UC-05、06、07 | 检查后另一端改动冲突事件版本，再提交原确认 | 返回最新冲突项，时段和截止项保持原值 |
 | UC-08、25 | 固定时钟 14:35，插入另一成员同一任务的时段，在截短后注入写入失败 | 全量回滚。重试成功后只改变本人两段，恢复后历史不变 |
 | UC-01、09、16、24 | 关联两项任务，解除一条引用，模拟上传中断 | 另一项仍可下载上次完成版 |
