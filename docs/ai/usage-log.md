@@ -51,6 +51,7 @@
 | 2027-01-01 | [个人工作时段 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写访客时段查询、写入及 Room 回归测试。 | 共享层和桌面端测试通过，归档后已有时段的改期与取消已覆盖，待非作者复核。 |
 | 2027-01-01 | [D02 · 周期课次修改活动图](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94) | OpenAI Codex 辅助绘制活动图、渲染 PNG 并整理切点边界走查。 | 核对 D、E、H、I 四种切分结果及图源和预览路径。模型待非作者评审，未执行客户端验收。 |
 | 2027-01-01 | [排期冲突检查 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写排期检查、事务保存与回归测试。 | 已核对首尾相接、并发写入和截止边界，待非作者复核。 |
+| 2027-01-01 | [桌面个人排期 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写桌面排期对话框和时间输入测试。 | 已离屏检查时段列表和改期输入框，完整交互待人工验证，待非作者复核。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
