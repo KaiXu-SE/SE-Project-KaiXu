@@ -3,6 +3,7 @@ package com.kaixu.storage
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -30,9 +31,66 @@ interface FixedEventDao {
 }
 
 @Dao
-interface WorkSessionDao {
+abstract class WorkSessionDao {
     @Query("SELECT * FROM work_sessions WHERE task_id = :taskId AND deleted_at IS NULL ORDER BY starts_at, id")
-    suspend fun forTask(taskId: String): List<WorkSessionEntity>
+    abstract suspend fun forTask(taskId: String): List<WorkSessionEntity>
+
+    @Query("""SELECT * FROM work_sessions WHERE owner_user_id = :ownerId
+        AND task_id = :taskId AND deleted_at IS NULL AND status != 'CANCELLED'
+        ORDER BY starts_at, id""")
+    abstract suspend fun listByOwnerAndTask(ownerId: String, taskId: String): List<WorkSessionEntity>
+
+    @Query("""SELECT * FROM work_sessions WHERE owner_user_id = :ownerId
+        AND deleted_at IS NULL AND status != 'CANCELLED'
+        AND starts_at < :end AND ends_at > :start ORDER BY starts_at, id""")
+    protected abstract suspend fun queryRange(ownerId: String, start: Long, end: Long): List<WorkSessionEntity>
+
+    suspend fun listInRange(ownerId: String, start: Long, end: Long): List<WorkSessionEntity> {
+        require(end > start)
+        return queryRange(ownerId, start, end)
+    }
+
+    @Query("""SELECT EXISTS(SELECT 1 FROM tasks t WHERE t.id = :taskId
+        AND t.deleted_at IS NULL AND t.status IN ('TODO', 'IN_PROGRESS')
+        AND t.sync_state = 'LOCAL_ONLY' AND (t.workspace_id IS NULL OR EXISTS(
+            SELECT 1 FROM workspaces w WHERE w.id = t.workspace_id
+                AND (w.status = 'ACTIVE' OR (:editingExisting AND w.status = 'ARCHIVED')))))""")
+    protected abstract suspend fun canSchedule(taskId: String, editingExisting: Boolean): Boolean
+
+    @Insert
+    protected abstract suspend fun insertRow(entity: WorkSessionEntity)
+
+    @Transaction
+    open suspend fun addGuest(id: String, taskId: String, start: Long, end: Long, now: Long): WorkSessionEntity {
+        require(start < end)
+        require(canSchedule(taskId, editingExisting = false)) { "任务不存在或不可排期" }
+        val row = WorkSessionEntity(id, "guest", taskId, startsAt = start, endsAt = end, createdAt = now)
+        insertRow(row)
+        return row
+    }
+
+    @Query("""UPDATE work_sessions SET starts_at = :start, ends_at = :end,
+        overlap_confirmed = 0, updated_at = :now, local_revision = local_revision + 1
+        WHERE id = :id AND task_id = :taskId AND local_revision = :revision
+        AND owner_user_id = 'guest' AND sync_state = 'LOCAL_ONLY'
+        AND status = 'PLANNED' AND deleted_at IS NULL AND is_locked = 0""")
+    protected abstract suspend fun moveRow(
+        id: String, taskId: String, revision: Long, start: Long, end: Long, now: Long,
+    ): Int
+
+    @Transaction
+    open suspend fun moveGuest(row: WorkSessionEntity, start: Long, end: Long, now: Long) {
+        require(start < end)
+        val taskId = requireNotNull(row.taskId)
+        require(canSchedule(taskId, editingExisting = true)) { "任务不可排期" }
+        check(moveRow(row.id, taskId, row.localRevision, start, end, now) == 1) { "时段已变化或不可修改" }
+    }
+
+    @Query("""UPDATE work_sessions SET status = 'CANCELLED', updated_at = :now,
+        local_revision = local_revision + 1 WHERE id = :id AND local_revision = :revision
+        AND owner_user_id = 'guest' AND sync_state = 'LOCAL_ONLY'
+        AND status = 'PLANNED' AND deleted_at IS NULL AND is_locked = 0""")
+    abstract suspend fun cancelGuest(id: String, revision: Long, now: Long): Int
 }
 
 @Dao
