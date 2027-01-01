@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | `docs/governance/` | 项目章程、过程模型选型、团队分工与协作制度 | 已建立 |
 | `docs/requirements/` | 调研计划、访谈记录、竞品分析、调研报告、用户故事、SRS 与追溯矩阵 | [SRS v1.0 已发布](https://github.com/KaiXu-SE/SE-Project-KaiXu/releases/tag/srs-v1.0)，需求追溯矩阵 v1 已定稿 |
-| `docs/models/` | 需求分析模型与图源文件（用例图、类图、状态图、顺序图等） | 分析模型已定稿，含 18 张图和 25 张分析类 CRC 卡。第 4 课已归档任务完成与恢复的走查结论，并回填对应的需求追溯关系 |
+| `docs/models/` | 需求分析模型与图源文件（用例图、类图、状态图、顺序图等） | 第 4 课定稿包含 18 张图和 25 张分析类 CRC 卡。后续变更的补充图与走查见[分析模型索引](models/analysis-draft.md#图源与预览) |
 | [`docs/design/`](design/README.md) | 概要设计、详细设计、部署图、数据库、接口契约、ADR 与评审单 | 概要与详细设计 v1.0 |
 | [`docs/planning/`](planning/iteration-plan.md) | 开发迭代计划、任务分工与里程碑验收标准 | #83 组内评审稿，2026-12-25 至 2027-01-07 |
 | [`docs/testing/`](testing/m1-offline-tasks.md) | 测试计划、测试用例与测试报告 | M1 Windows 离线任务验收步骤及核对工具 |
@@ -44,6 +44,7 @@
 - [概要设计规约 v1.0](design/overview.md) · [概要设计评审单](design/overview-review.md)
 - [构件级详细设计 v1.0](design/detailed-design.md) · [详细设计评审单](design/detailed-design-review.md)
 - [体系结构与部署](design/architecture.md) · [数据库设计与 ER 图](design/database.md)
+- [D02 重复固定事件规则与验收样例](design/d02-event-exceptions.md)
 - [接口设计](design/interfaces.md) · [OpenAPI 契约](design/openapi.yaml)
 - [架构决策记录](design/adr/README.md)
 
