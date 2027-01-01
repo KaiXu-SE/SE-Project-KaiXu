@@ -26,6 +26,13 @@ interface WorkspaceDao {
 
 @Dao
 interface FixedEventDao {
+    @Insert
+    suspend fun insert(event: FixedEventEntity)
+
+    @Query("""SELECT * FROM fixed_events WHERE deleted_at IS NULL
+        AND starts_at < :end AND ends_at > :start ORDER BY starts_at, id""")
+    suspend fun overlapping(start: Long, end: Long): List<FixedEventEntity>
+
     @Query("SELECT * FROM fixed_events WHERE id = :id AND deleted_at IS NULL")
     suspend fun findById(id: String): FixedEventEntity?
 }
@@ -61,29 +68,29 @@ abstract class WorkSessionDao {
     protected abstract suspend fun insertRow(entity: WorkSessionEntity)
 
     @Transaction
-    open suspend fun addGuest(id: String, taskId: String, start: Long, end: Long, now: Long): WorkSessionEntity {
+    internal open suspend fun addGuest(id: String, taskId: String, start: Long, end: Long, confirmed: Boolean, now: Long): WorkSessionEntity {
         require(start < end)
         require(canSchedule(taskId, editingExisting = false)) { "任务不存在或不可排期" }
-        val row = WorkSessionEntity(id, "guest", taskId, startsAt = start, endsAt = end, createdAt = now)
+        val row = WorkSessionEntity(id, "guest", taskId, startsAt = start, endsAt = end, overlapConfirmed = confirmed, createdAt = now)
         insertRow(row)
         return row
     }
 
     @Query("""UPDATE work_sessions SET starts_at = :start, ends_at = :end,
-        overlap_confirmed = 0, updated_at = :now, local_revision = local_revision + 1
+        overlap_confirmed = :confirmed, updated_at = :now, local_revision = local_revision + 1
         WHERE id = :id AND task_id = :taskId AND local_revision = :revision
         AND owner_user_id = 'guest' AND sync_state = 'LOCAL_ONLY'
         AND status = 'PLANNED' AND deleted_at IS NULL AND is_locked = 0""")
     protected abstract suspend fun moveRow(
-        id: String, taskId: String, revision: Long, start: Long, end: Long, now: Long,
+        id: String, taskId: String, revision: Long, start: Long, end: Long, confirmed: Boolean, now: Long,
     ): Int
 
     @Transaction
-    open suspend fun moveGuest(row: WorkSessionEntity, start: Long, end: Long, now: Long) {
+    internal open suspend fun moveGuest(row: WorkSessionEntity, start: Long, end: Long, confirmed: Boolean, now: Long) {
         require(start < end)
         val taskId = requireNotNull(row.taskId)
         require(canSchedule(taskId, editingExisting = true)) { "任务不可排期" }
-        check(moveRow(row.id, taskId, row.localRevision, start, end, now) == 1) { "时段已变化或不可修改" }
+        check(moveRow(row.id, taskId, row.localRevision, start, end, confirmed, now) == 1) { "时段已变化或不可修改" }
     }
 
     @Query("""UPDATE work_sessions SET status = 'CANCELLED', updated_at = :now,
