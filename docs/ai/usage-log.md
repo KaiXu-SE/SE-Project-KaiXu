@@ -40,6 +40,7 @@
 | 2026-12-28 | [详细设计定稿 #91](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/91) · [PR #92](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/92) | OpenAI Codex 核对 #90、#92 批准记录及 #90 合并提交，补充十个构件核对表、v1.0 修订历史与逐项同步确认条件，更新索引和台账。 | 本轮修订待非作者复核。未执行运行时测试。 |
 | 2026-12-29 | [本地数据模型与升级 #93](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/93) | OpenAI Codex 辅助整理 Room 表与 DAO、时段关联事务、升级恢复流程、图示及验收用例。 | 对照 [客户端提交 31fb777](https://github.com/KaiXu-SE/SE-Project-KaiXu/commit/31fb777) 的结构快照与测试核对设计。已模拟 SQLite 升级和恢复，发布库文件替换及账号隔离仍待实测，待非作者复核。 |
 | 2026-12-29 | [组件与依赖核对 #98](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/98) | OpenAI Codex 整理模块分工、候选依赖及许可来源，检查文档 CI 和样例，补充发布清单。 | 已检查当前文本中的常见凭据模式，抽核公开包元数据。待非作者复核，实际依赖解析、分发授权与成品检查随构建进行。 |
+| 2026-12-29 | [Windows 访客启动与持久化 #99](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/99) | OpenAI Codex 辅助配置客户端构建、桌面入口和 Room 访客库，补齐时段关联与阶段校验，编写迁移、异常和跨进程测试及运行说明。 | Windows JDK 21 下清理构建产物后离线构建成功，11 项测试通过。MSI 解包后在隔离目录两次启动、建库与重开检查通过。断网安装验收与人工复核待完成。 |
 | 2026-12-29 | [离线任务验证 #102](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/102) | OpenAI Codex 辅助编写 SQLite 核对脚本、自动化测试、A-01 至 A-07 验收步骤及记录表。 | 临时 SQLite 库上的工具测试通过。脚本和用例待人工复核，Windows 构建实测及非作者复验待进行。 |
 | 2026-12-31 | [任务分解](../planning/development-backlog.md)与[变更登记](../planning/change-register.md)，关联 [#108](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/108) | OpenAI Codex 辅助整理变更、任务、依赖与迭代对应关系，核对 GitHub 链接和状态。 | 已检查编号、任务映射和依赖。分工、前置条件与变更范围待组内复核，未执行产品验收。 |
 
