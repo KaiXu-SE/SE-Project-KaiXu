@@ -56,6 +56,7 @@ class GuestStore private constructor(
     internal val database: KaiXuDatabase,
 ) : AutoCloseable {
     val tasks = database.taskDao().observe()
+    val sessions = GuestSessions(database.workSessionDao())
 
     suspend fun addTask(title: String): TaskEntity {
         val text = title.trim()
