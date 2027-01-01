@@ -2,6 +2,7 @@ package com.kaixu.storage
 
 import androidx.room.immediateTransaction
 import androidx.room.useWriterConnection
+import com.kaixu.core.platform.LocalZone
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
@@ -64,7 +65,7 @@ class GuestSessions internal constructor(private val database: KaiXuDatabase) {
                 LocalDate.parse(it).plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
             }
             val late = limit?.takeIf { end > it }
-            val conflicts = conflicts(draft)
+            val conflicts = conflicts(draft, zone)
             if (late != null || conflicts.isNotEmpty()) {
                 val warning = ScheduleWarning(draft, conflicts, late, zone)
                 if (confirmed?.warning != warning) return@immediateTransaction warning
@@ -81,10 +82,10 @@ class GuestSessions internal constructor(private val database: KaiXuDatabase) {
         }
     }
 
-    private suspend fun conflicts(draft: SessionDraft): List<ScheduleConflict> {
-        val events = database.fixedEventDao().overlapping(draft.start, draft.end).map {
-            ScheduleConflict(ConflictKind.EVENT, it.id, it.title, it.startsAt, it.endsAt, it.localRevision)
-        }
+    private suspend fun conflicts(draft: SessionDraft, zone: ZoneId): List<ScheduleConflict> {
+        val events = database.fixedEventDao().guestRows()
+            .expandGuestRows(draft.start, draft.end, LocalZone.of(zone.id))
+            .map { ScheduleConflict(ConflictKind.EVENT, it.key, it.title, it.startsAt, it.endsAt, it.eventRevision) }
         val sessions = inRange(draft.start, draft.end).filterNot { it.id == draft.editing?.id }.map { row ->
             val title = row.taskId?.let { database.taskDao().findById(it)?.title } ?: "个人时段"
             ScheduleConflict(ConflictKind.SESSION, row.id, title, row.startsAt, row.endsAt, row.localRevision)

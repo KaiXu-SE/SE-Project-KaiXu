@@ -44,7 +44,7 @@ class GuestStoreTest {
             assertEquals(0, it.database.syncDao().operationCount())
         }
         BundledSQLiteDriver().open(file.toString()).use { db ->
-            db.prepare("PRAGMA user_version").use { assertTrue(it.step()); assertEquals(1, it.getInt(0)) }
+            db.prepare("PRAGMA user_version").use { assertTrue(it.step()); assertEquals(2, it.getInt(0)) }
             db.prepare("PRAGMA foreign_key_check").use { assertFalse(it.step()) }
             db.prepare("SELECT count(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'room_%'").use {
                 assertTrue(it.step())

@@ -18,6 +18,8 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import com.kaixu.storage.GuestStore
+import com.kaixu.storage.GuestCalendar
+import com.kaixu.desktop.presentation.ui.scheduling.FixedEventReminderHost
 import com.kaixu.storage.TaskEntity
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.awaitCancellation
@@ -67,7 +69,22 @@ private fun GuestWindow() {
     }
     val current = graph
     if (current != null) {
-        TaskList(current.guest)
+        val calendar = remember(current) { GuestCalendar(current.guest, ZoneId.systemDefault()) }
+        var jump by remember(current) { mutableStateOf<Long?>(null) }
+        Box(Modifier.fillMaxSize()) {
+            var showCalendar by remember { mutableStateOf(false) }
+            Column {
+                Row(Modifier.padding(horizontal = 20.dp)) {
+                    TextButton(onClick = { showCalendar = false }, enabled = showCalendar) { Text("任务") }
+                    TextButton(onClick = { showCalendar = true }, enabled = !showCalendar) { Text("固定事件") }
+                }
+                if (showCalendar) CalendarPanel(calendar, jump) { jump = null } else TaskList(current.guest)
+            }
+            FixedEventReminderHost(calendar) {
+                jump = it.startsAt
+                showCalendar = true
+            }
+        }
     } else {
         Column(Modifier.padding(40.dp), verticalArrangement = Arrangement.Center) {
             if (failed) {

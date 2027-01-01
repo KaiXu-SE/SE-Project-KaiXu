@@ -34,7 +34,7 @@ data class UpgradeProbe(@PrimaryKey val id: String)
         RoutineWindowEntity::class,
         UpgradeProbe::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 abstract class UpgradeFixture : RoomDatabase() {
@@ -62,7 +62,7 @@ class UpgradeTest {
         val driver = OpeningDriver()
         val db = Room.databaseBuilder<UpgradeFixture>(name = file.toString())
             .setDriver(driver)
-            .addMigrations(object : Migration(1, 2) {
+            .addMigrations(object : Migration(2, 3) {
                 override fun migrate(connection: SQLiteConnection) {
                     connection.execSQL("CREATE TABLE upgrade_probe (id TEXT NOT NULL PRIMARY KEY)")
                     if (interrupt) {

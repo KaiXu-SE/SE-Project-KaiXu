@@ -94,6 +94,7 @@ data class FixedEventEntity(
     @ColumnInfo(name = "created_by") val createdBy: String = "guest",
     @ColumnInfo(name = "starts_at") val startsAt: Long,
     @ColumnInfo(name = "ends_at") val endsAt: Long,
+    @ColumnInfo(name = "series_timezone") val seriesTimezone: String? = null,
     @ColumnInfo(name = "series_id") val seriesId: String? = null,
     @ColumnInfo(name = "original_date") val originalDate: String? = null,
     @ColumnInfo(name = "local_notes") val localNotes: String? = null,

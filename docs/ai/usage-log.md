@@ -1,5 +1,7 @@
 # AI 使用台账
 
+2027-01-01 · [T09 #118](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/118) · OpenAI Codex 辅助整合已有固定事件代码和个人时段接口，按 D02 补充系列时区、旧库迁移、例外保护、提醒及回归测试。自动化验证见关联 PR。桌面交互、工作区入口及代码改动待组员人工核验。
+
 2027-01-01 · [D02 #94](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94#issuecomment-8274457517) · OpenAI Codex 辅助对照组员评审意见和 Room v1 结构，补充反向跨周和切点当天的验收样例，更新需求、设计、追溯与变更登记。方案由 CAPTCHA-Ma 确认，文档修改待交叉评审，产品行为待实测。
 
 2026-12-30 · #94 · Codex 辅助起草课次规则与日程图及验收样例，当时尚待组内复核，未执行产品验收。

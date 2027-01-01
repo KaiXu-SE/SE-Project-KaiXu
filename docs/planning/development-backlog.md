@@ -44,7 +44,7 @@
 | 实施任务 | 原计划 | 主责 / 优先级 | 变更前置 | 联调依赖 | 关联用例 | GitHub |
 | --- | --- | --- | --- | --- | --- | --- |
 | <a name="t08"></a>**T08** 支持个人项目、工作区概览、资料与归档 | B1 | CNnx686 / P1 | [D01](change-register.md#d01) | [T04](#t04)、[T05](#t05) | [UC-01](../requirements/srs.md#uc-01-管理课程与项目工作区)、[UC-09](../requirements/srs.md#uc-09-维护工作区资料并关联任务)、[UC-24](../requirements/srs.md#uc-24-查看工作区概览) | — |
-| <a name="t09"></a>**T09** 支持固定事件、周期课次和单次例外 | B2 | 2637321927 / P0 | [D01](change-register.md#d01)、[D02](change-register.md#d02) | [T02](#t02)、[T04](#t04) | [UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程) | — |
+| <a name="t09"></a>**T09** 支持固定事件、周期课次和单次例外 | B2 | 2637321927 / P0 | [D01](change-register.md#d01)、[D02](change-register.md#d02) | [T02](#t02)、[T04](#t04) | [UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程) | [#118](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/118) |
 | <a name="t10"></a>**T10** 统一首页、日历和工作区的记录导航 | B1、B2 | CAPTCHA-Ma / P0 | [D01](change-register.md#d01)、[D02](change-register.md#d02) | [T05](#t05)、[T09](#t09) | [UC-05](../requirements/srs.md#uc-05-管理固定事件和查看日程)、[UC-24](../requirements/srs.md#uc-24-查看工作区概览) | — |
 | <a name="t11"></a>**T11** 为任务安排多个时段并提示冲突和超期 | B3 | tewrabbit / P0 | [D01](change-register.md#d01)、[D02](change-register.md#d02) | [T05](#t05)、[T09](#t09) | [UC-06](../requirements/srs.md#uc-06-将任务安排到多个私人时段)、[UC-07](../requirements/srs.md#uc-07-发现排期冲突与超期) | — |
 | <a name="t12"></a>**T12** 在完成和删除任务时一致地更新个人时段 | B4 | tewrabbit / P0 | [D01](change-register.md#d01)、[D02](change-register.md#d02) | [T05](#t05)、[T11](#t11) | [UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时) | — |

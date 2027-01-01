@@ -10,6 +10,7 @@ import kotlinx.coroutines.withContext
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.UUID
+import java.time.ZoneId
 
 fun guestDatabasePath(
     localAppData: String? = System.getenv("LOCALAPPDATA"),
@@ -75,16 +76,23 @@ class GuestStore private constructor(
     override fun close() = database.close()
 
     companion object {
-        suspend fun open(path: Path = guestDatabasePath()): GuestStore {
+        suspend fun open(
+            path: Path = guestDatabasePath(),
+            verifiedSeriesZones: Map<String, ZoneId> = emptyMap(),
+        ): GuestStore = withContext(Dispatchers.IO) {
             val file = path.toAbsolutePath().normalize()
-            withContext(Dispatchers.IO) { Files.createDirectories(file.parent) }
+            Files.createDirectories(file.parent)
+            GuestStore(file, GuestUpgrade(file).open { target -> openRoom(target, verifiedSeriesZones) })
+        }
+
+        private suspend fun openRoom(file: Path, verified: Map<String, ZoneId>): KaiXuDatabase {
             val driver = OpeningDriver()
             val db = Room.databaseBuilder<KaiXuDatabase>(name = file.toString())
                 .setDriver(driver)
+                .addMigrations(SeriesTimezoneMigration(verified))
                 .build()
             // Room 延迟打开数据库。在显示主界面前触发建表与结构验证。
-            driver.initialize(db) { it.syncDao().operationCount() }
-            return GuestStore(file, db)
+            return driver.initialize(db) { it.syncDao().operationCount() }
         }
     }
 }
