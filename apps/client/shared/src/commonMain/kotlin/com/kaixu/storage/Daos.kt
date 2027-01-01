@@ -20,6 +20,12 @@ interface TaskDao {
 
 @Dao
 interface WorkspaceDao {
+    @Query("SELECT * FROM workspaces WHERE owner_user_id = 'guest' AND status = 'ACTIVE' AND archived_at IS NULL ORDER BY name, id")
+    suspend fun activeGuestSpaces(): List<WorkspaceEntity>
+
+    @Insert
+    suspend fun insert(space: WorkspaceEntity)
+
     @Query("SELECT * FROM workspaces WHERE id = :id")
     suspend fun findById(id: String): WorkspaceEntity?
 }
@@ -29,9 +35,17 @@ interface FixedEventDao {
     @Insert
     suspend fun insert(event: FixedEventEntity)
 
-    @Query("""SELECT * FROM fixed_events WHERE deleted_at IS NULL
-        AND starts_at < :end AND ends_at > :start ORDER BY starts_at, id""")
-    suspend fun overlapping(start: Long, end: Long): List<FixedEventEntity>
+    @androidx.room.Update
+    suspend fun update(event: FixedEventEntity): Int
+
+    // 单次取消也占用原定日，展开系列前不能过滤掉删除记录。
+    @Query("SELECT * FROM fixed_events WHERE created_by = 'guest'")
+    suspend fun guestRows(): List<FixedEventEntity>
+
+    @Query("""UPDATE fixed_events SET series_timezone = :zone, local_revision = local_revision + 1,
+        updated_at = :now WHERE id = :id AND created_by = 'guest' AND deleted_at IS NULL
+        AND is_override = 0 AND repeat_weekdays IS NOT NULL AND series_timezone IS NULL""")
+    suspend fun confirmTimezone(id: String, zone: String, now: Long): Int
 
     @Query("SELECT * FROM fixed_events WHERE id = :id AND deleted_at IS NULL")
     suspend fun findById(id: String): FixedEventEntity?
@@ -39,6 +53,16 @@ interface FixedEventDao {
 
 @Dao
 abstract class WorkSessionDao {
+    @Query("""
+        SELECT s.* FROM work_sessions s
+        JOIN tasks t ON t.id = s.task_id AND t.deleted_at IS NULL
+        WHERE s.owner_user_id = 'guest' AND s.deleted_at IS NULL AND s.status != 'CANCELLED'
+          AND s.starts_at < :end AND s.ends_at > :start
+          AND t.workspace_id = :workspace
+        ORDER BY s.starts_at, s.id
+    """)
+    abstract suspend fun guestWorkspaceWindow(start: Long, end: Long, workspace: String): List<WorkSessionEntity>
+
     @Query("SELECT * FROM work_sessions WHERE task_id = :taskId AND deleted_at IS NULL ORDER BY starts_at, id")
     abstract suspend fun forTask(taskId: String): List<WorkSessionEntity>
 

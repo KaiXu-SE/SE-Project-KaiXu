@@ -20,7 +20,7 @@ import androidx.room.RoomDatabase
         SyncScopeStateEntity::class,
         RoutineWindowEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class KaiXuDatabase : RoomDatabase() {
