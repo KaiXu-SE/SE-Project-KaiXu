@@ -33,7 +33,7 @@
 | <a name="t04"></a>**T04** 按课程筛选任务并打开原始记录 | A3 | CNnx686 / P0 | [D01](change-register.md#d01) | [T02](#t02) | [UC-01](../requirements/srs.md#uc-01-管理课程与项目工作区)、[UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-24](../requirements/srs.md#uc-24-查看工作区概览) | — |
 | <a name="t05"></a>**T05** 支持创建、编辑、完成和恢复个人任务 | A2、A4 | CAPTCHA-Ma / P0 | [D01](change-register.md#d01) | [T02](#t02)、[T04](#t04) | [UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-08](../requirements/srs.md#uc-08-提交任务完成与剩余估时)、[UC-23](../requirements/srs.md#uc-23-验证快速录入和资料打开步数) | [#106](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/106) 待分配 |
 | <a name="t06"></a>**T06** 验证离线任务在进程重启和写入失败后的状态 | A5、A8 | tewrabbit / P0 | — | [T03](#t03)、[T04](#t04)、[T05](#t05) | [UC-02](../requirements/srs.md#uc-02-创建和维护任务)、[UC-22](../requirements/srs.md#uc-22-验证保存重试与版本一致性)、[UC-23](../requirements/srs.md#uc-23-验证快速录入和资料打开步数) | [#102](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/102)，[#103](https://github.com/KaiXu-SE/SE-Project-KaiXu/pull/103) 用例已合入，待实测 |
-| <a name="t07"></a>**T07** 核实 Canvas 授权范围和课表字段样本 | A7 | CNnx686 / P1 | — | — | [UC-04](../requirements/srs.md#uc-04-拉取并确认-canvas-作业)、[UC-19](../requirements/srs.md#uc-19-预览并导入标准课表) | — |
+| <a name="t07"></a>**T07** 核实 Canvas 授权范围和课表字段样本 | A7 | CNnx686 / P1 | — | — | [UC-04](../requirements/srs.md#uc-04-拉取并确认-canvas-作业)、[UC-19](../requirements/srs.md#uc-19-预览并导入标准课表) | [#125](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/125) |
 
 <a name="round-b"></a>
 
