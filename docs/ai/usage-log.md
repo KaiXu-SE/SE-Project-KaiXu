@@ -52,7 +52,7 @@
 | 2027-01-01 | [D02 · 周期课次修改活动图](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/94) | OpenAI Codex 辅助绘制活动图、渲染 PNG 并整理切点边界走查。 | 核对 D、E、H、I 四种切分结果及图源和预览路径。模型待非作者评审，未执行客户端验收。 |
 | 2027-01-01 | [排期冲突检查 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写排期检查、事务保存与回归测试。 | 已核对首尾相接、并发写入和截止边界，待非作者复核。 |
 | 2027-01-01 | [桌面个人排期 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写桌面排期对话框和时间输入测试。 | 已离屏检查时段列表和改期输入框，完整交互待人工验证，待非作者复核。 |
-| 2027-01-01 | [任务状态与个人时段 #111](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/111) | OpenAI Codex 辅助整合访客任务与时段联动事务、确认弹窗及 Room 测试，复核排期访问范围和截止确认。 | 已验证截短、保留与取消、恢复、个人估时、删除解绑、并发变化和失败回滚。完整桌面交互、周期课次与日历联调待组内复核。 |
+| 2027-01-01 | [任务状态与个人时段 #111](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/111) | OpenAI Codex 辅助整合访客任务与时段联动事务、确认弹窗及 Room 测试，复核排期访问范围和截止确认。 | 已验证截短、保留与取消、恢复、个人估时、删除解绑、并发变化和失败回滚。2027-01-02 辅助修复确认框失败重试，补测选择与输入保留、清单变化和访问失效。完整桌面交互、周期课次与日历联调待组内复核。 |
 
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43

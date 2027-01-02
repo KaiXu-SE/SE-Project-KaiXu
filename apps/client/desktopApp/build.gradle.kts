@@ -14,6 +14,7 @@ dependencies {
     implementation(compose.material3)
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.10.2")
     testImplementation(kotlin("test"))
+    testImplementation("androidx.sqlite:sqlite-bundled:2.6.2")
 }
 
 tasks.test {
