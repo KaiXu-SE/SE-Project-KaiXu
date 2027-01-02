@@ -22,6 +22,39 @@ interface TaskDao {
 interface WorkspaceDao {
     @Query("SELECT * FROM workspaces WHERE id = :id")
     suspend fun findById(id: String): WorkspaceEntity?
+
+    @Insert
+    suspend fun insertProject(project: WorkspaceEntity)
+
+    @Query("""SELECT * FROM workspaces WHERE owner_user_id = 'guest'
+        AND visibility = 'PERSONAL' AND sync_state = 'LOCAL_ONLY'
+        AND kind IN ('PROJECT', 'COURSE') AND status IN ('ACTIVE', 'ARCHIVED')
+        ORDER BY name, id""")
+    fun personalDirectory(): Flow<List<WorkspaceEntity>>
+
+    @Query("""UPDATE workspaces SET status = :state, archived_at = :archivedAt,
+        updated_at = :now, local_revision = local_revision + 1
+        WHERE id = :id AND local_revision = :revision AND status = :previous
+        AND owner_user_id = 'guest' AND visibility = 'PERSONAL' AND sync_state = 'LOCAL_ONLY'""")
+    suspend fun setArchiveState(
+        id: String, revision: Long, previous: String, state: String, archivedAt: Long?, now: Long,
+    ): Int
+
+    @Query("""UPDATE workspaces SET name = :name, description = :description,
+        linked_course_id = :courseId, updated_at = :now, local_revision = local_revision + 1
+        WHERE id = :id AND local_revision = :revision AND status = 'ACTIVE'
+        AND owner_user_id = 'guest' AND visibility = 'PERSONAL' AND sync_state = 'LOCAL_ONLY'""")
+    suspend fun editPersonal(
+        id: String, revision: Long, name: String, description: String?, courseId: String?, now: Long,
+    ): Int
+
+    @Query("""SELECT * FROM tasks WHERE workspace_id = :workspaceId AND deleted_at IS NULL
+        AND created_by = 'guest' AND sync_state = 'LOCAL_ONLY' ORDER BY created_at DESC, id""")
+    fun observeTasks(workspaceId: String): Flow<List<TaskEntity>>
+
+    @Query("""SELECT * FROM fixed_events WHERE workspace_id = :workspaceId AND deleted_at IS NULL
+        AND created_by = 'guest' AND sync_state = 'LOCAL_ONLY' ORDER BY starts_at, id""")
+    fun observeEvents(workspaceId: String): Flow<List<FixedEventEntity>>
 }
 
 @Dao
@@ -102,6 +135,23 @@ abstract class WorkSessionDao {
 
 @Dao
 interface ResourceDao {
+    @Insert
+    suspend fun insertPersonal(resource: ResourceEntity)
+
+    @Query("""SELECT * FROM resources WHERE workspace_id = :workspaceId AND deleted_at IS NULL
+        AND created_by = 'guest' AND sync_state = 'LOCAL_ONLY' AND kind IN ('TEXT', 'LINK')
+        ORDER BY name, id""")
+    fun observePersonal(workspaceId: String): Flow<List<ResourceEntity>>
+
+    @Query("""UPDATE resources SET name = :name, description = :description, url = :url,
+        text_content = :text, updated_at = :now, local_revision = local_revision + 1
+        WHERE id = :id AND workspace_id = :workspaceId AND local_revision = :revision
+        AND kind = :kind AND deleted_at IS NULL AND created_by = 'guest' AND sync_state = 'LOCAL_ONLY'""")
+    suspend fun editPersonal(
+        id: String, workspaceId: String, revision: Long, kind: String, name: String,
+        description: String?, url: String?, text: String?, now: Long,
+    ): Int
+
     @Query("""
         SELECT r.* FROM resources r
         JOIN resource_task_link l ON l.resource_id = r.id

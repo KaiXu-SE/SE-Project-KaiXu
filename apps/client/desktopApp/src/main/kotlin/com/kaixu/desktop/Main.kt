@@ -121,6 +121,8 @@ private fun TaskList(store: GuestStore) {
             Text("KaiXu", Modifier.padding(start = 10.dp), color = Color(0xFFA6DBCB))
             Spacer(Modifier.weight(1f))
             Text("访客空间  ·  仅保存在本机", color = Color.White, fontSize = 13.sp)
+            Spacer(Modifier.width(12.dp))
+            WorkspaceEntry(store)
         }
         Column(Modifier.padding(horizontal = 32.dp, vertical = 24.dp)) content@{
             Row(verticalAlignment = Alignment.CenterVertically) {
