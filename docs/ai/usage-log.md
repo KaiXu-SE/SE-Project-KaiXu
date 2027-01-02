@@ -53,6 +53,8 @@
 | 2027-01-01 | [排期冲突检查 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写排期检查、事务保存与回归测试。 | 已核对首尾相接、并发写入和截止边界，待非作者复核。 |
 | 2027-01-01 | [桌面个人排期 #110](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/110) | OpenAI Codex 辅助编写桌面排期对话框和时间输入测试。 | 已离屏检查时段列表和改期输入框，完整交互待人工验证，待非作者复核。 |
 
+2027-01-02 · [T04 #126](https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/126) · OpenAI Codex 辅助编写课程存取、筛选和详情交互，补充数据库回归和离屏核对。已完成本次自检，详见关联草稿 PR 的 AI 使用报告。人工核查待进行。
+
 [issue-11]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/11
 [issue-43]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/43
 [issue-47]: https://github.com/KaiXu-SE/SE-Project-KaiXu/issues/47
