@@ -94,4 +94,20 @@ class ScheduleTest {
             assertEquals(1, results.filterIsInstance<ScheduleWarning>().size)
         }
     }
+
+    @Test fun deadlinePrecisionChangeInvalidatesConfirmation() = fixture { store ->
+        val task = TaskEntity("D", "阅读", deadlineDate = "1970-01-01", createdAt = 1, updatedAt = 1)
+        store.database.taskDao().insert(task)
+        val zone = ZoneId.of("UTC")
+        val draft = SessionDraft("D", 86_400_000, 86_460_000)
+        val warning = assertIs<ScheduleWarning>(store.sessions.save(draft, zone = zone))
+        store.database.taskSessionDao().updateTask(task.copy(deadlineDate = null, deadlineAt = warning.deadline))
+        assertIs<ScheduleWarning>(store.sessions.save(draft, warning.confirm(false, true), zone))
+        assertTrue(store.sessions.forTask("D").isEmpty())
+    }
+
+    @Test fun guestCannotScheduleAnotherOwnersPersonalTask() = fixture { store ->
+        store.database.taskDao().insert(TaskEntity("private", "报告", createdBy = "other", createdAt = 1, updatedAt = 1))
+        assertFailsWith<IllegalArgumentException> { store.sessions.add("private", 100, 200) }
+    }
 }

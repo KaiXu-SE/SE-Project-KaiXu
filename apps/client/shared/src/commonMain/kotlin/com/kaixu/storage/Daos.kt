@@ -59,10 +59,11 @@ abstract class WorkSessionDao {
 
     @Query("""SELECT EXISTS(SELECT 1 FROM tasks t WHERE t.id = :taskId
         AND t.deleted_at IS NULL AND t.status IN ('TODO', 'IN_PROGRESS')
-        AND t.sync_state = 'LOCAL_ONLY' AND (t.workspace_id IS NULL OR EXISTS(
-            SELECT 1 FROM workspaces w WHERE w.id = t.workspace_id
+        AND t.sync_state = 'LOCAL_ONLY' AND ((t.workspace_id IS NULL
+            AND (t.created_by = 'guest' OR t.assignee_user_id = 'guest')) OR EXISTS(
+            SELECT 1 FROM workspaces w WHERE w.id = t.workspace_id AND w.owner_user_id = 'guest' AND w.visibility = 'PERSONAL'
                 AND (w.status = 'ACTIVE' OR (:editingExisting AND w.status = 'ARCHIVED')))))""")
-    protected abstract suspend fun canSchedule(taskId: String, editingExisting: Boolean): Boolean
+    internal abstract suspend fun canSchedule(taskId: String, editingExisting: Boolean): Boolean
 
     @Insert
     protected abstract suspend fun insertRow(entity: WorkSessionEntity)

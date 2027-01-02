@@ -140,7 +140,7 @@ internal fun SessionEditor(sessions: GuestSessions, task: TaskEntity, close: () 
                                 Consent("保留重叠时段", overlaps, !busy) { overlaps = it }
                             }
                             review.deadline?.let {
-                                val due = task.deadlineDate ?: display(it, zone)
+                                val due = review.deadlineDate ?: display(it, zone)
                                 Text("安排超过任务截止时间 $due")
                                 Consent("保留超期安排，任务截止不变", overdue, !busy) { overdue = it }
                             }
