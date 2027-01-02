@@ -8,6 +8,14 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface TaskDao {
+    @Query("""UPDATE tasks SET title = :title, updated_at = :now, local_revision = local_revision + 1
+        WHERE id = :id AND local_revision = :revision AND deleted_at IS NULL
+        AND sync_state = 'LOCAL_ONLY' AND created_by = 'guest'
+        AND workspace_id IN (SELECT id FROM workspaces WHERE kind = 'COURSE'
+            AND status = 'ACTIVE' AND owner_user_id = 'guest' AND visibility = 'PERSONAL'
+            AND sync_state = 'LOCAL_ONLY')""")
+    suspend fun renameCourseTask(id: String, revision: Long, title: String, now: Long): Int
+
     @Insert
     suspend fun insert(task: TaskEntity)
 
@@ -20,6 +28,14 @@ interface TaskDao {
 
 @Dao
 interface WorkspaceDao {
+    @Insert
+    suspend fun insertCourse(course: WorkspaceEntity)
+
+    @Query("""SELECT * FROM workspaces WHERE kind = 'COURSE' AND status = 'ACTIVE'
+        AND owner_user_id = 'guest' AND visibility = 'PERSONAL' AND sync_state = 'LOCAL_ONLY'
+        ORDER BY name, id""")
+    fun observeCourses(): Flow<List<WorkspaceEntity>>
+
     @Query("SELECT * FROM workspaces WHERE id = :id")
     suspend fun findById(id: String): WorkspaceEntity?
 }

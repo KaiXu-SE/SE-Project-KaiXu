@@ -58,17 +58,21 @@ class GuestStore private constructor(
     val tasks = database.taskDao().observe()
     val sessions = GuestSessions(database)
 
-    suspend fun addTask(title: String): TaskEntity {
+    val courses = database.workspaceDao().observeCourses()
+
+    suspend fun addTask(title: String, courseId: String? = null): TaskEntity {
         val text = title.trim()
         require(text.length in 1..120)
         val now = System.currentTimeMillis()
         val task = TaskEntity(
             id = UUID.randomUUID().toString(),
             title = text,
+            workspaceId = courseId,
             createdAt = now,
             updatedAt = now,
         )
-        database.taskDao().insert(task)
+        if (courseId == null) database.taskDao().insert(task)
+        else insertCourseTask(task, courseId)
         return task
     }
 

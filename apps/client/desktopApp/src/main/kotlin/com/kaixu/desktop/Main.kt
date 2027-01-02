@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import com.kaixu.storage.CourseFilter
 import com.kaixu.storage.GuestStore
 import com.kaixu.storage.TaskEntity
 import kotlinx.coroutines.CancellationException
@@ -88,6 +89,10 @@ private fun TaskList(store: GuestStore) {
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var readFailed by remember { mutableStateOf(false) }
+    var filter by remember(store) { mutableStateOf(CourseFilter()) }
+    val courses by remember(store) {
+        store.courses.catch { readFailed = true }
+    }.collectAsState(initial = emptyList())
     val rows by remember(store) {
         store.tasks.catch { readFailed = true }
     }.collectAsState(initial = null)
@@ -96,14 +101,18 @@ private fun TaskList(store: GuestStore) {
         if (saving || readFailed) return
         saving = true
         error = null
+        val target = filter.courseId
         scope.launch {
             try {
-                store.addTask(title)
+                store.addTask(title, target)
+                filter = CourseFilter(target)
                 title = ""
             } catch (cancel: CancellationException) {
                 throw cancel
             } catch (_: IllegalArgumentException) {
                 error = "标题不能为空，最多 120 个 UTF-16 代码单元。"
+            } catch (_: IllegalStateException) {
+                error = "课程已变化，请重新选择。"
             } catch (_: Exception) {
                 error = "未能保存到本机，请检查磁盘空间后重试。"
             } finally {
@@ -123,10 +132,8 @@ private fun TaskList(store: GuestStore) {
             Text("访客空间  ·  仅保存在本机", color = Color.White, fontSize = 13.sp)
         }
         Column(Modifier.padding(horizontal = 32.dp, vertical = 24.dp)) content@{
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("我的任务", fontSize = 26.sp, fontWeight = FontWeight.Bold)
-                rows?.let { Text(it.size.toString(), Modifier.padding(start = 12.dp), color = teal) }
-            }
+            val visible = rows?.filter { filter.matches(it) }
+            CourseBar(store, courses, filter, visible?.size, !saving && !readFailed) { filter = it }
             Row(Modifier.fillMaxWidth().padding(vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(
                     value = title,
@@ -152,30 +159,37 @@ private fun TaskList(store: GuestStore) {
             }
             if (readFailed) Text("任务读取失败，请关闭应用后重新打开。", color = MaterialTheme.colorScheme.error)
             error?.let { Text(it, Modifier.padding(bottom = 12.dp), color = MaterialTheme.colorScheme.error) }
-            val tasks = rows ?: return@content
+            val tasks = visible ?: return@content
             if (tasks.isEmpty() && !readFailed) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("还没有任务，添加第一件要做的事吧。", color = muted)
+                    Text(if (filter == CourseFilter()) "还没有任务，添加第一件要做的事吧。" else "当前范围没有匹配的任务", color = muted)
                 }
             }
             var selected by remember { mutableStateOf<String?>(null) }
             tasks.find { it.id == selected }?.let { task ->
                 key(task.id) { SessionEditor(store.sessions, task) { selected = null } }
             }
+            var detail by remember(filter) { mutableStateOf<String?>(null) }
+            tasks.find { it.id == detail }?.let { task ->
+                key(task.id) {
+                    TaskDetails(store, task, courses.firstOrNull { it.id == task.workspaceId }) { detail = null }
+                }
+            }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(tasks, key = { it.id }) { TaskRow(it) { selected = it.id } }
+                items(tasks, key = { it.id }) { TaskRow(it, { detail = it.id }) { selected = it.id } }
             }
         }
     }
 }
 
 @Composable
-private fun TaskRow(task: TaskEntity, onSchedule: () -> Unit) {
+private fun TaskRow(task: TaskEntity, onOpen: () -> Unit, onSchedule: () -> Unit) {
     Surface(shape = RoundedCornerShape(12.dp), color = Color.White) {
         Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(8.dp).background(teal, RoundedCornerShape(4.dp)))
             Text(task.title, Modifier.weight(1f).padding(horizontal = 14.dp), fontWeight = FontWeight.Medium)
             Text(timestamp.format(Instant.ofEpochMilli(task.createdAt)), color = muted, fontSize = 13.sp)
+            TextButton(onClick = onOpen) { Text("详情") }
             TextButton(onClick = onSchedule) { Text("排期") }
         }
     }
